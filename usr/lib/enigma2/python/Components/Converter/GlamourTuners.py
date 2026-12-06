@@ -16,12 +16,16 @@ class GlamourTuners(Converter, object):
 		super().__init__(type)
 		self.type = self.TUNERS.get(type, None)
 
+	_tuners = None  # the tuners of the box do not change while enigma2 runs: read once for all widgets
+
 	def getTuners(self):
-		try:
-			with open("/proc/bus/nim_sockets", "r") as file:
-				return [line.strip() for line in file.readlines() if "NIM Socket" in line]
-		except IOError:
-			return []
+		if GlamourTuners._tuners is None:
+			try:
+				with open("/proc/bus/nim_sockets", "r") as file:
+					GlamourTuners._tuners = [line.strip() for line in file.readlines() if "NIM Socket" in line]
+			except IOError:
+				return []
+		return GlamourTuners._tuners
 
 	@cached
 	def getTotalTuners(self):

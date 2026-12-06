@@ -143,7 +143,7 @@ class GlamourAudioInfo(Poll, Converter):
 				type = AUDIO_FORMATS[self.audio_info.getType()][1];
 				description_str = type
 				channels = self.audio_info.getDescription();
-				channels_str = re.search("([0-9\.]+)", channels)
+				channels_str = re.search(r"([0-9\.]+)", channels)
 				if channels_str:
 					description_str = description_str + " " + channels_str.group(1)
 			except:
@@ -196,5 +196,14 @@ class GlamourAudioInfo(Poll, Converter):
 
 
 	def changed(self, what):
-		if what[0] != self.CHANGED_SPECIFIC or what[1] in self.interesting_events:
-			Converter.changed(self, what)
+		if what[0] == self.CHANGED_POLL:
+			# a poll redraws only when the audio changed
+			text = self.getText()
+			if text == getattr(self, "_lastText", None):
+				return
+			self._lastText = text
+		elif what[0] == self.CHANGED_SPECIFIC and what[1] not in self.interesting_events:
+			return
+		else:
+			self._lastText = None
+		Converter.changed(self, what)

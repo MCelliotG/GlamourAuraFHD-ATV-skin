@@ -1,12 +1,5 @@
-# GlamRun renderer for Enigma2 / OpenATV (Python 3)
-# Initial work by vlamo and Dr. Best
-# Modded and recoded by MCelliotG for use in Glamour skins or standalone
-# Smooth seamless rendering refactor (2026)
-# Please preserve the original credits when redistributing this renderer.
-#
-# RUNNING options: movetype, direction, speed (px/s), startdelay (ms),
-# repeat (0=infinite), gap (px), wrap/nowrap, always, ellipsis.
-# Frame timing is internal (~60 Hz); step, steptime, fps and smooth are retired.
+# GlamRun renderer (Python 3) by MCelliotG, for Glamour skins or standalone
+# options: movetype, direction, speed (px/s), startdelay (ms), repeat (0=infinite), gap (px), wrap/nowrap, always, ellipsis
 
 from time import monotonic
 
@@ -21,9 +14,44 @@ NONE, RUNNING = 0, 1
 LEFT, RIGHT, TOP, BOTTOM = 0, 1, 2, 3
 
 
+class _FrameTicker(object):
+    """One frame timer for all the running texts on screen (instead of one timer per widget)."""
+
+    def __init__(self):
+        self.timer = None
+        self.clients = []
+
+    def add(self, client):
+        if client not in self.clients:
+            self.clients.append(client)
+        if self.timer is None:
+            self.timer = eTimer()
+            self.timer.callback.append(self.tick)
+        if not self.timer.isActive():
+            self.timer.start(GlamRun.FRAME_MS, False)
+
+    def remove(self, client):
+        if client in self.clients:
+            self.clients.remove(client)
+        if not self.clients and self.timer is not None:
+            self.timer.stop()
+
+    def tick(self):
+        for client in tuple(self.clients):
+            try:
+                running = client.frame()
+            except Exception:
+                running = False
+            if not running:
+                self.remove(client)
+
+
+_ticker = _FrameTicker()
+
+
 class GlamRun(Renderer):
     GUI_WIDGET = eWidget
-    FRAME_MS = 17                     # approx. 60 Hz; no XML fps setting
+    FRAME_MS = 33                     # approx. 30 Hz (half the redraws of 60 Hz on set-top boxes); no XML fps setting
     MAX_DELTA = 0.12                 # avoid a huge jump after a GUI stall
     DEFAULT_HORIZONTAL_SPEED = 80.0  # px/s
     DEFAULT_VERTICAL_SPEED = 40.0    # px/s
@@ -210,6 +238,7 @@ class GlamRun(Renderer):
         Renderer.connect(self, source)
 
     def _stop(self):
+        _ticker.remove(self)
         if self.mTimer is not None:
             self.mTimer.stop()
         self._active = False
@@ -305,8 +334,16 @@ class GlamRun(Renderer):
         self._last_pixel = pixel
 
     def movingLoop(self):
+        # after the start delay the text moves with the shared frame timer
         if not self._active or self.mTimer is None:
             return
+        if self.frame():
+            _ticker.add(self)
+
+    def frame(self):
+        """one frame; False when the text stopped"""
+        if not self._active or self.mTimer is None:
+            return False
         now = monotonic()
         if self._last_time is None:
             self._last_time = now
@@ -323,10 +360,10 @@ class GlamRun(Renderer):
                     self._cycles_left -= completed
                     if self._cycles_left <= 0:
                         self._finish()
-                        return
+                        return False
                 self._phase %= self._period
             self._paint()
-        self.mTimer.start(self.FRAME_MS, True)
+        return True
 
     def _finish(self):
         self._stop()

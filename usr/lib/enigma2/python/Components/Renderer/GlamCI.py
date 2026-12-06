@@ -48,17 +48,17 @@ class GlamCI(Renderer, VariableText):
 									string += ""
 									add_num = False
 								else:
-									string += "\c007?7?7?"
+									string += "\\c007?7?7?"
 							elif state == 1:
-								string += "\c00????00"
+								string += "\\c00????00"
 							elif state == 2:
-								string += "\c0000??00"
+								string += "\\c0000??00"
 						else:
 							if not self.allVisible:
 								string += ""
 								add_num = False
 							else:
-								string += "\c00??2525"
+								string += "\\c00??2525"
 						if add_num:
 							string += "%d" % (slot + 1)
 					if string:

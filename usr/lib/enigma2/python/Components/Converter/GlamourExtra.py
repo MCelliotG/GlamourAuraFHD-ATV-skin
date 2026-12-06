@@ -8,7 +8,53 @@ from time import monotonic
 from Components.Converter.Converter import Converter 
 from Components.Element import cached 
 from Components.Converter.Poll import Poll
-from enigma import eConsoleAppContainer 
+from enigma import eConsoleAppContainer, eTimer 
+
+
+class _Reaper(object):
+	"""eConsoleAppContainer.kill() does not collect the killed process: it stayed as a zombie of enigma2."""
+
+	def __init__(self):
+		self.pids = {}
+		self.timer = None
+
+	def add(self, pid):
+		self.pids[pid] = 0
+		if self.timer is None:
+			self.timer = eTimer()
+			self.timer.callback.append(self.reap)
+		self.timer.start(200, True)
+
+	def reap(self):
+		for pid in list(self.pids):
+			try:
+				done = os.waitpid(pid, os.WNOHANG)[0]
+			except Exception:  # already collected / not our child
+				done = pid
+			self.pids[pid] += 1
+			if done or self.pids[pid] > 50:
+				del self.pids[pid]
+		if self.pids:
+			self.timer.start(200, True)
+
+
+_reaper = _Reaper()
+
+
+def killContainer(container):
+	"""kills the program of an eConsoleAppContainer and collects it (no zombie)"""
+	pid = -1
+	try:
+		pid = container.getPID()
+	except Exception:
+		pass
+	try:
+		container.kill()
+	except Exception:
+		pass
+	if pid and pid > 0:
+		_reaper.add(pid)
+
 
 class GlamourExtra(Poll, Converter):
 	TEMPERATURE = 0
@@ -221,6 +267,14 @@ class GlamourExtra(Poll, Converter):
 	text = property(getText)
 
 	def changed(self, what):
+		if what[0] == self.CHANGED_POLL:
+			# a poll redraws only when the text changed
+			text = self.getText()
+			if text == getattr(self, "_lastText", None):
+				return
+			self._lastText = text
+		else:
+			self._lastText = None
 		Converter.changed(self, what)
 
 	def destroy(self):
@@ -230,10 +284,7 @@ class GlamourExtra(Poll, Converter):
 				if callback in callbacks:
 					callbacks.remove(callback)
 			if self._hddRunning:
-				try:
-					self.container.kill()
-				except (AttributeError, RuntimeError):
-					pass
+				killContainer(self.container)
 			self.container = None
 		self._hddRunning = False
 		self._hddChunks = []

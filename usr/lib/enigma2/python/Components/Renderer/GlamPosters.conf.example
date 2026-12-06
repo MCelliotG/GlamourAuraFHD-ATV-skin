@@ -1,0 +1,20 @@
+# GlamPosters - personal settings (example)
+# Copy to /etc/enigma2/GlamPosters.conf (the renderer creates an empty one on its first start) and fill in your keys.
+# Empty value = the built-in default. This file is never overwritten by skin updates.
+#
+# TheTVDB v4 project key (https://thetvdb.com/api-information) - recommended
+# e.g.  tvdb_api = 1a2b3c4d-1111-2222-3333-444455556666
+tvdb_api =
+tvdb_pin =
+# TMDB: v3 "API Key" or v4 "API Read Access Token" (eyJ...) - optional, a built-in key is used when empty
+tmdb_api =
+tmdb_token =
+# OMDb and fanart.tv - optional
+omdb_api =
+fanart_api =
+# searches in a separate process (yes/no), log detail (0 off, 1 info, 2 debug)
+use_daemon =
+log_level =
+# extra web sources that are usually blocked or slow (yes/no)
+use_ddg =
+use_impawards =

@@ -11,9 +11,55 @@ from json import loads
 
 from Components.Converter.Converter import Converter
 from Components.Converter.Poll import Poll
-from enigma import eConsoleAppContainer
+from enigma import eConsoleAppContainer, eTimer
 
 SIOCGIFADDR = 0x8915
+
+
+
+class _Reaper(object):
+	"""eConsoleAppContainer.kill() does not collect the killed process: it stayed as a zombie of enigma2."""
+
+	def __init__(self):
+		self.pids = {}
+		self.timer = None
+
+	def add(self, pid):
+		self.pids[pid] = 0
+		if self.timer is None:
+			self.timer = eTimer()
+			self.timer.callback.append(self.reap)
+		self.timer.start(200, True)
+
+	def reap(self):
+		for pid in list(self.pids):
+			try:
+				done = os.waitpid(pid, os.WNOHANG)[0]
+			except Exception:  # already collected / not our child
+				done = pid
+			self.pids[pid] += 1
+			if done or self.pids[pid] > 50:
+				del self.pids[pid]
+		if self.pids:
+			self.timer.start(200, True)
+
+
+_reaper = _Reaper()
+
+
+def killContainer(container):
+	"""kills the program of an eConsoleAppContainer and collects it (no zombie)"""
+	pid = -1
+	try:
+		pid = container.getPID()
+	except Exception:
+		pass
+	try:
+		container.kill()
+	except Exception:
+		pass
+	if pid and pid > 0:
+		_reaper.add(pid)
 
 
 class GlamourNetInfo(Poll, Converter):
@@ -145,11 +191,10 @@ class GlamourNetInfo(Poll, Converter):
 		self._external_ip_ts = 0
 		self._isp_name = ""
 		self._isp_cc = ""
+		running = self._extip_running
 		self._extip_running = False
-		try:
-			self._container_extip.kill()
-		except:
-			pass
+		if running:
+			killContainer(self._container_extip)
 
 	# Network values
 	def _list_interfaces(self):

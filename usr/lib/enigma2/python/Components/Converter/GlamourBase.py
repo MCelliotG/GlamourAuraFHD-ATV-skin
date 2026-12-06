@@ -14,7 +14,144 @@ except ImportError:
 	dabMetadata = None
 from Components.config import config
 import re
+import socket
+import threading
+import time
+from time import monotonic
 from urllib.parse import unquote, urlsplit
+
+# /proc/stb/vmpeg values read by all the GlamourBase widgets of a moment (the infobars have ~25 of them)
+_VALUE_TTL = 0.3
+_values = {}
+
+# -------------------------------------------------------------------
+# ICY metadata of internet radios (for players that do not pass the stream tags, e.g. ServiceApp)
+# -------------------------------------------------------------------
+# The current "Artist - Song" is read from the station itself in a background thread: a short second
+# connection that reads only up to the first metadata block (a few KB) and closes, at most every
+# ICY_REFRESH seconds, and only while a widget that shows it is on screen.
+ICY_REFRESH = 15
+ICY_RETRY = 60            # after a failure / a station without ICY metadata
+ICY_TIMEOUT = 6
+ICY_MAX_METAINT = 256 * 1024
+_icy = {"lock": threading.Lock(), "data": {}, "busy": False}
+
+
+def _icyDecode(raw):
+	try:
+		return raw.decode("utf-8")
+	except UnicodeDecodeError:
+		try:
+			lang = config.osd.language.value
+		except Exception:
+			lang = ""
+		return raw.decode("cp1253" if str(lang).startswith("el") else "latin-1", "replace")
+
+
+def _icySplitUrl(url):
+	"""enigma2 stream references may carry extra headers after '#' (e.g. #User-Agent=...)"""
+	url, _, extra = url.partition("#")
+	headers = {}
+	for part in extra.split("&"):
+		key, sep, value = part.partition("=")
+		if sep and key.strip():
+			headers[key.strip()] = unquote(value.strip())
+	return url.strip(), headers
+
+
+def _icyRequest(url, headers, deadline, redirects=3):
+	"""(status headers dict, socket file) of an HTTP/ICY response; ICY 200 OK is accepted"""
+	parts = urlsplit(url)
+	host = parts.hostname
+	port = parts.port or (443 if parts.scheme == "https" else 80)
+	path = (parts.path or "/") + ("?" + parts.query if parts.query else "")
+	sock = socket.create_connection((host, port), timeout=ICY_TIMEOUT)
+	try:
+		if parts.scheme == "https":
+			import ssl
+			context = ssl.create_default_context()
+			context.check_hostname = False
+			context.verify_mode = ssl.CERT_NONE  # public metadata only: old boxes often lack current CA certificates
+			sock = context.wrap_socket(sock, server_hostname=host)
+		lines = ["GET %s HTTP/1.0" % path, "Host: %s" % (parts.netloc.split("@")[-1]), "Icy-MetaData: 1",
+			"User-Agent: %s" % headers.get("User-Agent", "VLC/3.0.20 LibVLC/3.0.20"), "Accept: */*", "Connection: close"]
+		for key, value in headers.items():
+			if key.lower() not in ("user-agent", "icy-metadata", "host", "connection"):
+				lines.append("%s: %s" % (key, value))
+		sock.sendall(("\r\n".join(lines) + "\r\n\r\n").encode("utf-8", "ignore"))
+		f = sock.makefile("rb")
+		status = f.readline(1024).decode("latin-1", "replace").split()
+		code = int(status[1]) if len(status) > 1 and status[1].isdigit() else 0
+		hdr = {}
+		while time.time() < deadline:
+			line = f.readline(4096)
+			if not line or line in (b"\r\n", b"\n"):
+				break
+			key, sep, value = line.decode("latin-1", "replace").partition(":")
+			if sep:
+				hdr[key.strip().lower()] = value.strip()
+		if code in (301, 302, 303, 307, 308) and hdr.get("location") and redirects > 0:
+			f.close()
+			sock.close()
+			return _icyRequest(hdr["location"], headers, deadline, redirects - 1)
+		if code != 200:
+			raise IOError("HTTP %s" % code)
+		return hdr, f, sock
+	except Exception:
+		sock.close()
+		raise
+
+
+def _icyFetch(url):
+	title = genre = ""
+	try:
+		deadline = time.time() + ICY_TIMEOUT * 2
+		address, headers = _icySplitUrl(url)
+		hdr, f, sock = _icyRequest(address, headers, deadline)
+		try:
+			genre = _icyDecode(hdr.get("icy-genre", "").encode("latin-1", "replace"))
+			metaint = int(hdr.get("icy-metaint") or 0)
+			if 0 < metaint <= ICY_MAX_METAINT:
+				left = metaint
+				while left > 0 and time.time() < deadline:
+					chunk = f.read(min(left, 16384))
+					if not chunk:
+						break
+					left -= len(chunk)
+				size = f.read(1)
+				if left == 0 and size:
+					meta = f.read(size[0] * 16)
+					match = re.search(rb"StreamTitle='(.*?)';", meta, re.S)
+					if match:
+						title = " ".join(_icyDecode(match.group(1)).split())
+		finally:
+			f.close()
+			sock.close()
+	except Exception:
+		pass
+	with _icy["lock"]:
+		_icy["data"][url] = (time.time(), title, genre)
+		_icy["busy"] = False
+
+
+def icyMetadata(url):
+	"""(title, genre) of an internet radio from its ICY metadata; read in the background, never blocks"""
+	if not url:
+		return "", ""
+	now = time.time()
+	with _icy["lock"]:
+		hit = _icy["data"].get(url)
+		due = hit is None or now - hit[0] > (ICY_REFRESH if (hit[1] or hit[2]) else ICY_RETRY)
+		if due and not _icy["busy"]:
+			_icy["busy"] = True
+			if len(_icy["data"]) > 8:
+				_icy["data"] = {k: v for k, v in _icy["data"].items() if k == url}
+			_icy["data"][url] = (now, hit[1] if hit else "", hit[2] if hit else "")
+			thread = threading.Thread(target=_icyFetch, args=(url,), name="GlamICY")
+			thread.daemon = True
+			thread.start()
+	return (hit[1], hit[2]) if hit else ("", "")
+
 
 # -------------------------------------------------------------------
 # Helpers / globals
@@ -358,11 +495,39 @@ class GlamourBase(Poll, Converter, object):
 	# ------- COMMON VARIABLES / HELPERS -------
 
 	def _read_value(self, path, base=16):
+		now = monotonic()
+		hit = _values.get((path, base))
+		if hit is not None and now - hit[0] <= _VALUE_TTL:
+			return hit[1]
 		try:
 			with open(path, "r") as f:
-				return int(f.read().strip(), base)
+				value = int(f.read().strip(), base)
 		except (OSError, ValueError):
-			return None
+			value = None
+		_values[(path, base)] = (now, value)
+		return value
+
+	def _textProperty(self):
+		self._readsText = True
+		return self.getText()
+
+	def _booleanProperty(self):
+		self._readsBoolean = True
+		return self.getBoolean()
+
+	def _pollUnchanged(self):
+		"""True when a poll would not change what the widgets show (they are then not redrawn)"""
+		if not (getattr(self, "_readsText", False) or getattr(self, "_readsBoolean", False)):
+			return False
+		try:
+			signature = (self.getText() if getattr(self, "_readsText", False) else None,
+				self.getBoolean() if getattr(self, "_readsBoolean", False) else None)
+		except Exception:
+			return False
+		if signature == getattr(self, "_lastSignature", None):
+			return True
+		self._lastSignature = signature
+		return False
 
 	def videowidth(self, info):
 		width = self._read_value("/proc/stb/vmpeg/0/xres")
@@ -882,7 +1047,8 @@ class GlamourBase(Poll, Converter, object):
 		currently playing track. Real RDS/DLS and EPG always take priority.
 		"""
 		try:
-			if not self._stream_url(info):
+			url = self._stream_url(info)
+			if not url:
 				return "", ""
 
 			def tag(field):
@@ -891,10 +1057,17 @@ class GlamourBase(Poll, Converter, object):
 
 			title = tag(iServiceInformation.sTagTitle)
 			artist = tag(iServiceInformation.sTagArtist)
+			icyGenre = ""
+			noTags = not title and not artist
+			if noTags:
+				# the player passes no tags (ServiceApp): read them from the station itself
+				title, icyGenre = icyMetadata(url)
 			if description:
 				# Optional second line, but no duplicated track/artist text.
 				album = tag(iServiceInformation.sTagAlbum)
 				genre = tag(iServiceInformation.sTagGenre)
+				if noTags and not album and not genre:
+					genre = icyGenre
 				parts = [part for part in (album, genre) if part]
 				if len(parts) == 2 and parts[0].casefold() == parts[1].casefold():
 					parts.pop()
@@ -1122,7 +1295,7 @@ class GlamourBase(Poll, Converter, object):
 
 		return ""
 
-	text = property(getText)
+	text = property(_textProperty)
 
 	@cached
 	def getBoolean(self):
@@ -1224,7 +1397,7 @@ class GlamourBase(Poll, Converter, object):
 			return resolutions[self.type]
 		return videoinfos.get(self.type, False)
 
-	boolean = property(getBoolean)
+	boolean = property(_booleanProperty)
 
 	def changed(self, what):
 		if self.isDABTemplate or self.type in (self.FREQINFO, self.ORBITAL, self.RESCODEC, self.PIDINFODEC, self.PIDINFOHEX, self.PIDINFODECHEX, self.HDRINFO, self.VIDEOCODEC, self.FPS, self.VIDEOSIZE, self.STREAMURL, self.STREAMTYPE):
@@ -1266,6 +1439,9 @@ class GlamourBase(Poll, Converter, object):
 		if self.isRdsText:
 			# Forward RDS, EPG, start/end and clear notifications to invalidate
 			# cached text. Keep the existing DVB update path below unchanged.
+			if what[0] == self.CHANGED_POLL and self._pollUnchanged():
+				return
+			self._lastSignature = None
 			Converter.changed(self, what)
 			return
 		if what[0] == self.CHANGED_SPECIFIC:
@@ -1275,8 +1451,11 @@ class GlamourBase(Poll, Converter, object):
 			if what[1] == iPlayableService.evEnd:
 				self.tp = None
 				self.tpinfo = None
+			self._lastSignature = None
 			Converter.changed(self, what)
 		elif what[0] == self.CHANGED_POLL and self.tpDataUpdate is not None:
 			self.tpDataUpdate = False
+			if self._pollUnchanged():
+				return
 			Converter.changed(self, what)
 

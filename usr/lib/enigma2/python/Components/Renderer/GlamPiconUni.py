@@ -11,6 +11,7 @@ from Tools.LoadPixmap import LoadPixmap
 from Components.Pixmap import Pixmap 
 from Components.config import * 
 import os.path
+import time
 
 class GlamPiconUni(Renderer):
 	__module__ = __name__
@@ -56,36 +57,25 @@ class GlamPiconUni(Renderer):
 					self.nameCache["default"] = pngname
 			if (self.pngname != pngname):
 				self.pngname = pngname
-				self.rTimer()
 				self.instance.setPixmapFromFile(self.pngname)
 
+	_paths = (0, [])  # (time, search paths): the mounts are read at most once a minute for all widgets
+
 	def findPicon(self, serviceName):
-		searchPaths = []
-		if os.path.exists("/proc/mounts"):
-			for line in open("/proc/mounts"):
-				if line.find("/dev/sd") > -1:
-					searchPaths.append(line.split()[1].replace("\\040", " ") + "/%s/")
-		searchPaths.append("/usr/share/enigma2/%s/")
-		for path in searchPaths:
+		now = time.time()
+		if now - GlamPiconUni._paths[0] > 60:
+			searchPaths = []
+			try:
+				with open("/proc/mounts") as mounts:
+					for line in mounts:
+						if line.find("/dev/sd") > -1:
+							searchPaths.append(line.split()[1].replace("\\040", " ") + "/%s/")
+			except OSError:
+				pass
+			searchPaths.append("/usr/share/enigma2/%s/")
+			GlamPiconUni._paths = (now, searchPaths)
+		for path in GlamPiconUni._paths[1]:
 			pngname = (((path % self.path) + serviceName) + ".png")
 			if os.path.exists(pngname):
 				return pngname
 		return ""
-
-	def rTimer(self):
-		self.slide = 1
-		self.pics = []
-		self.pics.append(LoadPixmap(self.path + "na.png"))
-		self.timer = eTimer()
-		self.timer.callback.append(self.timerEvent)
-		self.timer.start(1, True)
-
-	def timerEvent(self):
-		if (self.slide != 0):
-			self.timer.stop()
-			self.instance.setPixmap(self.pics[(self.slide - 1)])
-			self.slide = (self.slide - 1)
-			self.timer.start(1, True)
-		else:
-			self.timer.stop()
-			self.instance.setPixmapFromFile(self.pngname)
