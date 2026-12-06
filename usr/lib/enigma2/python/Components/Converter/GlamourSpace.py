@@ -169,3 +169,14 @@ class GlamourSpace(Poll, Converter):
 		return f"{formatted_value} {SIZE_UNITS[unit_index]}"
 
 	text = property(getText)
+
+	def changed(self, what):
+		if what[0] == self.CHANGED_POLL:
+			# a poll redraws only when the text changed
+			text = self.getText()
+			if text == getattr(self, "_lastText", None):
+				return
+			self._lastText = text
+		else:
+			self._lastText = None
+		Converter.changed(self, what)

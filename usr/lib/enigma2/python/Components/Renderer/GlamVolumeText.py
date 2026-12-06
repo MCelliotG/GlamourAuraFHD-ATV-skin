@@ -12,7 +12,9 @@ class GlamVolumeText(Renderer, VariableText):
 
 	def changed(self, what):
 		if not self.suspended:
-			self.text = str(eDVBVolumecontrol.getInstance().getVolume())
+			text = str(eDVBVolumecontrol.getInstance().getVolume())
+			if text != self.text:  # polled 10 times a second: redraw only when the volume changed
+				self.text = text
 
 	def pollme(self):
 		self.changed(None)

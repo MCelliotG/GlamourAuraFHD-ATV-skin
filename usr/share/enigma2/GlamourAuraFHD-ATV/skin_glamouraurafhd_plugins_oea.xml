@@ -167,7 +167,7 @@
   <screen name="WeatherMSN" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements7" />
     <ePixmap position="50,15" size="130,130" scale="1" zPosition="10" pixmap="GACommon/images/msnweather.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="220,35" size="1400,90" font="RegularB;46" foregroundColor="white" backgroundColor="background20" transparent="1" halign="center" valign="center" zPosition="5" noWrap="1" />
+    <widget source="Title" render="Label" position="220,55" size="1400,90" font="RegularB;46" foregroundColor="white" backgroundColor="background20" transparent="1" halign="center" valign="bottom" zPosition="5" noWrap="1" />
     <widget source="location" render="Label" position="40,165" size="850,50" font="RegularB;40" foregroundColor="cyan1" backgroundColor="background20" transparent="1" halign="left" valign="center" zPosition="5" noWrap="1" />
     <widget name="pic" position="925,170" size="150,120" alphatest="blend" zPosition="5" />
     <widget source="latitudetxt" render="Label" position="40,225" size="225,38" font="Regular;27" foregroundColor="sky" backgroundColor="background20" transparent="1" halign="left" valign="center" zPosition="5" noWrap="1" />

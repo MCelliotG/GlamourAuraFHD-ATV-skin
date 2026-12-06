@@ -91,10 +91,19 @@ class GlamDABSlide(Renderer):
         else:
             self.updateSlide()
 
+    def onShow(self):
+        Renderer.onShow(self)
+        self.updateSlide()
+
+    def onHide(self):
+        Renderer.onHide(self)
+        self.timer.stop()  # no checks while the screen is hidden
+
     def updateSlide(self):
         self.timer.stop()
         if self.instance is None or self.box is None:
             return
+        dab = False
         try:
             field = getattr(iServiceInformation, "sTagPreviewImage", None)
             service = getattr(self.source, "service", None)
@@ -107,6 +116,7 @@ class GlamDABSlide(Renderer):
             if not ref or eServiceReference(ref).type != dabType:
                 self.hideSlide()
                 return
+            dab = True
             dabConfig = getattr(config, "dab", None)
             slideshow = getattr(dabConfig, "slideshow", None)
             if slideshow is not None and not slideshow.value:
@@ -141,6 +151,7 @@ class GlamDABSlide(Renderer):
         except (AttributeError, TypeError, ValueError, RuntimeError, OSError):
             self.hideSlide()
         finally:
-            # Also detect replacement/removal of an image at the same path.
-            if self.instance is not None:
+            # Also detect replacement/removal of an image at the same path (DAB services only:
+            # a zap to a DAB service is reported by changed()).
+            if self.instance is not None and dab and not getattr(self, "suspended", False):
                 self.timer.start(1000, True)

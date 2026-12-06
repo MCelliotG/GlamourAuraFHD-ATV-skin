@@ -10,6 +10,7 @@ from Components.Converter.Poll import Poll
 import os
 from functools import wraps
 from os import path
+from time import monotonic
 
 def _with_snapshot(method):
 	"""Share helper results within one evaluation; never retain service data across polls."""
@@ -38,6 +39,10 @@ def _snapshot_cached(method):
 
 info = {}
 old_ecm_mtime = None
+# shared by all the GlamourAccess widgets (the infobars have ~45 of them, polled every second):
+# where the ecm file is and whether it changed are checked once per moment, not once per widget
+SHARED_TTL = 0.3
+_shared = {"path_t": -1.0, "path": None, "ecm_t": -1.0, "ecm_path": None}
 try:
 	config.softcam_actCam = ConfigText()
 	config.softcam_actCam2 = ConfigText()
@@ -322,6 +327,7 @@ class GlamourAccess(Poll, Converter):
 		global info, old_ecm_mtime
 		info = {}
 		old_ecm_mtime = None
+		_shared["path_t"] = _shared["ecm_t"] = -1.0
 
 	@cached
 	@_with_snapshot
@@ -400,7 +406,11 @@ class GlamourAccess(Poll, Converter):
 
 		return False
 
-	boolean = property(getBoolean)
+	def _booleanProperty(self):
+		self._readsBoolean = True
+		return self.getBoolean()
+
+	boolean = property(_booleanProperty)
 
 	@cached
 	@_with_snapshot
@@ -653,7 +663,21 @@ class GlamourAccess(Poll, Converter):
 			ecminfo = self.splitInfoLines(ecminfo, self.type)
 		return ecminfo
 
-	text = property(getText)
+	def _textProperty(self):
+		self._readsText = True
+		return self.getText()
+
+	text = property(_textProperty)
+
+	def _pollSignature(self):
+		"""what the widgets of this converter show (text and/or boolean, as they read it)"""
+		if not (getattr(self, "_readsText", False) or getattr(self, "_readsBoolean", False)):
+			return None
+		try:
+			return (self.getText() if getattr(self, "_readsText", False) else None,
+				self.getBoolean() if getattr(self, "_readsBoolean", False) else None)
+		except Exception:
+			return None
 
 	def read_file(self, file_path):
 		try:
@@ -716,6 +740,14 @@ class GlamourAccess(Poll, Converter):
 		return label
 
 	def CamName(self):
+		# the softcam does not change every second: its name is looked up at most every 5 seconds for all widgets
+		now = monotonic()
+		if now - _shared.get("cam_t", -10.0) > 5.0:
+			_shared["cam"] = self._camName()
+			_shared["cam_t"] = now
+		return _shared["cam"]
+
+	def _camName(self):
 		cam1 = ""
 		cam2 = ""
 		serlist = None
@@ -976,6 +1008,14 @@ class GlamourAccess(Poll, Converter):
 
 	@_snapshot_cached
 	def ecmpath(self):
+		now = monotonic()
+		if now - _shared["path_t"] > SHARED_TTL:
+			_shared["path"] = self._findEcmPath()
+			_shared["path_t"] = now
+		return _shared["path"]
+
+	@staticmethod
+	def _findEcmPath():
 		for i in range(7, 0, -1):
 			ecm_file = f"/tmp/ecm{i}.info"
 			if os.path.exists(ecm_file):
@@ -1095,6 +1135,11 @@ class GlamourAccess(Poll, Converter):
 		service = self.source.service
 		if not service or not ecmpath:
 			return info
+		now = monotonic()
+		if ecmpath == _shared["ecm_path"] and now - _shared["ecm_t"] <= SHARED_TTL and old_ecm_mtime is not None:
+			return info  # checked a moment ago by another widget
+		_shared["ecm_path"] = ecmpath
+		_shared["ecm_t"] = now
 
 		try:
 			stat = os.stat(ecmpath)
@@ -1136,5 +1181,12 @@ class GlamourAccess(Poll, Converter):
 
 		if reason != self.CHANGED_POLL:
 			self.resetCaches()
+			self._lastSignature = None
+		else:
+			# a poll redraws the widgets only when what they show changed
+			signature = self._pollSignature()
+			if signature is not None and signature == getattr(self, "_lastSignature", None):
+				return
+			self._lastSignature = signature
 
 		Converter.changed(self, (self.CHANGED_POLL,))

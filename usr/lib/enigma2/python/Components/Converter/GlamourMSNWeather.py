@@ -49,6 +49,23 @@ if weather_location == 'en-EN':
 time_update = 30
 time_update_ms = 3000
 
+# shared by all the weather widgets: the file is read and the sky is computed once a minute, not once per widget
+_fetch = {"running": False, "ts": 0}
+_cache = {"key": None, "data": None}
+
+def _weatherData(conv):
+	def fkey():
+		try:
+			st = os.stat("/tmp/weathermsn2.xml")
+			return (st.st_mtime, st.st_size)
+		except OSError:
+			return None
+	key = (fkey(), int(time.time() // 60))
+	if _cache["key"] != key:
+		_cache["data"] = conv._build()
+		_cache["key"] = (fkey(), key[1])
+	return _cache["data"]
+
 class GlamourMSNWeather(Poll, Converter, object):
 
 	VFD = 1
@@ -382,23 +399,33 @@ class GlamourMSNWeather(Poll, Converter, object):
 			self.type = self.PRECIP4
 
 		self.iConsole = iConsole()
+		self._lastText = None
 		self.poll_interval = time_update_ms
 		self.poll_enabled = True
 
 	def control_xml(self, result, retval, extra_args):
+		_fetch["running"] = False
 		if retval != 0:
 			self.write_none()
 
 	def write_none(self):
-		with open("/tmp/weathermsn2.xml", "wb") as noneweather:
-			noneweather.write("None").encode("utf8", "ignore")
-		noneweather.close()
+		try:
+			with open("/tmp/weathermsn2.xml", "w") as noneweather:
+				noneweather.write("None")
+		except OSError:
+			pass
 
 	def get_xmlfile(self):
+		# one download for all the weather widgets (not one per widget), at most once a minute
+		now = time.time()
+		if now - _fetch["ts"] < 60:
+			return
+		_fetch["running"] = True
+		_fetch["ts"] = now
 		self.iConsole.ePopen("wget -P /tmp -T2 'http://weather.service.msn.com/data.aspx?weadegreetype=%s&culture=%s&weasearchstr=%s&src=outlook' -O /tmp/weathermsn2.xml" % (degreetype, weather_location, weather_city), self.control_xml)
 
-	@cached
-	def getText(self):
+	def _build(self):
+		"""reads the weather file and computes every field (sun, moon, planets...) once for all widgets"""
 		year = float(strftime('%Y'))
 		month = float(strftime('%m'))
 		day = float(strftime('%d'))
@@ -514,10 +541,6 @@ class GlamourMSNWeather(Poll, Converter, object):
 			'Precip4': '',\
 			}
 #
-		if six.PY2:
-			wdata = open("/tmp/weathermsn2.xml")
-		else:
-			wdata = open("/tmp/weathermsn2.xml", encoding="utf-8")
 		if os.path.exists("/tmp/weathermsn2.xml"):
 			if int((time.time() - os.stat("/tmp/weathermsn2.xml").st_mtime)/60) >= time_update:
 				self.get_xmlfile()
@@ -525,9 +548,14 @@ class GlamourMSNWeather(Poll, Converter, object):
 			self.get_xmlfile()
 		if not os.path.exists("/tmp/weathermsn2.xml"):
 			self.write_none()
-			return info
-		if os.path.exists("/tmp/weathermsn2.xml") and wdata == 'None':
-			return info
+			return None
+		try:
+			with open("/tmp/weathermsn2.xml", encoding="utf-8", errors="ignore") as f:
+				wdata = f.readlines()
+		except OSError:
+			return None
+		if not wdata or wdata[0].strip() == 'None':
+			return None
 		for line in wdata:
 			try:
 				if "<weather" in line:
@@ -2139,7 +2167,14 @@ class GlamourMSNWeather(Poll, Converter, object):
 		msnweather['Moonphase'] = '%s' % phase
 		msnweather['Moonlight'] = '%s %s' % (light, six.ensure_str(six.unichr(37)))
 		msnweather['PiconMoon'] = '%s' % pic
-#
+		return msnweather
+
+	@cached
+	def getText(self):
+		info, weze = 'n/a', ''
+		msnweather = _weatherData(self)
+		if msnweather is None:
+			return info
 		if self.type == self.VFD:
 			try:
 				weze = msnweather['Skytext'].split(' ')[1]
@@ -2367,4 +2402,9 @@ class GlamourMSNWeather(Poll, Converter, object):
 	text = property(getText)
 
 	def changed(self, what):
+		# redraw only when the text changed (the data are shared and change at most once a minute)
+		text = self.getText()
+		if what[0] != self.CHANGED_CLEAR and text == self._lastText:
+			return
+		self._lastText = text
 		Converter.changed(self, (self.CHANGED_POLL,))
