@@ -13,10 +13,13 @@ try:
 except ImportError:
 	dabMetadata = None
 from Components.config import config
+import json
+import os
 import re
 import socket
 import threading
 import time
+import unicodedata
 from time import monotonic
 from urllib.parse import unquote, urlsplit
 
@@ -34,7 +37,7 @@ ICY_REFRESH = 15
 ICY_RETRY = 60            # after a failure / a station without ICY metadata
 ICY_TIMEOUT = 6
 ICY_MAX_METAINT = 256 * 1024
-_icy = {"lock": threading.Lock(), "data": {}, "busy": False}
+_icy = {"lock": threading.Lock(), "data": {}, "busy": False, "bitrate": {}}
 
 
 def _icyDecode(raw):
@@ -102,6 +105,19 @@ def _icyRequest(url, headers, deadline, redirects=3):
 		raise
 
 
+def _icyHeaderBitrate(hdr):
+	"""the nominal bitrate (kbit/s) a Shoutcast/Icecast server announces: icy-br, else ice-audio-info; 0 if none"""
+	for value in (hdr.get("icy-br", ""), (re.search(r"(?:^|;)\s*(?:ice-)?bitrate=([^;]+)", hdr.get("ice-audio-info", ""), re.I) or [None, ""])[1]):
+		match = re.match(r"\s*(\d+(?:\.\d+)?)", value or "")
+		if match:
+			rate = float(match.group(1))
+			if rate > 2000:  # a few servers give bit/s
+				rate /= 1000.0
+			if 0 < rate <= 2000:
+				return int(round(rate))
+	return 0
+
+
 def _icyFetch(url):
 	title = genre = ""
 	try:
@@ -109,6 +125,10 @@ def _icyFetch(url):
 		address, headers = _icySplitUrl(url)
 		hdr, f, sock = _icyRequest(address, headers, deadline)
 		try:
+			bitrate = _icyHeaderBitrate(hdr)
+			if bitrate:
+				with _icy["lock"]:
+					_icy["bitrate"][url] = bitrate
 			genre = _icyDecode(hdr.get("icy-genre", "").encode("latin-1", "replace"))
 			metaint = int(hdr.get("icy-metaint") or 0)
 			if 0 < metaint <= ICY_MAX_METAINT:
@@ -151,6 +171,553 @@ def icyMetadata(url):
 			thread.daemon = True
 			thread.start()
 	return (hit[1], hit[2]) if hit else ("", "")
+
+def icyBitrate(url):
+	"""bitrate (kbit/s) the server of an internet radio announces in its ICY/Icecast headers; 0 when unknown.
+	Read with the ICY metadata in the background (for players such as ServiceApp that report no bitrate tag)."""
+	if not url:
+		return 0
+	icyMetadata(url)
+	with _icy["lock"]:
+		return _icy["bitrate"].get(url, 0)
+
+
+# -------------------------------------------------------------------
+# Cover art of internet radios (RadioPicture)
+# -------------------------------------------------------------------
+# The picture for the song that is playing, saved under RADIOPICTURE_DIR; the converter returns its path.
+# Works for internet radios (ICY/stream tags), DVB radios (RDS RadioText, RT+) and DAB (DLS). In order:
+#   1. when the text names a song (Artist - Title, "Sie hören: X mit Y", RT+ ...): a search on Apple Music
+#      (Greek store), Deezer and MusicBrainz (Cover Art Archive); the matching follows MCelliotG's
+#      radiotext-coverart plugin for fm-dx-webserver, extended for Greek titles
+#   2. internet radios: the station's own panel, SonicPanel (/cp/get_info.php?p=<port>) or AzuraCast
+#      (/api/nowplaying/<station>); many panels give only the station logo, so they come second
+#   3. DAB: the MOT slideshow picture, then the station logo the ensemble sends
+#   4. the station logo: internet radios from the radio-browser.info directory (by the stream address,
+#      then by name); DVB/DAB the picon of the service
+# The network work runs in background threads; the widgets never wait for it.
+RADIOPICTURE_DIR = "/tmp/glamradiopicture"
+RADIOPICTURE_TIMEOUT = 5
+RADIOPICTURE_RETRY = 60       # how often a station without a song title and without a picture is tried again
+RADIOPICTURE_SONG_RETRY = 3600  # how often a song text without a picture is searched again
+RADIOPICTURE_FILES = 30       # pictures kept on disk
+RADIOPICTURE_LOGOS = 100      # station logos kept on disk
+RADIOPICTURE_LOGO_RETRY = 6 * 3600  # how often a station without a logo is looked up again
+RADIOBROWSER_SERVERS = ("de1", "de2", "fi1", "at1", "nl1")
+RADIOBROWSER_API = "https://%s.api.radio-browser.info/json/stations/%s"
+PICON_PATHS = ("/media/usb/%s/", "/media/usb2/%s/", "/media/hdd/%s/", "/usr/share/enigma2/%s/", "/%s/", "/media/hdd/XPicons/%s/",
+	"/media/usb/XPicons/%s/", "/usr/share/enigma2/XPicons/%s/", "/media/ba/%s/", "/media/cf/%s/")
+RADIOPICTURE_USER_AGENT = "enigma2-GlamourBase-RadioPicture/1.0"
+ITUNES_SEARCH = "https://itunes.apple.com/search"
+DEEZER_SEARCH = "https://api.deezer.com/search"
+MUSICBRAINZ_SEARCH = "https://musicbrainz.org/ws/2/recording"
+COVERARTARCHIVE = "https://coverartarchive.org/release-group/%s/front-250"
+_cover = {"lock": threading.Lock(), "data": {}, "last": {}, "panels": {}, "busy": False,
+	"logos": {}, "logoBusy": False, "picons": {}}
+# placeholder pictures of the panels: not a cover
+_COVER_PLACEHOLDERS = re.compile(r"(?:nocover|nodj|generic_song|default|placeholder|noimage|no_image)[^/]*$", re.I)
+
+_GREEK = {
+	"α": "a", "β": "v", "γ": "g", "δ": "d", "ε": "e", "ζ": "z", "η": "i", "θ": "th", "ι": "i", "κ": "k",
+	"λ": "l", "μ": "m", "ν": "n", "ξ": "x", "ο": "o", "π": "p", "ρ": "r", "σ": "s", "ς": "s", "τ": "t",
+	"υ": "y", "φ": "f", "χ": "h", "ψ": "ps", "ω": "o"
+}
+_GREEK_PAIRS = (("ου", "ou"), ("αι", "ai"), ("ει", "ei"), ("οι", "oi"), ("γγ", "ng"), ("γκ", "gk"))
+_GREEK_WORD_START = (("μπ", "b"), ("ντ", "d"))
+
+
+def _stripAccents(text):
+	return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def greeklish(text):
+	"""Greek letters in Latin, the way the Greek catalogue of Deezer writes them (Peggy Zina - Hanomaste)"""
+	text = _stripAccents((text or "").lower())
+	if not re.search("[α-ω]", text):
+		return text
+	for greek, latin in _GREEK_WORD_START:
+		text = re.sub(r"(?<![α-ω])" + greek, latin, text)
+	for greek, latin in _GREEK_PAIRS:
+		text = text.replace(greek, latin)
+	return "".join(_GREEK.get(c, c) for c in text)
+
+
+def _matchKey(text):
+	"""Text for comparing names whatever their script or spelling (ΝΤΑΛΑΡΑΣ, Ntalaras and Dalaras compare equal)"""
+	text = greeklish(text).replace("'", "").replace("’", "").replace("!", "i").replace("$", "s")  # P!nk, Ke$ha
+	text = re.sub(r"[^a-z0-9]+", " ", text)
+	for spelled, sound in (("ch", "h"), ("kh", "h"), ("ph", "f"), ("ks", "x"), ("y", "i"), ("ou", "u"),
+			("ei", "i"), ("oi", "i"), ("mp", "b"), ("nt", "d"), ("w", "o")):
+		text = text.replace(spelled, sound)
+	text = re.sub(r"(.)\1+", r"\1", text)  # double letters: Kotsiras/Kotsirras, Gianni/Giani
+	return " ".join(text.split())
+
+
+def _cleanTitle(text):
+	cleaned = re.sub(r"\s*[\(\[].*$", "", text or "")
+	cleaned = re.sub(r"\s+[-–—]\s.*$", "", cleaned)
+	cleaned = re.sub(r"\s+(?:feat\.?|ft\.?|featuring|avec|με)\s.*$", "", cleaned, flags=re.I)
+	return cleaned.strip() or (text or "")
+
+
+def _leadArtist(artist):
+	# the first of several artists: "A feat. B", "A x B", "A avec B", "A mit B", "A con B", "A με B" ...
+	first = re.split(r"\s*(?:/|;|,|&|\+|\bfeat\.?|\bft\.?|\bfeaturing\b|\bvs\.?|\bx\b|\bavec\b|\bmit\b|\bcon\b|\bcom\b|"
+		r"\bmet\b|\bμε\b|\bwith\b)\s*", artist, flags=re.I)[0].strip()
+	return first or artist
+
+
+def _fieldScore(candidate, wanted):
+	if not candidate or not wanted:
+		return 0
+	if candidate == wanted:
+		return 3
+	if candidate in wanted or wanted in candidate:
+		return 2 if min(len(candidate), len(wanted)) / float(max(len(candidate), len(wanted))) >= 0.5 else 1
+	return 0
+
+
+def _artistMatches(candidate, wanted):
+	c, w = _matchKey(candidate), _matchKey(wanted)
+	if not c or not w:
+		return False
+	if c in w or w in c:
+		return True
+	words = set(x for x in c.split() if len(x) >= 3)
+	return any(x in words for x in w.split() if len(x) >= 3)
+
+
+def _bestMatch(tracks, artist, title):
+	best, bestTotal = None, -1
+	wantArtist, wantTitle = _matchKey(artist), _matchKey(_cleanTitle(title))
+	for track in tracks:
+		titleScore = _fieldScore(_matchKey(_cleanTitle(track["title"])), wantTitle)
+		if titleScore < 2 or not _artistMatches(track["artist"], artist):
+			continue
+		total = titleScore + _fieldScore(_matchKey(track["artist"]), wantArtist)
+		if total > bestTotal:
+			best, bestTotal = track, total
+	return best
+
+
+def splitArtistTitle(text):
+	"""(artist, title) of a now-playing text, or None when it does not look like 'Artist - Title'"""
+	text = " ".join((text or "").split()).split("|")[0].strip()
+	prefix = re.match(r"^([^:]{1,15}):\s*(.+)$", text)  # Now On Air: ..., Τώρα: ...
+	if prefix and re.search(r"\s[-–—]\s", prefix.group(2)):
+		text = prefix.group(2).strip()
+	repeat = re.match(r"^(.+?)(?:\s*[-–—,;|]?\s*\1)+$", text, re.I)
+	if repeat:
+		text = repeat.group(1).strip()
+	text = re.sub(r"^\d{1,3}[.)]\s+", "", text)  # "21. BILLY PAUL - ..."
+	match = re.search(r"\s[-–—]\s", text)
+	if not match:
+		return None
+	artist, title = text[:match.start()].strip(), text[match.end():].strip()
+	if not (2 <= len(artist) <= 60 and 2 <= len(title) <= 60):
+		return None
+	return artist, title
+
+
+# what stations put before the song: "Now playing:", "Sie hören:", "En ce moment :", "Τώρα παίζει:" ...
+# Phrases are removed with or without a colon; single words only with one ("Now: X - Y", not "Now United - Y").
+_SONG_PREFIX = re.compile(r"^(?:(?:"
+	r"now playing|now on air|on air now|on air|now on|playing now|current song|current track|you are listening to|"
+	r"you're listening to|listening to|"  # English
+	r"jetzt läuft|jetzt im radio|gerade läuft|läuft gerade|im moment|sie hören|sie hoeren|ihr hört|du hörst|"  # German
+	r"en ce moment|à l'antenne|a l'antenne|vous écoutez|vous ecoutez|tu écoutes|en direct|"  # French
+	r"ora in onda|in onda ora|in onda|stai ascoltando|state ascoltando|"  # Italian
+	r"ahora suena|sonando ahora|estás escuchando|estas escuchando|en el aire|"  # Spanish
+	r"agora a tocar|a tocar|tocando agora|"  # Portuguese
+	r"nu op|nu speelt|teraz gramy|şimdi çalıyor|"  # Dutch, Polish, Turkish
+	r"τώρα παίζει|παίζει τώρα|τώρα ακούτε|τώρα ακούς|στον αέρα"  # Greek
+	r")\s*[:.\-–—]?\s+|(?:"
+	r"now|playing|jetzt|nun|aktuell|maintenant|actuellement|adesso|ora|ahora|sonando|agora|tocando|nu|teraz|şimdi|"
+	r"τώρα|ακούτε|ακούς|παίζει"
+	r")\s*[:\-–—]\s*)", re.I)
+# the word between artist and song in RDS texts that have no ' - ': "Pink mit So What", "So What von Pink",
+# "Balance ton quoi par Angèle", "Title van Artist" ... Words that are frequent inside titles (de, di, con, and)
+# are left out.
+_SONG_WITH = re.compile(r"^(.+?)\s+(?:mit|avec|med)\s+(.+)$", re.I)  # Artist mit Title
+_SONG_BY = re.compile(r"^(.+?)\s+(?:von|by|par|van|door|por|του|της|των|από|απο)\s+(.+)$", re.I)  # Title von Artist
+
+
+def _unquote(text):
+	return text.strip().strip("\"'„“”‚‘’«»").strip()
+
+
+def songCandidates(text):
+	"""(artist, title) pairs a now-playing text may mean, likeliest first (at most two).
+	Handles 'Artist - Title', 'Station - Artist - Title', a 'Now playing:' prefix in many languages,
+	'Artist mit/avec Title', 'Title von/by/par/van Artist', 'Title (Artist)' (RT+), 'Artist / Title';
+	the search tries every pair in both orders."""
+	text = " ".join((text or "").split()).split("|")[0].strip()
+	if not text or len(text) > 120:
+		return []
+	pairs = []
+
+	def add(artist, title):
+		artist, title = _unquote(artist), _unquote(title)
+		if 2 <= len(artist) <= 60 and 2 <= len(title) <= 60 and (artist, title) not in pairs:
+			pairs.append((artist, title))
+
+	stripped = _SONG_PREFIX.sub("", text, count=1).strip()
+	parts = [p for p in re.split(r"\s[-–—]\s", stripped) if p.strip()]
+	if len(parts) >= 3:  # 'NDR 2 - Artist - Title'
+		add(parts[-2], parts[-1])
+	song = splitArtistTitle(stripped) or splitArtistTitle(text)
+	if song:
+		add(*song)
+	if not pairs:
+		if len(stripped) <= 90:
+			match = _SONG_WITH.match(stripped)  # Pink mit So What
+			if match:
+				add(match.group(1), match.group(2))
+			match = _SONG_BY.match(stripped)  # So What von Pink
+			if match:
+				add(match.group(2), match.group(1))
+		match = re.match(r"^(.+?)\s*\(([^()]+)\)$", stripped)  # RT+: Title (Artist)
+		if match:
+			add(match.group(2), match.group(1))
+		match = re.match(r"^(.+?)\s+/\s+(.+)$", stripped)  # Artist / Title
+		if match:
+			add(match.group(1), match.group(2))
+	return pairs[:2]
+
+
+def _httpGet(url, binary=False, limit=2 * 1024 * 1024):
+	import ssl
+	from urllib.request import Request, urlopen
+	context = ssl.create_default_context()
+	context.check_hostname = False
+	context.verify_mode = ssl.CERT_NONE  # public data only: old boxes often lack current CA certificates
+	request = Request(url, headers={"User-Agent": RADIOPICTURE_USER_AGENT, "Accept": "*/*"})
+	response = urlopen(request, timeout=RADIOPICTURE_TIMEOUT, context=context)
+	try:
+		data = response.read(limit + 1)
+	finally:
+		response.close()
+	if len(data) > limit:
+		raise IOError("response too large")
+	return data if binary else json.loads(data.decode("utf-8", "replace"))
+
+
+def _itunesTracks(params):
+	from urllib.parse import urlencode
+	params = dict(params, entity="song", country="GR")
+	data = _httpGet(ITUNES_SEARCH + "?" + urlencode(params))
+	return [{"artist": t.get("artistName") or "", "title": t.get("trackName") or "",
+		"art": (t.get("artworkUrl100") or "").replace("100x100bb", "300x300bb")} for t in (data or {}).get("results") or []]
+
+
+def _deezerTracks(query, limit):
+	from urllib.parse import urlencode
+	data = _httpGet(DEEZER_SEARCH + "?" + urlencode({"q": query, "limit": limit}))
+	return [{"artist": (t.get("artist") or {}).get("name") or "", "title": t.get("title") or "",
+		"art": (t.get("album") or {}).get("cover_medium") or ""} for t in (data or {}).get("data") or []]
+
+
+def _luceneTerm(text):
+	return '"%s"' % re.sub(r'[\\"]', " ", text).strip()
+
+
+def _musicbrainzTracks(artist, title):
+	from urllib.parse import urlencode
+	query = "artist:%s AND recording:%s" % (_luceneTerm(artist), _luceneTerm(_cleanTitle(title)))
+	data = _httpGet(MUSICBRAINZ_SEARCH + "?" + urlencode({"query": query, "fmt": "json", "limit": 10}))
+	tracks = []
+	for recording in (data or {}).get("recordings") or []:
+		credit = " ".join(c.get("name", "") + c.get("joinphrase", "") for c in recording.get("artist-credit") or [])
+		for release in recording.get("releases") or []:
+			group = (release.get("release-group") or {}).get("id")
+			if group:
+				# the Cover Art Archive answers 404 when the album has no cover: then the next source is tried
+				tracks.append({"artist": credit, "title": recording.get("title") or "", "art": COVERARTARCHIVE % group})
+				break
+	return tracks
+
+
+def _searchProviders(artist, title):
+	"""(name, search by artist, general search) of each catalogue, in order"""
+	greek = bool(re.search("[Ͱ-Ͽἀ-῿]", artist + title))
+	itunes = ("itunes",
+		lambda: _itunesTracks({"term": artist, "attribute": "artistTerm", "limit": 25}),
+		lambda: _itunesTracks({"term": "%s %s" % (artist, title), "limit": 5}))
+	# Deezer finds nothing in Greek letters: its Greek catalogue is written in Latin
+	a, t = (greeklish(artist), greeklish(title)) if greek else (artist, title)
+	deezer = ("deezer",
+		lambda: _deezerTracks('artist:"%s"' % a, 25),
+		lambda: _deezerTracks("%s %s" % (a, t), 5))
+	musicbrainz = ("musicbrainz", lambda: _musicbrainzTracks(artist, title), None)
+	return itunes, deezer, musicbrainz
+
+
+def _searchCovers(artist, title):
+	"""cover URLs of a song, best first: one per catalogue that knows it"""
+	for interpretation in ((artist, title), (title, artist)):  # some stations send 'Title - Artist'
+		wantArtist, wantTitle = _leadArtist(interpretation[0]), interpretation[1]
+		for name, byArtist, general in _searchProviders(wantArtist, wantTitle):
+			for search in (byArtist, general):
+				if search is None:
+					continue
+				try:
+					track = _bestMatch(search(), wantArtist, wantTitle)
+				except Exception:
+					track = None
+				if track and track["art"]:
+					yield track["art"]
+					break
+
+
+def _searchCover(artist, title):
+	"""cover URL of a song, or ''"""
+	return next(_searchCovers(artist, title), "")
+
+
+def _panelCover(url):
+	"""cover URL from the station's own panel; (found, url): found is False when the host has no known panel"""
+	parts = urlsplit(url)
+	host = (parts.hostname or "").lower()
+	base = "https://" + parts.netloc.split("@")[-1].split(":")[0]
+	segments = [s for s in parts.path.split("/") if s]
+	with _cover["lock"]:
+		known = _cover["panels"].get(host)
+	tries = []
+	# SonicPanel: https://host/<port>/stream or http://host:<port>/stream
+	port = parts.port or (int(segments[0]) if segments and segments[0].isdigit() else 0)
+	if port and known in (None, "sonicpanel"):
+		tries.append(("sonicpanel", "%s/cp/get_info.php?p=%d" % (base, port)))
+	# AzuraCast: https://host/listen/<station>/radio.mp3
+	if len(segments) >= 2 and segments[0] == "listen" and known in (None, "azuracast"):
+		tries.append(("azuracast", "%s/api/nowplaying/%s" % (base, segments[1])))
+	for kind, api in tries:
+		try:
+			data = _httpGet(api)
+		except Exception:
+			continue
+		if kind == "sonicpanel" and isinstance(data, dict) and "art" in data:
+			art = data.get("art") or ""
+		elif kind == "azuracast" and isinstance(data, dict) and "now_playing" in data:
+			art = ((data.get("now_playing") or {}).get("song") or {}).get("art") or ""
+		else:
+			continue
+		with _cover["lock"]:
+			_cover["panels"][host] = kind
+		if art and not _COVER_PLACEHOLDERS.search(urlsplit(art).path):
+			return True, art
+		return True, ""
+	if tries and known is None:
+		with _cover["lock"]:
+			_cover["panels"][host] = "none"
+	return False, ""
+
+
+def _saveImage(art, folder, keep, svg=False):
+	"""the picture at art saved in folder (the newest keep files are kept); its path"""
+	import hashlib
+	if not os.path.isdir(folder):
+		os.makedirs(folder)
+	path = os.path.join(folder, hashlib.md5(art.encode("utf-8")).hexdigest())
+	for ext in (".jpg", ".png", ".svg"):
+		if os.path.isfile(path + ext):
+			return path + ext
+	data = _httpGet(art, binary=True)
+	head = data[:256].lstrip()
+	if data.startswith(b"\x89PNG"):
+		ext = ".png"
+	elif data.startswith(b"\xff\xd8"):
+		ext = ".jpg"
+	elif svg and (head.startswith(b"<svg") or (head.startswith(b"<?xml") and b"<svg" in data[:2048])):
+		ext = ".svg"
+	else:
+		raise IOError("not a PNG/JPEG picture")
+	with open(path + ".tmp", "wb") as f:
+		f.write(data)
+	os.rename(path + ".tmp", path + ext)
+	files = sorted((os.path.join(folder, n) for n in os.listdir(folder) if os.path.isfile(os.path.join(folder, n))),
+		key=os.path.getmtime)
+	for old in files[:-keep]:
+		try:
+			os.remove(old)
+		except OSError:
+			pass
+	return path + ext
+
+
+def _saveCover(art):
+	return _saveImage(art, RADIOPICTURE_DIR, RADIOPICTURE_FILES)
+
+
+def _tryCovers(arts):
+	for art in arts:
+		try:
+			return _saveCover(art)
+		except Exception:
+			continue  # no such picture (Cover Art Archive 404) or a network error: next source
+	return ""
+
+
+def _coverFetch(key, text, url):
+	path, retry = "", RADIOPICTURE_RETRY
+	try:
+		songs = songCandidates(text)
+		if songs:
+			retry = RADIOPICTURE_SONG_RETRY
+		for song in songs:
+			path = _tryCovers(_searchCovers(*song))
+			if path:
+				break
+		if not path and url:
+			found, art = _panelCover(url)
+			if art:
+				path = _tryCovers([art])
+				if path and songs:
+					retry = RADIOPICTURE_RETRY  # a panel picture: look again for the song's own cover
+	except Exception:
+		path = ""
+	with _cover["lock"]:
+		_cover["data"][(key, text)] = (time.time(), path, retry)
+		_cover["last"][key] = path
+		_cover["busy"] = False
+
+
+def radioPicture(key, text, url=""):
+	"""path of the picture of the song now playing on a station (key: its stream address or service
+	reference; url: the stream address of an internet radio); fetched in the background, never blocks"""
+	if not key:
+		return ""
+	now = time.time()
+	with _cover["lock"]:
+		hit = _cover["data"].get((key, text))
+		due = hit is None or (hit[1] and not os.path.isfile(hit[1])) or now - hit[0] > hit[2] and (
+			not hit[1] or not text)  # no picture yet, or a panel picture without a song title to tell a new song
+		if due and not _cover["busy"]:
+			_cover["busy"] = True
+			_cover["inflight"] = (key, text)
+			if len(_cover["data"]) > 64:
+				_cover["data"] = {k: v for k, v in _cover["data"].items() if k[0] == key}
+			_cover["data"][(key, text)] = (now, hit[1] if hit else "", hit[2] if hit else RADIOPICTURE_RETRY)
+			thread = threading.Thread(target=_coverFetch, args=(key, text, url), name="GlamRadioPicture")
+			thread.daemon = True
+			thread.start()
+		if hit and hit[1]:
+			return hit[1]
+		if _cover["busy"] and _cover.get("inflight") == (key, text):
+			# the previous song's picture stays until the new one is known
+			return _cover["last"].get(key, "")
+		return ""
+
+
+def _radioBrowser(query):
+	"""an answer of the radio-browser.info directory, trying its servers in turn; None when none answers"""
+	for server in RADIOBROWSER_SERVERS:
+		try:
+			return _httpGet(RADIOBROWSER_API % (server, query))
+		except Exception:
+			continue
+	return None
+
+
+def _logoCandidates(url, name):
+	"""favicon addresses of the station, best first: found by its stream address, then by its name"""
+	from urllib.parse import quote, urlencode
+	variants = []
+	for variant in (url, url.rstrip(";/"), re.sub(r"/;.*$", "/", url), re.sub(r"/;.*$", "", url)):
+		if variant and variant not in variants:
+			variants.append(variant)
+	for variant in variants:
+		stations = _radioBrowser("byurl?" + urlencode({"url": variant}))
+		if stations is None:
+			return  # the directory does not answer: try again later
+		for station in stations:
+			if station.get("favicon"):
+				yield station["favicon"]
+	clean = re.sub(r"\s*-\s*\d+\s*kbit/s.*$", "", name or "", flags=re.I).strip()
+	if len(clean) < 3:
+		return
+	stations = _radioBrowser("byname/%s?%s" % (quote(clean), urlencode({"hidebroken": "true", "order": "clickcount",
+		"reverse": "true", "limit": 20}))) or []
+	want = _matchKey(clean)
+	ranked = sorted((s for s in stations if s.get("favicon")), key=lambda s: (_matchKey(s.get("name", "")) != want,
+		(s.get("countrycode") or "") not in ("GR", "CY")))
+	for station in ranked[:3]:
+		if _matchKey(station.get("name", "")) == want or want in _matchKey(station.get("name", "")):
+			yield station["favicon"]
+
+
+def _logoFetch(url, name):
+	path = ""
+	try:
+		for art in _logoCandidates(url, name):
+			try:
+				path = _saveImage(art, os.path.join(RADIOPICTURE_DIR, "logos"), RADIOPICTURE_LOGOS, svg=True)
+				break
+			except Exception:
+				continue
+	except Exception:
+		path = ""
+	with _cover["lock"]:
+		_cover["logos"][url] = (time.time(), path)
+		_cover["logoBusy"] = False
+
+
+def stationLogo(url, name):
+	"""path of the logo of an internet radio, from the radio-browser.info directory; looked up in the background"""
+	if not url:
+		return ""
+	now = time.time()
+	with _cover["lock"]:
+		hit = _cover["logos"].get(url)
+		path = hit[1] if hit else ""
+		if path and not os.path.isfile(path):
+			path, hit = "", None
+		due = hit is None or not path and now - hit[0] > RADIOPICTURE_LOGO_RETRY
+		if due and not _cover["logoBusy"]:
+			_cover["logoBusy"] = True
+			_cover["logos"][url] = (now, "")
+			thread = threading.Thread(target=_logoFetch, args=(url, name), name="GlamRadioLogo")
+			thread.daemon = True
+			thread.start()
+		return path
+
+
+def piconFile(ref, name, folder="picon"):
+	"""the picon of a service: by its reference (the same names as the picons of the skin), then by its name"""
+	if not ref:
+		return ""
+	key = (ref, folder)
+	with _cover["lock"]:
+		hit = _cover["picons"].get(key)
+	if hit is not None and (not hit or os.path.isfile(hit)):
+		return hit
+	fields = ref.upper().split(":")[:10]
+	names = []
+	if len(fields) >= 10:
+		names.append("_".join(fields).rstrip("_"))
+		alt = list(fields)
+		if alt[2] != "2":
+			alt[2] = "1"
+		if alt[0] in ("4097", "5001", "5002", "5003"):
+			alt[0] = "1"
+		names.append("_".join(alt).rstrip("_"))
+	plain = _stripAccents(name or "").replace("&", "and").replace("+", "plus").replace("*", "star").lower()
+	plain = re.sub("[^a-z0-9]", "", plain)
+	if plain:
+		names.append(plain)
+	found = ""
+	for candidate in names:
+		for path in PICON_PATHS:
+			picture = (path % folder) + candidate + ".png"
+			if os.path.isfile(picture):
+				found = picture
+				break
+		if found:
+			break
+	with _cover["lock"]:
+		if len(_cover["picons"]) > 200:
+			_cover["picons"].clear()
+		_cover["picons"][key] = found
+	return found
 
 
 # -------------------------------------------------------------------
@@ -468,7 +1035,8 @@ class GlamourBase(Poll, Converter, object):
 		"IsRadioTextRDS": 61, "IsRadioTextDLS": 62, "IsRadioTextEPG": 63,
 		"IsRadioTextMETA": 70,
 		"IsRadioService": 64, "DABSampleRate": 65, "DABChannelMode": 66,
-		"DABStereo": 67, "IsStereo": 68, "IsJointStereo": 69, "RadioOrbital": 1
+		"DABStereo": 67, "IsStereo": 68, "IsJointStereo": 69, "RadioOrbital": 1,
+		"RadioPicture": 71, "HasRadioPicture": 72, "DABSlide": 73
 	}
 	for key, value in TYPE_MAP.items():
 		locals()[key.upper()] = value
@@ -491,6 +1059,7 @@ class GlamourBase(Poll, Converter, object):
 		self.isRdsText = self.type in (self.RADIOTEXTIFNOEVENT, self.RTPTEXTIFNOEVENT, self.RADIOTEXTOREVENT, self.RTPTEXTOREVENTDESCRIPTION, self.ISRADIOTEXTRDS, self.ISRADIOTEXTDLS, self.ISRADIOTEXTEPG, self.ISRADIOTEXTMETA)
 		if self.type in (self.RADIOTEXTIFNOEVENT, self.RTPTEXTIFNOEVENT):
 			self.poll_enabled = False
+		self.isRadioPicture = self.type in (self.RADIOPICTURE, self.HASRADIOPICTURE, self.DABSLIDE)
 
 	# ------- COMMON VARIABLES / HELPERS -------
 
@@ -1127,8 +1696,88 @@ class GlamourBase(Poll, Converter, object):
 	def rdsTextOrEvent(self):
 		return self.radioTextData(self.type == self.RTPTEXTOREVENTDESCRIPTION)[0]
 
+	def dabSlideFile(self, info):
+		"""path of the MOT slideshow picture of a DAB service, when the slideshow is on; or ''"""
+		field = getattr(iServiceInformation, "sTagPreviewImage", None)
+		if field is None or info is None or not self.isDABService(info):
+			return ""
+		slideshow = getattr(getattr(config, "dab", None), "slideshow", None)
+		if slideshow is not None and not slideshow.value:
+			return ""
+		path = info.getInfoString(field) or ""
+		return path if isinstance(path, str) and path.startswith("/") and os.path.isfile(path) else ""
+
+	def rdsSongText(self, service):
+		"""the RDS/DLS text that names the song: RT+ when it does, else RadioText"""
+		try:
+			decoder = service.rdsDecoder()
+		except (AttributeError, TypeError, RuntimeError):
+			decoder = None
+		if decoder is None:
+			return ""
+		texts = []
+		for field in (iRdsDecoder.RtpText, iRdsDecoder.RadioText):
+			try:
+				texts.append(" ".join((decoder.getText(field) or "").split()))
+			except (AttributeError, TypeError, ValueError, RuntimeError):
+				texts.append("")
+		rtp, rt = texts
+		return rtp if rtp and songCandidates(rtp) else rt or rtp
+
+	def radioPictureFile(self):
+		"""picture for the radio now playing (RadioPicture): the song's cover, else the station's picture; or ''"""
+		try:
+			service = self.source.service
+			info = service.info() if service is not None else None
+			if info is None:
+				return ""
+			url = self._stream_url(info)
+			dab = self.isDABService(info)
+			if not url and not self.isRadioService(info):
+				return ""
+			ref = info.getInfoString(iServiceInformation.sServiceref) or ""
+			if url:
+				title = " ".join((info.getInfoString(iServiceInformation.sTagTitle) or "").split())
+				artist = " ".join((info.getInfoString(iServiceInformation.sTagArtist) or "").split())
+				if not title and not artist:
+					title = icyMetadata(url)[0]
+				elif title and artist and not re.search(r"\s[-\u2013\u2014]\s", title):
+					title = "%s - %s" % (artist, title)
+				picture = radioPicture(url, title or artist, url)
+			else:
+				key = ":".join(ref.split(":")[:10])
+				picture = radioPicture(key, self.rdsSongText(service))
+			if picture:
+				return picture
+			# no cover: the station's own picture
+			if dab:
+				picture = self.dabSlideFile(info)
+				imageField = getattr(iServiceInformation, "sTagImage", None)
+				if not picture and imageField is not None:
+					image = info.getInfoString(imageField) or ""
+					picture = image if isinstance(image, str) and image.startswith("/") and os.path.isfile(image) else ""
+				if picture:
+					return picture
+			name = info.getName() or ""
+			if url:
+				width = info.getInfo(iServiceInformation.sVideoWidth)
+				if self.isRadioService(info) or width is None or width <= 0:
+					return stationLogo(url, name) or piconFile(ref, name)
+				return ""
+			return piconFile(ref, name)
+		except (AttributeError, TypeError, ValueError, RuntimeError):
+			return ""
+
 	@cached
 	def getText(self):
+		if self.type == self.DABSLIDE:
+			try:
+				service = self.source.service
+				return self.dabSlideFile(service.info() if service is not None else None)
+			except (AttributeError, TypeError, ValueError, RuntimeError):
+				return ""
+		if self.isRadioPicture:
+			return self.radioPictureFile()
 		if self.isRdsText:
 			if self.type in (self.RADIOTEXTOREVENT, self.RTPTEXTOREVENTDESCRIPTION):
 				return self.rdsTextOrEvent()
@@ -1301,6 +1950,8 @@ class GlamourBase(Poll, Converter, object):
 	def getBoolean(self):
 		if self.isDABTemplate or self.converterName == "RadioOrbital":
 			return bool(self.text)
+		if self.isRadioPicture:
+			return bool(self.getText())
 		if self.type == self.ISRADIOSERVICE:
 			try:
 				service = self.source.service
@@ -1436,12 +2087,14 @@ class GlamourBase(Poll, Converter, object):
 				self._lastRadioText = text
 			Converter.changed(self, what)
 			return
-		if self.isRdsText:
+		if self.isRdsText or self.isRadioPicture:
 			# Forward RDS, EPG, start/end and clear notifications to invalidate
-			# cached text. Keep the existing DVB update path below unchanged.
-			if what[0] == self.CHANGED_POLL and self._pollUnchanged():
-				return
-			self._lastSignature = None
+			# cached text. A poll is forwarded only when what the widgets show changed.
+			if what[0] == self.CHANGED_POLL:
+				if self._pollUnchanged():
+					return
+			else:
+				self._lastSignature = None
 			Converter.changed(self, what)
 			return
 		if what[0] == self.CHANGED_SPECIFIC:

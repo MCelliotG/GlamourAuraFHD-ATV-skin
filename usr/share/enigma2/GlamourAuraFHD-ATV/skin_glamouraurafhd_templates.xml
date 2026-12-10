@@ -2226,7 +2226,7 @@
       <convert type="GlamourMSNWeather">Lowtemp0</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/timesep.png" position="139,50" zPosition="6" size="6,120" alphatest="blend" transparent="1" />
-    <widget source="session.CurrentService" render="GlamPiconUni" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="150,60" size="60,60" zPosition="4" alphatest="blend">
+    <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="150,60" size="60,60" zPosition="4" alphatest="blend">
       <convert type="GlamourMSNWeather">Picon0</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/WeatherIcons/humidity.png" position="230,120" zPosition="5" size="30,30" alphatest="blend" transparent="1" />
@@ -2279,7 +2279,7 @@
     <widget source="global.CurrentTime" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low1" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
       <convert type="GlamourMSNWeather">Lowtemp1</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamPiconUni" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="150,90" size="60,60" zPosition="4" alphatest="blend">
+    <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="150,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="GlamourMSNWeather">Picon1</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="50,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext1" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
@@ -2299,7 +2299,7 @@
     <widget source="global.CurrentTime" render="Label" position="230,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low2" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
       <convert type="GlamourMSNWeather">Lowtemp2</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamPiconUni" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="325,90" size="60,60" zPosition="4" alphatest="blend">
+    <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="325,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="GlamourMSNWeather">Picon2</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
@@ -2312,7 +2312,7 @@
     <widget source="global.CurrentTime" render="Label" position="510,942" zPosition="1" size="100,40" font="Numbers; 36" halign="center" text="+100 F" transparent="1" foregroundColor="cyan" noWrap="1" backgroundColor="black" valign="top">
       <convert type="GlamourMSNWeather">Temp</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamPiconUni" path="GlamourAuraFHD-ATV/WeatherIcons/small/" position="610,942" size="40,40" zPosition="5" alphatest="blend" transparent="1">
+    <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/small/" position="610,942" size="40,40" zPosition="5" alphatest="blend" transparent="1">
       <convert type="GlamourMSNWeather">Picon</convert>
     </widget>
   </screen>
@@ -2768,7 +2768,7 @@
       <convert type="ConditionalShowHide" />
     </widget>
     <ePixmap pixmap="GACommon/icons/audio/audio_off.png" position="1110,947" size="84,30" zPosition="1" alphatest="blend" transparent="1" />
-    <widget source="session.CurrentService" position="1110,947" render="GlamBaseIcons" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
+    <widget source="session.CurrentService" position="1110,947" render="GlamPix" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
       <convert type="GlamourAudioInfo">AudioIcon</convert>
     </widget>
     <ePixmap pixmap="GACommon/icons/infobar/dolby_off.png" position="1400,947" size="84,30" zPosition="1" alphatest="blend" transparent="1" />
@@ -2899,10 +2899,10 @@
       <convert type="GlamourBase">Fps</convert>
     </widget>
     <!-- Network info -->
-    <widget source="session.CurrentService" render="GlamBaseIcons" position="907,947" size="36,30" path="icons/network" alphatest="blend" transparent="1" zPosition="12">
+    <widget source="session.CurrentService" render="GlamPix" position="907,947" size="36,30" path="icons/network" alphatest="blend" transparent="1" zPosition="12">
       <convert type="GlamourNetInfo">Icon</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamBaseIcons" position="934,965" size="10,12" path="icons/network" alphatest="blend" transparent="1" zPosition="13">
+    <widget source="session.CurrentService" render="GlamPix" position="934,965" size="10,12" path="icons/network" alphatest="blend" transparent="1" zPosition="13">
       <convert type="GlamourNetInfo">WifiBandIcon</convert>
     </widget>
   </screen>
@@ -3281,6 +3281,681 @@
     <!-- WEATHER Current Temp on Infobar -->
     <panel name="WeatherOnInfobar" />
   </screen>
+  <!-- 08c. CHANNEL SELECTION RADIO ELEMENTS -->
+  <!-- Event Infos -->
+  <screen name="RadioEventInfos" flags="wfNoBorder">
+    <widget source="session.CurrentService" render="Label" position="215,30" size="565,100" font="RegularB; 34" backgroundColor="sky" transparent="1" valign="bottom" halign="center" foregroundColor="white" zPosition="7">
+      <convert type="ServiceName">Name</convert>
+    </widget>
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="50,190" size="715,50" font="RegularB; 36" backgroundColor="grey2" transparent="1" valign="center" halign="center" noWrap="1" foregroundColor="black" zPosition="7">
+      <convert type="EventName">Name</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="45,135" size="95,45" font="Numbers; 42" backgroundColor="background20" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1">
+      <convert type="EventTime">StartTime</convert>
+      <convert type="ClockToText">
+      </convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="675,135" size="95,45" font="Numbers; 42" backgroundColor="background20" transparent="1" valign="center" zPosition="6" halign="center" noWrap="1">
+      <convert type="EventTime">EndTime</convert>
+      <convert type="ClockToText">Format:%H:%M</convert>
+    </widget>
+    <eLabel position="150,158" size="515,2" backgroundColor="darkgrey" foregroundColor="darkgrey" zPosition="2" />
+    <widget source="ServiceEvent" render="Progress" pixmap="GlamourAuraFHD-ATV/pointers/pointer_white.png" alphatest="blend" position="150,155" size="515,8" transparent="1" zPosition="1">
+      <convert type="EventTime">Progress</convert>
+    </widget>
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="55,265" size="720,520" font="RegularB; 29" backgroundColor="background20" transparent="1" valign="top" zPosition="8">
+      <convert type="EventName">ExtendedDescription</convert>
+    </widget>
+  </screen>
+  <!-- Program Infos  -->
+  <screen name="RadioProgramInfos" flags="wfNoBorder">
+    <ePixmap pixmap="GACommon/icons/infobar/stereo_off.png" position="55,795" size="50,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/infobar/stereo_on.png" position="55,795" size="50,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="GlamourBase">IsStereo</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/infobar/joint_stereo_on.png" position="55,795" size="50,30" zPosition="3" alphatest="blend" transparent="1">
+      <convert type="GlamourBase">IsJointStereo</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/icons/infobar/hbbtv_off.png" position="145,833" size="60,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" position="145,833" size="60,30" zPosition="2" pixmap="GACommon/icons/infobar/hbbtv_on.png" alphatest="blend" transparent="1">
+      <convert type="ServiceInfo">HasHBBTV</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/icons/audio/audio_off.png" position="55,833" size="84,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" position="55,833" render="GlamPix" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
+      <convert type="GlamourAudioInfo">AudioIcon</convert>
+    </widget>
+    <ePixmap pixmap="GACommon/icons/infobar/rec_off.png" position="345,833" zPosition="1" size="49,30" alphatest="blend" transparent="1" />
+    <widget source="session.RecordState" render="Pixmap" pixmap="GACommon/icons/infobar/rec_on.png" position="345,833" size="49,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="ConditionalShowHide">Blink</convert>
+    </widget>
+    <ePixmap pixmap="GACommon/icons/infobar/crypt_off.png" position="300,833" size="36,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/infobar/crypt_on.png" position="300,833" size="36,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="ServiceInfo">IsCrypted</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+  </screen>
+  <!-- RDS Info  -->
+  <screen name="RadioRDSInfo" flags="wfNoBorder">
+    <ePixmap pixmap="GACommon/icons/dab/rds-dls_off.png" position="230,795" size="50,30" alphatest="blend" zPosition="3" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/rds-rds_on.png" position="230,795" size="50,30" alphatest="blend" transparent="1" zPosition="4">
+      <convert type="GlamourBase">IsRadioTextRDS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/rds-dls_on.png" position="230,795" size="50,30" alphatest="blend" transparent="1" zPosition="4">
+      <convert type="GlamourBase">IsRadioTextDLS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/rds-epg_on.png" position="230,795" size="50,30" alphatest="blend" transparent="1" zPosition="4">
+      <convert type="GlamourBase">IsRadioTextEPG</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/rds-meta_on.png" position="230,795" size="50,30" alphatest="blend" transparent="1" zPosition="4">
+      <convert type="GlamourBase">IsRadioTextMETA</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/icons/infobar/rass_off.png" position="210,826" size="84,37" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="RdsDecoder" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/infobar/rass_on.png" position="210,826" size="84,37" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="RdsInfo">RasInteractiveAvailable</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="285,795" size="125,35" font="Numbers; 30" zPosition="6" backgroundColor="background20" transparent="1" foregroundColor="cyan" noWrap="1" halign="left" valign="center">
+      <convert type="GlamourBitrate">A:%ACUR kb/s</convert>
+    </widget>
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="725,790" size="950,40" font="LCDA; 34" halign="center" valign="center" foregroundColor="cyan" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS Text Sample">
+      <convert type="GlamourBase">RadioTextOrEvent</convert>
+    </widget>
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="725,830" size="950,35" font="Regular; 27" halign="center" valign="top" foregroundColor="amarillo" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS Text Sample">
+      <convert type="GlamourBase">RtpTextOrEventDescription</convert>
+    </widget>
+    <widget source="session.CurrentService" render="GlamPix" position="1690,790" size="180,180" zPosition="17" scale="fit" transparent="1" alphatest="on">
+      <convert type="GlamourBase">RadioPicture</convert>
+    </widget>
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/clockglowtl.png" position="1690,790" size="65,60" alphatest="blend" transparent="1" zPosition="5" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/clockglowbr.png" position="1805,914" size="65,60" alphatest="blend" transparent="1" zPosition="5" />
+  </screen>
+  <!-- DAB / DAB+ info -->
+  <screen name="RadioDABInfo" flags="wfNoBorder">
+    <widget source="session.CurrentService" render="GlamPix" scale="fit" refresh="1000" position="105,325" size="600,400" zPosition="7" transparent="1" alphatest="on">
+      <convert type="GlamourBase">DABSlide</convert>
+    </widget>
+    <ePixmap pixmap="GACommon/icons/dab/dab_off.png" position="110,795" size="60,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/dab_on.png" position="110,795" size="60,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="GlamourBase">IsDAB</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/dabplus_on.png" position="110,795" size="60,30" zPosition="3" alphatest="blend" transparent="1">
+      <convert type="GlamourBase">IsDABPlus</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/icons/dab/mot_off.png" position="175,795" size="50,30" zPosition="1" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/dab/mot_on.png" position="175,795" size="50,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="GlamourBase">HasMOT</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="410,795" size="315,35" font="Numbers; 30" halign="left" valign="center" noWrap="1" transparent="1" backgroundColor="background20" foregroundColor="lightciel" zPosition="6">
+      <convert type="GlamourBase">DABProtection | DABPTY</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="410,833" size="315,35" font="Numbers; 30" halign="left" valign="center" noWrap="1" transparent="1" backgroundColor="background20" foregroundColor="amarillo" zPosition="6">
+      <convert type="GlamourBase">DABLanguage | DABSampleRate | DABChannelMode</convert>
+    </widget>
+  </screen>
+  <!-- Signal and Orbital Infos  -->
+  <screen name="RadioSignalInfos" flags="wfNoBorder">
+    <eLabel text="SNR:" position="1315,867" size="65,35" halign="left" font="Regular; 26" backgroundColor="background20" transparent="1" valign="center" zPosition="2" />
+    <widget source="session.FrontendStatus" render="Label" position="1375,867" size="100,35" font="Regular; 26" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan1" zPosition="3">
+      <convert type="FrontendInfo">SNR</convert>
+    </widget>
+    <eLabel text="BER:" position="1500,867" size="60,35" halign="left" font="Regular; 26" backgroundColor="background20" transparent="1" valign="center" zPosition="2" />
+    <widget source="session.FrontendStatus" render="Label" position="1555,867" size="120,35" font="Regular; 27" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan" valign="center" zPosition="3">
+      <convert type="FrontendInfo">BER</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="55,867" size="520,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="lightciel" text="Frequency">
+      <convert type="GlamourBase">FreqInfo</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="1205,937" size="470,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="cyan1" text="Orbital">
+      <convert type="GlamourBase">Orbital</convert>
+    </widget>
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="800,937" size="400,35" backgroundColor="background20" transparent="1" zPosition="13" font="Regular; 26" halign="center" valign="center" noWrap="1" foregroundColor="cyan" text="Provider">
+      <convert type="ServiceName">Provider</convert>
+    </widget>
+    <!-- Frequency Info  -->
+    <widget position="50,995" size="720,40" source="ServiceEvent" render="GlamTP" font="RegularB;26" noWrap="1" halign="left" valign="center" backgroundColor="grey2" zPosition="8" transparent="1" foregroundColor="black" />
+  </screen>
+  <!-- Picon  -->
+  <screen name="RadioPicons" flags="wfNoBorder">
+    <eLabel position="578,880" size="2,90" halign="center" font="Regular; 25" backgroundColor="blue" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="blue" />
+    <eLabel position="1682,790" size="1,75" halign="center" font="Regular; 25" backgroundColor="cyan" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="cyan" />
+    <widget source="ServiceEvent" render="Picon" position="45,30" zPosition="8" size="167,100" transparent="1" alphatest="blend">
+      <convert type="ServiceName">Reference</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Picon" position="105,325" zPosition="4" size="600,400" transparent="1" alphatest="blend">
+      <convert type="ServiceName">Reference</convert>
+    </widget>
+  </screen>
+  <!-- Tuner Info  -->
+  <screen name="RadioTunerInfo" flags="wfNoBorder">
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_a_un.png" position="585,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_A</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_a_av.png" position="585,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">1</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_a_on.png" position="585,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">0,0</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_b_un.png" position="610,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_B</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_b_av.png" position="610,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">2</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_b_on.png" position="610,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">1,1</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_c_un.png" position="635,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_C</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_c_av.png" position="635,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">4</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_c_on.png" position="635,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">2,2</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_d_un.png" position="660,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_D</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_d_av.png" position="660,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">8</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_d_on.png" position="660,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">3,3</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_e_un.png" position="685,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_E</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_e_av.png" position="685,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">16</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_e_on.png" position="685,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">4,4</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_f_un.png" position="710,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_F</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_f_av.png" position="710,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">32</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_f_on.png" position="710,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">5,5</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_g_un.png" position="735,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_G</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_g_av.png" position="735,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">64</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_g_on.png" position="735,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">6,6</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_h_un.png" position="760,880" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_H</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_h_av.png" position="760,880" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">128</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_h_on.png" position="760,880" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">7,7</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_i_un.png" position="585,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_I</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_i_av.png" position="585,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">256</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_i_on.png" position="585,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">8,8</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_j_un.png" position="610,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_J</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_j_av.png" position="610,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">512</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_j_on.png" position="610,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">9,9</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_k_un.png" position="635,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_K</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_k_av.png" position="635,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">1024</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_k_on.png" position="635,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">10,10</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_l_un.png" position="660,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_L</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_l_av.png" position="660,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">2048</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_l_on.png" position="660,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">11,11</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_m_un.png" position="685,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_M</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_m_av.png" position="685,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">4096</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_m_on.png" position="685,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">12,12</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_n_un.png" position="710,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_N</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_n_av.png" position="710,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">8192</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_n_on.png" position="710,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">13,13</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_o_un.png" position="735,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_O</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_o_av.png" position="735,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">8192</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_o_on.png" position="735,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">14,14</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_p_un.png" position="760,910" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_P</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_p_av.png" position="760,910" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">16384</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_p_on.png" position="760,910" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">15,15</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_q_un.png" position="585,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_Q</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_q_av.png" position="585,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">32768</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_q_on.png" position="585,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">16,16</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_r_un.png" position="610,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_R</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_r_av.png" position="610,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">65536</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_r_on.png" position="610,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">17,17</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_s_un.png" position="635,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_S</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_s_av.png" position="635,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">131072</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_s_on.png" position="635,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">18,18</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_t_un.png" position="660,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_T</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_t_av.png" position="660,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">262144</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_t_on.png" position="660,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">19,19</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_u_un.png" position="685,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_U</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_u_av.png" position="685,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">524288</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_u_on.png" position="685,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">20,20</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_v_un.png" position="710,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_V</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_v_av.png" position="710,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">1048576</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_v_on.png" position="710,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">21,21</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_w_un.png" position="735,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_W</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_w_av.png" position="735,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">2097152</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_w_on.png" position="735,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">22,22</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_x_un.png" position="760,940" size="25,25" zPosition="1" alphatest="blend">
+      <convert type="GlamourTuners">Tuner_X</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.TunerInfo" render="Pixmap" pixmap="GACommon/icons/tuner/tuner_x_av.png" position="760,940" size="25,25" zPosition="2" alphatest="blend">
+      <convert type="TunerInfo">TunerUseMask</convert>
+      <convert type="ValueBitTest">4194304</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.FrontendInfo" render="Pixmap" pixmap="GlamourAuraFHD-ATV/icons/tuner/tuner_x_on.png" position="760,940" size="25,25" zPosition="3" alphatest="blend">
+      <convert type="FrontendInfo">NUMBER</convert>
+      <convert type="ValueRange">23,23</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+  </screen>
+  <!-- Crypt Info  -->
+  <screen name="RadioCryptInfo" flags="wfNoBorder">
+    <widget source="session.CurrentService" render="Label" position="55,902" size="520,35" font="Numbers; 30" halign="left" zPosition="2" backgroundColor="background20" transparent="1" text="Cam Name" valign="center" noWrap="1" foregroundColor="sky">
+      <convert type="GlamourAccess">CamName</convert>
+    </widget>
+    <ePixmap pixmap="GACommon/caids/ird_no.png" position="790,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/ird_emm.png" position="790,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">IrdCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/ird_ecm.png" position="790,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">IrdEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/seca_no.png" position="830,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/seca_emm.png" position="830,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">SecaCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/seca_ecm.png" position="830,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">SecaEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/via_no.png" position="873,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/via_emm.png" position="873,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ViaCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/via_ecm.png" position="873,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ViaEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/nagra_no.png" position="920,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/nagra_emm.png" position="920,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">NagraCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/nagra_ecm.png" position="920,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">NagraEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/cw_no.png" position="975,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/cw_emm.png" position="975,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">CrwCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/cw_ecm.png" position="975,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">CrwEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/nds_no.png" position="1031,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/nds_emm.png" position="1031,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">NdsCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/nds_ecm.png" position="1031,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">NdsEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/conax_no.png" position="1084,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/conax_emm.png" position="1084,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ConaxCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/conax_ecm.png" position="1084,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ConaxEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/biss_no.png" position="1130,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/biss_emm.png" position="1130,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">BissCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/biss_ecm.png" position="1130,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">BissEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/bul_no.png" position="1173,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/bul_emm.png" position="1173,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">BulCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/bul_ecm.png" position="1173,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">BulEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/power_no.png" position="1221,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/power_emm.png" position="1221,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">PwvCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/power_ecm.png" position="1221,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">PwvEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/vmx_no.png" position="1271,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/vmx_emm.png" position="1271,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">VmxCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/vmx_ecm.png" position="1271,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">VmxEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/tbg_no.png" position="1320,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/tbg_emm.png" position="1320,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">TbgCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/tbg_ecm.png" position="1320,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">TbgEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/pan_no.png" position="1367,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/pan_emm.png" position="1367,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">PanCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/pan_ecm.png" position="1367,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">PanEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/tgf_no.png" position="1408,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/tgf_emm.png" position="1408,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">TgfCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/tgf_ecm.png" position="1408,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">TgfEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/drc_no.png" position="1453,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/drc_emm.png" position="1453,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">DrcCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/drc_ecm.png" position="1453,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">DrcEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/exs_no.png" position="1498,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/exs_emm.png" position="1498,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ExsCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/exs_ecm.png" position="1498,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">ExsEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <ePixmap pixmap="GACommon/caids/cgd_no.png" position="1545,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/cgd_emm.png" position="1545,903" size="50,25" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">CgdCaS</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GlamourAuraFHD-ATV/ecm/cgd_ecm.png" position="1545,903" size="50,25" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">CgdEcm</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/emu.png" position="1610,903" size="63,30" zPosition="3" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">Emu</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/crd.png" position="1610,903" size="63,30" zPosition="4" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">Crd</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/net.png" position="1610,903" size="63,30" zPosition="5" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">Net</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/cache.png" position="1610,903" size="63,25" zPosition="6" alphatest="blend">
+      <convert type="GlamourAccess">Cache</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Pixmap" pixmap="GACommon/caids/fta.png" position="1610,903" size="63,30" zPosition="2" alphatest="blend" transparent="1">
+      <convert type="GlamourAccess">Fta</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="55,937" size="520,35" font="Numbers; 28" halign="left" zPosition="7" backgroundColor="background20" transparent="1" text="Ecm Info" valign="bottom" foregroundColor="amarillo">
+      <convert type="GlamourAccess">ShortInfo</convert>
+    </widget>
+  </screen>
   <!-- 09. SETUP TEMPLATES -->
   <!-- 09-1 Common Setup -->
   <screen name="SetupCommon" flags="wfNoBorder">
@@ -3488,7 +4163,7 @@
       <convert type="ConditionalShowHide" />
     </widget>
     <ePixmap pixmap="GACommon/icons/audio/audio_off.png" position="1515,1015" size="84,30" zPosition="1" alphatest="blend" transparent="1" />
-    <widget source="session.CurrentService" render="GlamBaseIcons" position="1515,1015" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
+    <widget source="session.CurrentService" render="GlamPix" position="1515,1015" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
       <convert type="GlamourAudioInfo">AudioIcon</convert>
     </widget>
     <ePixmap pixmap="GACommon/icons/infobar/dolby_off.png" position="1605,1015" size="84,30" zPosition="1" alphatest="blend" transparent="1" />
@@ -3682,7 +4357,7 @@
     <widget source="Service" render="Label" position="50,80" size="580,90" zPosition="9" foregroundColor="black" font="RegularB; 36" halign="center" transparent="1" backgroundColor="grey2" valign="center">
       <convert type="MovieInfo">RecordServiceName</convert>
     </widget>
-    <widget source="session.CurrentService" position="1060,910" render="GlamBaseIcons" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
+    <widget source="session.CurrentService" position="1060,910" render="GlamPix" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
       <convert type="GlamourAudioInfo">AudioIcon</convert>
     </widget>
   </screen>
