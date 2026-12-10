@@ -276,6 +276,11 @@ def getMediaBitrate(source):
 		if bitrate > 0:
 			# For a video container this is one aggregate value, not a separate audio or video bitrate.
 			return sanitize(int(round(bitrate / 1000.0))), hasVideo, hasVideo
+		if "://" in (path or "") and not hasVideo:
+			# ServiceApp (exteplayer3/gstplayer) reports no bitrate tag: the value the radio's server announces
+			kbps = streamBitrate(serviceInfo, path)
+			if kbps > 0:
+				return sanitize(kbps), False, False
 		# Local files do not always carry a bitrate tag: their average container bitrate as a last resort.
 		if not path or "://" in path or not os.path.isfile(path):
 			return 0, hasVideo, False
@@ -287,6 +292,24 @@ def getMediaBitrate(source):
 	except Exception as e:
 		print(f"[GlamourBitrate] Error getting media bitrate: {e}")
 	return 0, False, False
+
+
+def streamBitrate(serviceInfo, url):
+	"""kbit/s of an internet radio without a numeric bitrate tag: a textual tag, else the ICY/Icecast headers"""
+	try:
+		match = re.search(r"(\d+(?:\.\d+)?)", serviceInfo.getInfoString(iServiceInformation.sTagBitrate) or "")
+		if match:
+			value = float(match.group(1))
+			return int(round(value / 1000.0 if value > 2000 else value))
+	except Exception:
+		pass
+	if url.split("?")[0].lower().endswith((".m3u8", ".mpd")):
+		return 0  # HLS/DASH: no ICY headers
+	try:
+		from Components.Converter.GlamourBase import icyBitrate
+		return icyBitrate(url)
+	except Exception:
+		return 0
 
 
 monitor = None
