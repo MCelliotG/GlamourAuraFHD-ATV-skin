@@ -2259,7 +2259,8 @@
     <widget source="global.CurrentTime" render="Label" position="310,90" zPosition="6" size="85,30" font="Numbers; 24" halign="center" text="Windsp" transparent="1" valign="top" backgroundColor="background20" foregroundColor="amarillo" noWrap="1">
       <convert type="GlamourMSNWeather">Windspeed</convert>
     </widget>
-    <panel name="WeatherBackground" />
+    <panel name="WeatherBackground1" />
+    <panel name="WeatherBackground1" />
   </screen>
   <!-- 07-5 Weather MSN 2nd Infobar -->
   <screen name="MSNWeatherForecast" flags="wfNoBorder">
@@ -2305,7 +2306,7 @@
     <widget source="global.CurrentTime" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
       <convert type="GlamourMSNWeather">Skytext2</convert>
     </widget>
-    <panel name="WeatherBackground" />
+    <panel name="WeatherBackground2" />
   </screen>
   <!-- 07-6 MSN Weather Infobar -->
   <screen name="MSNWeatherOnInfobar" flags="wfNoBorder">
@@ -3426,8 +3427,6 @@
   </screen>
   <!-- Picon  -->
   <screen name="RadioPicons" flags="wfNoBorder">
-    <eLabel position="578,880" size="2,90" halign="center" font="Regular; 25" backgroundColor="blue" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="blue" />
-    <eLabel position="1682,790" size="1,75" halign="center" font="Regular; 25" backgroundColor="cyan" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="cyan" />
     <widget source="ServiceEvent" render="Picon" position="45,30" zPosition="8" size="167,100" transparent="1" alphatest="blend">
       <convert type="ServiceName">Reference</convert>
     </widget>

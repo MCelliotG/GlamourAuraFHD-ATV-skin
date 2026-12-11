@@ -1049,9 +1049,11 @@ self.instance.child().setTransparent(1)
     <panel name="RadioProgramInfos" />
     <!-- RDS Info  -->
     <panel name="RadioRDSInfo" />
+    <eLabel position="1682,790" size="1,180" halign="center" font="Regular; 25" backgroundColor="cyan" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="cyan" />
     <!-- DAB / DAB+ info -->
     <panel name="RadioDABInfo" />
     <!-- Signal and Orbital Infos  -->
+    <eLabel position="578,870" size="1,120" halign="center" font="Regular; 25" backgroundColor="blue" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="blue" />
     <panel name="RadioSignalInfos" />
     <!-- Picon -->
     <panel name="RadioPicons" />

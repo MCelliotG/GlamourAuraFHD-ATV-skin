@@ -1,7 +1,13 @@
 #!/bin/sh
-rm -rf /usr/share/enigma2/GlamourAuraFHD-ATV 
-rm -rf /usr/lib/enigma2/python/Components/Converter/Glam*
-rm -rf /usr/lib/enigma2/python/Components/Renderer/Glam*
+
+# only when the skin is removed, never on an upgrade (opkg runs this with "upgrade" then)
+case "$1" in
+  remove|purge)
+    rm -rf /usr/share/enigma2/GlamourAuraFHD-ATV /usr/share/enigma2/GlamourAuraWQHD-ATV /usr/share/enigma2/GACommonWQHD
+    rm -f /usr/lib/enigma2/python/Components/Converter/Glam*
+    rm -f /usr/lib/enigma2/python/Components/Renderer/Glam*
+    ;;
+esac
 echo "                                                                      "
 echo "Glamour Aura FHD ATV skin was successfully removed from your receiver."
 echo "Please, restart Enigma2."
