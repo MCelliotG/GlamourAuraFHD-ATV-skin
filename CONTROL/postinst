@@ -1,12 +1,19 @@
 #!/bin/sh
-if [ -f /tmp/GlamourAuraFHD-ATV/skin.xml ]; then
-  rm -rf /usr/share/enigma2/GlamourAuraFHD-ATV/
-  mv /tmp/GlamourAuraFHD-ATV /usr/share/enigma2/
-fi
-if [ -f /tmp/GACommon ]; then
-  rm -rf /usr/share/enigma2/GACommon/
-  mv /tmp/GACommon /usr/share/enigma2/
-fi
+
+for SKIN in GlamourAuraFHD-ATV GlamourAuraWQHD-ATV; do
+  DIR=/usr/share/enigma2/$SKIN
+  KEEP=/tmp/$SKIN.user
+  if [ -d $KEEP ] && [ -d $DIR ]; then
+    cp -a $KEEP/. $DIR/
+    # a chosen screen that the new version no longer has: its link is dropped
+    for LINK in $DIR/mySkin_off/* $DIR/skin_user_*.xml; do
+      if [ -L "$LINK" ] && [ ! -e "$LINK" ]; then
+        rm -f "$LINK"
+      fi
+    done
+  fi
+  rm -rf $KEEP
+done
 echo "                                                                        "
 echo "Glamour Aura FHD ATV skin is now successfully installed on your receiver"
 echo "                       Enjoy!!!                                         "

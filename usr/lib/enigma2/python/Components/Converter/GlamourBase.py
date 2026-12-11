@@ -207,12 +207,18 @@ RADIOBROWSER_SERVERS = ("de1", "de2", "fi1", "at1", "nl1")
 RADIOBROWSER_API = "https://%s.api.radio-browser.info/json/stations/%s"
 PICON_PATHS = ("/media/usb/%s/", "/media/usb2/%s/", "/media/hdd/%s/", "/usr/share/enigma2/%s/", "/%s/", "/media/hdd/XPicons/%s/",
 	"/media/usb/XPicons/%s/", "/usr/share/enigma2/XPicons/%s/", "/media/ba/%s/", "/media/cf/%s/")
-RADIOPICTURE_USER_AGENT = "enigma2-GlamourBase-RadioPicture/1.0"
+RADIOPICTURE_USER_AGENT = "GlamourBase-RadioPicture/1.1 ( https://github.com/MCelliotG/GlamourAuraFHD-ATV-skin )"
+# a line in the enigma2 log for every search (what was searched, what each catalogue answered): off by default.
+# On with True here, or without editing: touch /etc/enigma2/glamour_radiopicture_debug (rm it to turn it off)
+RADIOPICTURE_DEBUG = False
+RADIOPICTURE_DEBUG_FLAG = "/etc/enigma2/glamour_radiopicture_debug"
+MUSICBRAINZ_INTERVAL = 1.1  # seconds between MusicBrainz requests (its rule: at most one a second)
+MUSICBRAINZ_PAUSE = 120  # seconds without MusicBrainz after it answers 503 (too many requests)
 ITUNES_SEARCH = "https://itunes.apple.com/search"
 DEEZER_SEARCH = "https://api.deezer.com/search"
 MUSICBRAINZ_SEARCH = "https://musicbrainz.org/ws/2/recording"
 COVERARTARCHIVE = "https://coverartarchive.org/release-group/%s/front-250"
-_cover = {"lock": threading.Lock(), "data": {}, "last": {}, "panels": {}, "busy": False,
+_cover = {"lock": threading.Lock(), "data": {}, "last": {}, "panels": {}, "busy": False, "errors": [], "trace": [], "mbNext": 0.0,
 	"logos": {}, "logoBusy": False, "picons": {}}
 # placeholder pictures of the panels: not a cover
 _COVER_PLACEHOLDERS = re.compile(r"(?:nocover|nodj|generic_song|default|placeholder|noimage|no_image)[^/]*$", re.I)
@@ -245,12 +251,23 @@ def greeklish(text):
 def _matchKey(text):
 	"""Text for comparing names whatever their script or spelling (ΝΤΑΛΑΡΑΣ, Ntalaras and Dalaras compare equal)"""
 	text = greeklish(text).replace("'", "").replace("’", "").replace("!", "i").replace("$", "s")  # P!nk, Ke$ha
+	text = text.replace("ı", "i").replace("ø", "o").replace("æ", "ae").replace("ß", "ss")  # letters without accents to strip
 	text = re.sub(r"[^a-z0-9]+", " ", text)
 	for spelled, sound in (("ch", "h"), ("kh", "h"), ("ph", "f"), ("ks", "x"), ("y", "i"), ("ou", "u"),
-			("ei", "i"), ("oi", "i"), ("mp", "b"), ("nt", "d"), ("w", "o")):
+			("ei", "i"), ("oi", "i"), ("ai", "e"), ("mp", "b"), ("nt", "d"), ("gk", "g"), ("gg", "g"), ("w", "o")):
 		text = text.replace(spelled, sound)
 	text = re.sub(r"(.)\1+", r"\1", text)  # double letters: Kotsiras/Kotsirras, Gianni/Giani
 	return " ".join(text.split())
+
+
+def greeklishH(text):
+	"""old-style Greeklish writes η as H (NOTHS SFAKIANAKHS = Νότης Σφακιανάκης): the same text with I for it, or ''
+	when the text does not look like that (only for texts in capitals, where the catalogues cannot tell)"""
+	if not text or re.search("[a-zα-ωά-ώ]", text) or not re.search(r"(?<=[A-Z])H", text):
+		return ""
+	# H after a letter is η (NH, KH, TH ...); at the start of a word it stays (HARIS: χ), and so do CH, PH and a TH
+	# that starts a word (THE, THEODORIDOU: θ)
+	return re.sub(r"(?<=[ABD-OQ-Z])H", lambda m: "H" if re.search(r"(?:^|[^A-Z])TH$", text[:m.end()]) else "I", text)
 
 
 def _cleanTitle(text):
@@ -423,8 +440,20 @@ def _luceneTerm(text):
 
 def _musicbrainzTracks(artist, title):
 	from urllib.parse import urlencode
+	# MusicBrainz allows one request a second and answers 503 to more: wait for the turn, pause after a 503
+	now = time.time()
+	if now < _cover["mbNext"] - MUSICBRAINZ_INTERVAL:
+		raise IOError("paused after HTTP 503")
+	if now < _cover["mbNext"]:
+		time.sleep(_cover["mbNext"] - now)
+	_cover["mbNext"] = time.time() + MUSICBRAINZ_INTERVAL
 	query = "artist:%s AND recording:%s" % (_luceneTerm(artist), _luceneTerm(_cleanTitle(title)))
-	data = _httpGet(MUSICBRAINZ_SEARCH + "?" + urlencode({"query": query, "fmt": "json", "limit": 10}))
+	try:
+		data = _httpGet(MUSICBRAINZ_SEARCH + "?" + urlencode({"query": query, "fmt": "json", "limit": 10}))
+	except Exception as err:
+		if "503" in str(err):
+			_cover["mbNext"] = time.time() + MUSICBRAINZ_PAUSE
+		raise
 	tracks = []
 	for recording in (data or {}).get("recordings") or []:
 		credit = " ".join(c.get("name", "") + c.get("joinphrase", "") for c in recording.get("artist-credit") or [])
@@ -442,31 +471,66 @@ def _searchProviders(artist, title):
 	greek = bool(re.search("[Ͱ-Ͽἀ-῿]", artist + title))
 	itunes = ("itunes",
 		lambda: _itunesTracks({"term": artist, "attribute": "artistTerm", "limit": 25}),
-		lambda: _itunesTracks({"term": "%s %s" % (artist, title), "limit": 5}))
+		lambda: _itunesTracks({"term": "%s %s" % (artist, _cleanTitle(title)), "limit": 10}))
 	# Deezer finds nothing in Greek letters: its Greek catalogue is written in Latin
 	a, t = (greeklish(artist), greeklish(title)) if greek else (artist, title)
 	deezer = ("deezer",
 		lambda: _deezerTracks('artist:"%s"' % a, 25),
-		lambda: _deezerTracks("%s %s" % (a, t), 5))
+		lambda: _deezerTracks("%s %s" % (a, _cleanTitle(t)), 10))
 	musicbrainz = ("musicbrainz", lambda: _musicbrainzTracks(artist, title), None)
 	return itunes, deezer, musicbrainz
 
 
 def _searchCovers(artist, title):
 	"""cover URLs of a song, best first: one per catalogue that knows it"""
-	for interpretation in ((artist, title), (title, artist)):  # some stations send 'Title - Artist'
+	interpretations = [(artist, title)]
+	variant = (greeklishH(artist) or artist, greeklishH(title) or title)
+	if variant != (artist, title):
+		interpretations.append(variant)  # NOTHS SFAKIANAKHS -> NOTIS SFAKIANAKIS
+	interpretations += [(t, a) for a, t in interpretations]  # some stations send 'Title - Artist'
+	for interpretation in interpretations:
 		wantArtist, wantTitle = _leadArtist(interpretation[0]), interpretation[1]
 		for name, byArtist, general in _searchProviders(wantArtist, wantTitle):
 			for search in (byArtist, general):
 				if search is None:
 					continue
 				try:
-					track = _bestMatch(search(), wantArtist, wantTitle)
-				except Exception:
+					tracks = search()
+					track = _bestMatch(tracks, wantArtist, wantTitle)
+					# what each catalogue answered, for the log: itunes:25 (results), deezer:5+ (a match)
+					_cover["trace"].append("%s:%d%s" % (name, len(tracks), "+" if track and track["art"] else ""))
+				except Exception as err:
 					track = None
+					_cover["errors"].append("%s: %s" % (name, str(err)[:80] or type(err).__name__))
 				if track and track["art"]:
 					yield track["art"]
 					break
+
+
+def _freeTextCovers(text):
+	"""cover URLs for a text without a separator ('Προτιμώ Βίσση Άννα'): a free search on Apple Music and Deezer, and
+	a result is taken only when its artist and its title together make up the text"""
+	words = _matchKey(text).split()
+	if not 2 <= len(words) <= 10:
+		return
+	greek = bool(re.search("[Ͱ-Ͽἀ-῿]", text))
+	searches = (("itunes", lambda: _itunesTracks({"term": text, "limit": 10})),
+		("deezer", lambda: _deezerTracks(greeklish(text) if greek else text, 10)))
+	for name, search in searches:
+		try:
+			tracks = search()
+		except Exception as err:
+			_cover["errors"].append("%s: %s" % (name, str(err)[:80] or type(err).__name__))
+			continue
+		_cover["trace"].append("%s:%d" % (name, len(tracks)))
+		for track in tracks:
+			title = _matchKey(_cleanTitle(track["title"])).split()
+			artist = set(_matchKey(track["artist"]).split())
+			used = set(title) | artist
+			if title and artist and set(title) <= set(words) and artist & set(words) and \
+					len([w for w in words if w in used]) >= 0.75 * len(words) and track["art"]:
+				yield track["art"]
+				break
 
 
 def _searchCover(artist, title):
@@ -557,8 +621,16 @@ def _tryCovers(arts):
 	return ""
 
 
+def _isStationName(text, url):
+	"""a text that is only the station's name or address (no song to look for)"""
+	words = re.findall(r"[a-z0-9]+", _stripAccents(text.lower()))
+	host = (urlsplit(url).hostname or "") if url else ""
+	return not words or len(words) <= 3 and any(len(w) >= 4 and w in host for w in words)
+
+
 def _coverFetch(key, text, url):
-	path, retry = "", RADIOPICTURE_RETRY
+	path, retry, songs, source = "", RADIOPICTURE_RETRY, [], "none"
+	_cover["errors"], _cover["trace"] = [], []
 	try:
 		songs = songCandidates(text)
 		if songs:
@@ -566,15 +638,29 @@ def _coverFetch(key, text, url):
 		for song in songs:
 			path = _tryCovers(_searchCovers(*song))
 			if path:
+				source = "catalogue"
 				break
+		free = " ".join(text.split())
+		repeat = re.match(r"^(.+?)(?:\s*[-–—,;|]?\s*\1)+$", free, re.I)  # 'EDIP AKBAYRAM HAVA ... - EDIP AKBAYRAM HAVA ...'
+		free = repeat.group(1).strip() if repeat else free
+		if not songs and free and len(free) <= 60 and not _isStationName(free, url):
+			retry = RADIOPICTURE_SONG_RETRY  # a text searched in the catalogues: not again for a while
+			path = _tryCovers(_freeTextCovers(free))
+			if path:
+				source = "catalogue (free text)"
 		if not path and url:
 			found, art = _panelCover(url)
 			if art:
 				path = _tryCovers([art])
+				source = "panel" if path else source
 				if path and songs:
 					retry = RADIOPICTURE_RETRY  # a panel picture: look again for the song's own cover
-	except Exception:
+	except Exception as err:
 		path = ""
+		_cover["errors"].append("fetch: %s" % err)
+	if (text or path) and (RADIOPICTURE_DEBUG or os.path.exists(RADIOPICTURE_DEBUG_FLAG)):
+		print("[GlamourBase] RadioPicture: %r -> songs %s -> %s [%s]%s" % (text[:80], songs, source, " ".join(_cover["trace"]),
+			" (errors: %s)" % "; ".join(_cover["errors"][:4]) if _cover["errors"] else ""))
 	with _cover["lock"]:
 		_cover["data"][(key, text)] = (time.time(), path, retry)
 		_cover["last"][key] = path
@@ -584,8 +670,8 @@ def _coverFetch(key, text, url):
 def radioPicture(key, text, url=""):
 	"""path of the picture of the song now playing on a station (key: its stream address or service
 	reference; url: the stream address of an internet radio); fetched in the background, never blocks"""
-	if not key:
-		return ""
+	if not key or not text and not url:
+		return ""  # no song and no panel to ask: nothing to look for
 	now = time.time()
 	with _cover["lock"]:
 		hit = _cover["data"].get((key, text))

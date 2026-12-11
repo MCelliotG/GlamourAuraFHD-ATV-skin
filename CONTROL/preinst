@@ -15,17 +15,23 @@ echo "                                             "
 echo "                                             "
 echo "                                             "
 echo "Checking if a previous version of Glamour Aura FHD ATV skin is installed..."
-if [ -f /usr/share/enigma2/GlamourAuraFHD-ATV/skin.xml ]; then
-    cp -R /usr/share/enigma2/GlamourAuraFHD-ATV/ /tmp
-    cp -R /usr/share/enigma2/GACommon/ /tmp
-    rm -rf /usr/share/enigma2/GlamourAuraFHD-ATV
-    rm -rf /usr/lib/enigma2/python/Components/Converter/Glam*
-    rm -rf /usr/lib/enigma2/python/Components/Renderer/Glam*
-    echo "                                               "
-    echo "Previous Glamour Aura FHD ATV skin installation"
-    echo "    was found and removed successfully!        "
-    echo "                                               "
-fi
+
+# An upgrade keeps the user's choices of every Glamour Aura skin: the screens chosen in the skin's setup
+# (mySkin, mySkin_off: e.g. the screens with posters of allScreens) and the skin_user_*.xml parts.
+# Nothing else of the old version is kept, so the new skin files are always the ones used.
+for SKIN in GlamourAuraFHD-ATV GlamourAuraWQHD-ATV; do
+  DIR=/usr/share/enigma2/$SKIN
+  KEEP=/tmp/$SKIN.user
+  rm -rf $KEEP
+  if [ -d $DIR ]; then
+    mkdir -p $KEEP
+    for ITEM in mySkin mySkin_off skin_user_*.xml; do
+      if [ -e "$DIR/$ITEM" ] || [ -L "$DIR/$ITEM" ]; then
+        cp -a "$DIR/$ITEM" $KEEP/
+      fi
+    done
+  fi
+done
 echo "                                                   "
 echo "Glamour Aura FHD ATV skin is now being installed..."
 echo "                                                   "
