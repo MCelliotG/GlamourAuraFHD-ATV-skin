@@ -1868,7 +1868,7 @@
     <widget source="global.CurrentTime" render="Label" position="60,35" size="90,80" font="Numbers; 75" halign="left" transparent="1" valign="center" backgroundColor="deepgrey" foregroundColor="white" zPosition="6" noWrap="1">
       <convert type="ClockToText">Format:%H</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="60,105" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="sky" zPosition="7" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="60,105" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="secondary" zPosition="7" noWrap="1">
       <convert type="ClockToText">Format:%M</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="115,105" size="35,60" font="Numbers; 30" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="amarillo" zPosition="7" noWrap="1">
@@ -1877,7 +1877,7 @@
     <widget source="global.CurrentTime" render="Label" position="160,105" size="105,45" font="Caps; 27" halign="center" backgroundColor="deepgrey" transparent="1" zPosition="2" valign="top" noWrap="1">
       <convert type="ClockToText">Format:%e %b.</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="160,60" size="105,45" font="Caps; 30" halign="center" backgroundColor="sky" transparent="1" zPosition="2" valign="bottom" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="160,60" size="105,45" font="Caps; 30" halign="center" backgroundColor="secondary" transparent="1" zPosition="2" valign="bottom" noWrap="1">
       <convert type="ClockToText">Format:%a</convert>
     </widget>
   </screen>
@@ -1889,7 +1889,7 @@
     <widget source="global.CurrentTime" render="Label" position="1665,35" size="90,80" font="Numbers; 75" halign="left" transparent="1" valign="center" backgroundColor="deepgrey" foregroundColor="white" zPosition="6" noWrap="1">
       <convert type="ClockToText">Format:%H</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1665,100" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="sky" zPosition="7" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1665,100" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="secondary" zPosition="7" noWrap="1">
       <convert type="ClockToText">Format:%M</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="1720,100" size="35,60" font="Numbers; 30" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="amarillo" zPosition="7" noWrap="1">
@@ -1898,7 +1898,7 @@
     <widget source="global.CurrentTime" render="Label" position="1770,100" size="105,45" font="Caps; 27" halign="center" backgroundColor="deepgrey" transparent="1" zPosition="2" valign="top" noWrap="1">
       <convert type="ClockToText">Format:%e %b.</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1770,55" size="105,45" font="Caps; 30" halign="center" backgroundColor="sky" transparent="1" zPosition="2" valign="bottom" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1770,55" size="105,45" font="Caps; 30" halign="center" backgroundColor="secondary" transparent="1" zPosition="2" valign="bottom" noWrap="1">
       <convert type="ClockToText">Format:%a</convert>
     </widget>
   </screen>
@@ -1907,7 +1907,7 @@
     <widget source="global.CurrentTime" render="Label" position="1665,25" size="90,80" font="Numbers; 75" halign="left" transparent="1" valign="center" backgroundColor="deepgrey" foregroundColor="white" zPosition="6" noWrap="1">
       <convert type="ClockToText">Format:%H</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1665,90" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="sky" zPosition="7" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1665,90" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="secondary" zPosition="7" noWrap="1">
       <convert type="ClockToText">Format:%M</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="1720,90" size="35,60" font="Numbers; 30" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="amarillo" zPosition="7" noWrap="1">
@@ -1916,13 +1916,13 @@
     <widget source="global.CurrentTime" render="Label" position="1770,90" size="105,45" font="Caps; 27" halign="center" backgroundColor="deepgrey" transparent="1" zPosition="2" valign="top" noWrap="1">
       <convert type="ClockToText">Format:%e %b.</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1770,45" size="105,45" font="Caps; 30" halign="center" backgroundColor="sky" transparent="1" zPosition="2" valign="bottom" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1770,45" size="105,45" font="Caps; 30" halign="center" backgroundColor="secondary" transparent="1" zPosition="2" valign="bottom" noWrap="1">
       <convert type="ClockToText">Format:%a</convert>
     </widget>
   </screen>
   <!-- 04. Wizards -->
   <screen name="Wizard1" flags="wfNoBorder">
-    <widget name="text" position="800,60" size="1050,400" font="Regular; 34" backgroundColor="background20" transparent="1" zPosition="7" foregroundColor="sky" valign="center" halign="center" />
+    <widget name="text" position="800,60" size="1050,400" font="Regular; 34" backgroundColor="background20" transparent="1" zPosition="7" foregroundColor="secondary" valign="center" halign="center" />
     <widget source="list" render="Listbox" position="800,460" size="1050,400" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel1050.png" alphatest="off" zPosition="13">
       <convert type="TemplatedMultiContent">
   {"template": [ MultiContentEntryText(pos = (20, 0), size = (1000, 50), flags = RT_HALIGN_LEFT, text = 0) ],
@@ -1984,7 +1984,7 @@
     <widget source="global.CurrentTime" render="Label" position="1665,25" size="90,80" font="Numbers; 75" halign="left" transparent="1" valign="center" backgroundColor="deepgrey" foregroundColor="white" zPosition="6" noWrap="1">
       <convert type="ClockToText">Format:%H</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1665,90" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="sky" zPosition="7" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1665,90" size="60,60" font="Numbers; 46" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="secondary" zPosition="7" noWrap="1">
       <convert type="ClockToText">Format:%M</convert>
     </widget>
     <widget source="global.CurrentTime" render="Label" position="1720,90" size="35,60" font="Numbers; 30" halign="right" transparent="1" valign="top" backgroundColor="deepgrey" foregroundColor="amarillo" zPosition="7" noWrap="1">
@@ -1993,7 +1993,7 @@
     <widget source="global.CurrentTime" render="Label" position="1770,90" size="105,45" font="Caps; 27" halign="center" backgroundColor="deepgrey" transparent="1" zPosition="2" valign="top" noWrap="1">
       <convert type="ClockToText">Format:%e %b.</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1770,45" size="105,45" font="Caps; 30" halign="center" backgroundColor="sky" transparent="1" zPosition="2" valign="bottom" noWrap="1">
+    <widget source="global.CurrentTime" render="Label" position="1770,45" size="105,45" font="Caps; 30" halign="center" backgroundColor="secondary" transparent="1" zPosition="2" valign="bottom" noWrap="1">
       <convert type="ClockToText">Format:%a</convert>
     </widget>
   </screen>
@@ -2091,7 +2091,7 @@
     </widget>
   </screen>
   <screen name="WeatherLocation" flags="wfNoBorder">
-    <widget source="session.OAWeather" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="cyan2" noWrap="1" backgroundColor="background20">
+    <widget source="session.OAWeather" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="accent2" noWrap="1" backgroundColor="background20">
       <convert type="OAWeather">city</convert>
     </widget>
   </screen>
@@ -2107,7 +2107,7 @@
     <widget source="session.OAWeather" render="Label" position="55,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High0" transparent="1" valign="center" noWrap="1" backgroundColor="background20">
       <convert type="OAWeather">temperature_high,day1</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low0" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="background20">
+    <widget source="session.OAWeather" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low0" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="background20">
       <convert type="OAWeather">temperature_low,day1</convert>
     </widget>
     <widget source="session.OAWeather" render="OAWeatherPixmap" position="150,60" size="60,60" zPosition="4" alphatest="blend">
@@ -2131,7 +2131,7 @@
     <widget source="session.OAWeather" render="Label" position="335,120" zPosition="6" size="60,30" font="Numbers; 24" halign="center" text="98%" transparent="1" valign="center" backgroundColor="background20" foregroundColor="amarillo" noWrap="1">
       <convert type="OAWeather">precipitation,day1</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="50,150" zPosition="4" size="345,65" font="Regular; 23" halign="center" text="Skytext" transparent="1" valign="top" foregroundColor="lightciel" backgroundColor="background20">
+    <widget source="session.OAWeather" render="Label" position="50,150" zPosition="4" size="345,65" font="Regular; 23" halign="center" text="Skytext" transparent="1" valign="top" foregroundColor="accentlight" backgroundColor="background20">
       <convert type="OAWeather">temperature_text,day1</convert>
     </widget>
     <widget source="session.OAWeather" render="Pixmap" pixmap="GlamourAuraFHD-ATV/WeatherIcons/sunrise.png" position="210,65" zPosition="5" size="36,30" alphatest="blend" transparent="1">
@@ -2171,13 +2171,13 @@
     <widget source="session.OAWeather" render="Label" position="55,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High1" transparent="1" valign="center" noWrap="1" backgroundColor="background20">
       <convert type="OAWeather">temperature_high,day2</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low1" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
+    <widget source="session.OAWeather" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low1" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="black">
       <convert type="OAWeather">temperature_low,day2</convert>
     </widget>
     <widget source="session.OAWeather" render="OAWeatherPixmap" position="150,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="OAWeather">weathericon,day2,/usr/share/enigma2/GlamourAuraFHD-ATV/WeatherIcons/big/,png</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="50,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext1" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
+    <widget source="session.OAWeather" render="Label" position="50,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext1" transparent="1" valign="top" backgroundColor="background20" foregroundColor="accentlight">
       <convert type="OAWeather">temperature_text,day2</convert>
     </widget>
     <!--/* DAY 3 -->
@@ -2190,19 +2190,19 @@
     <widget source="session.OAWeather" render="Label" position="230,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High2" transparent="1" valign="center" noWrap="1" backgroundColor="black">
       <convert type="OAWeather">temperature_high,day3</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="230,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low2" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
+    <widget source="session.OAWeather" render="Label" position="230,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low2" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="black">
       <convert type="OAWeather">temperature_low,day3</convert>
     </widget>
     <widget source="session.OAWeather" render="OAWeatherPixmap" position="325,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="OAWeather">weathericon,day3,/usr/share/enigma2/GlamourAuraFHD-ATV/WeatherIcons/big/,png</convert>
     </widget>
-    <widget source="session.OAWeather" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
+    <widget source="session.OAWeather" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="accentlight">
       <convert type="OAWeather">temperature_text,day3</convert>
     </widget>
   </screen>
   <!-- 07-3 OAWeather Infobar -->
   <screen name="WeatherOnInfobar" flags="wfNoBorder">
-    <widget source="session.OAWeather" render="Label" position="470,942" zPosition="1" size="100,40" font="Numbers; 36" halign="center" text="+100 C" transparent="1" foregroundColor="cyan" noWrap="1" backgroundColor="black" valign="top">
+    <widget source="session.OAWeather" render="Label" position="470,942" zPosition="1" size="100,40" font="Numbers; 36" halign="center" text="+100 C" transparent="1" foregroundColor="accent" noWrap="1" backgroundColor="black" valign="top">
       <convert type="OAWeather">temperature_current</convert>
     </widget>
     <widget source="session.OAWeather" render="OAWeatherPixmap" position="570,942" size="40,40" zPosition="5" alphatest="blend" transparent="1">
@@ -2212,7 +2212,7 @@
   <!-- MSN WEATHER -->
   <!-- 07-4 MSN Weather Today -->
   <screen name="MSNWeatherToday" flags="wfNoBorder">
-    <widget source="global.CurrentTime" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="cyan2" noWrap="1" backgroundColor="background20">
+    <widget source="global.CurrentTime" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="accent2" noWrap="1" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Location</convert>
     </widget>
     <!--/* TODAY -->
@@ -2222,7 +2222,7 @@
     <widget source="global.CurrentTime" render="Label" position="55,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High0" transparent="1" valign="center" noWrap="1" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Hightemp0</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low0" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="background20">
+    <widget source="global.CurrentTime" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low0" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Lowtemp0</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/timesep.png" position="139,50" zPosition="6" size="6,120" alphatest="blend" transparent="1" />
@@ -2241,7 +2241,7 @@
     <widget source="global.CurrentTime" render="Label" position="335,120" zPosition="6" size="60,30" font="Numbers; 24" halign="center" text="98%" transparent="1" valign="center" backgroundColor="background20" foregroundColor="amarillo" noWrap="1">
       <convert type="GlamourMSNWeather">Precip0</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="50,150" zPosition="4" size="345,65" font="Regular; 23" halign="center" text="Skytext" transparent="1" valign="top" foregroundColor="lightciel" backgroundColor="background20">
+    <widget source="global.CurrentTime" render="Label" position="50,150" zPosition="4" size="345,65" font="Regular; 23" halign="center" text="Skytext" transparent="1" valign="top" foregroundColor="accentlight" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Skytext</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/WeatherIcons/sunrise.png" position="210,65" zPosition="5" size="36,30" alphatest="blend" transparent="1" />
@@ -2264,7 +2264,7 @@
   </screen>
   <!-- 07-5 Weather MSN 2nd Infobar -->
   <screen name="MSNWeatherForecast" flags="wfNoBorder">
-    <widget source="global.CurrentTime" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="cyan2" noWrap="1" backgroundColor="background20">
+    <widget source="global.CurrentTime" render="Label" position="50,25" zPosition="5" size="345,40" font="RegularB; 29" halign="center" transparent="1" text="Location" foregroundColor="accent2" noWrap="1" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Location</convert>
     </widget>
     <!--/* DAY 2 -->
@@ -2277,13 +2277,13 @@
     <widget source="global.CurrentTime" render="Label" position="55,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High1" transparent="1" valign="center" noWrap="1" backgroundColor="background20">
       <convert type="GlamourMSNWeather">Hightemp1</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low1" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
+    <widget source="global.CurrentTime" render="Label" position="55,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low1" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="black">
       <convert type="GlamourMSNWeather">Lowtemp1</convert>
     </widget>
     <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="150,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="GlamourMSNWeather">Picon1</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="50,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext1" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
+    <widget source="global.CurrentTime" render="Label" position="50,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext1" transparent="1" valign="top" backgroundColor="background20" foregroundColor="accentlight">
       <convert type="GlamourMSNWeather">Skytext1</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/timesep.png" position="220,65" zPosition="6" size="6,120" alphatest="blend" transparent="1" />
@@ -2297,20 +2297,20 @@
     <widget source="global.CurrentTime" render="Label" position="230,85" zPosition="2" size="80,40" font="Numbers; 37" halign="left" text="High2" transparent="1" valign="center" noWrap="1" backgroundColor="black">
       <convert type="GlamourMSNWeather">Hightemp2</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="230,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low2" transparent="1" valign="center" foregroundColor="sky" noWrap="1" backgroundColor="black">
+    <widget source="global.CurrentTime" render="Label" position="230,120" zPosition="2" size="80,35" font="Numbers; 29" halign="right" text="Low2" transparent="1" valign="center" foregroundColor="secondary" noWrap="1" backgroundColor="black">
       <convert type="GlamourMSNWeather">Lowtemp2</convert>
     </widget>
     <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/big/" position="325,90" size="60,60" zPosition="4" alphatest="blend">
       <convert type="GlamourMSNWeather">Picon2</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="lightciel">
+    <widget source="global.CurrentTime" render="Label" position="228,150" zPosition="6" size="170,65" font="Regular; 23" halign="center" text="Skytext2" transparent="1" valign="top" backgroundColor="background20" foregroundColor="accentlight">
       <convert type="GlamourMSNWeather">Skytext2</convert>
     </widget>
     <panel name="WeatherBackground2" />
   </screen>
   <!-- 07-6 MSN Weather Infobar -->
   <screen name="MSNWeatherOnInfobar" flags="wfNoBorder">
-    <widget source="global.CurrentTime" render="Label" position="510,942" zPosition="1" size="100,40" font="Numbers; 36" halign="center" text="+100 F" transparent="1" foregroundColor="cyan" noWrap="1" backgroundColor="black" valign="top">
+    <widget source="global.CurrentTime" render="Label" position="510,942" zPosition="1" size="100,40" font="Numbers; 36" halign="center" text="+100 F" transparent="1" foregroundColor="accent" noWrap="1" backgroundColor="black" valign="top">
       <convert type="GlamourMSNWeather">Temp</convert>
     </widget>
     <widget source="session.CurrentService" render="GlamPix" fallback="na" path="GlamourAuraFHD-ATV/WeatherIcons/small/" position="610,942" size="40,40" zPosition="5" alphatest="blend" transparent="1">
@@ -2322,7 +2322,7 @@
     <!-- MainInfobar background -->
     <ePixmap pixmap="GlamourAuraFHD-ATV/infobar/middle_infobar.png" position="0,803" zPosition="-5" size="1920,180" alphatest="off" transparent="1" />
     <!-- Channel name and number -->
-    <widget source="session.CurrentService" render="Label" position="370,765" size="1520,80" font="Regular; 60" valign="center" noWrap="1" backgroundColor="cyan1" transparent="1" zPosition="9" halign="center">
+    <widget source="session.CurrentService" render="Label" position="370,765" size="1520,80" font="Regular; 60" valign="center" noWrap="1" backgroundColor="accent1" transparent="1" zPosition="9" halign="center">
       <convert type="ServiceName">Name</convert>
     </widget>
     <!-- Picon -->
@@ -2385,19 +2385,19 @@
       <convert type="GlamourBase">Orbital</convert>
     </widget>
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb540.png" position="1100,95" size="540,30" zPosition="-10" alphatest="blend" transparent="1" />
-    <eLabel position="1280,57" size="2,65" halign="center" font="Regular; 25" backgroundColor="blue" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="blue" />
-    <eLabel position="1445,42" size="1,65" halign="center" font="Regular; 25" backgroundColor="cyan" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="cyan" />
+    <eLabel position="1280,57" size="2,65" halign="center" font="Regular; 25" backgroundColor="accentdeep" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="accentdeep" />
+    <eLabel position="1445,42" size="1,65" halign="center" font="Regular; 25" backgroundColor="accent" transparent="0" valign="center" zPosition="6" noWrap="1" foregroundColor="accent" />
     <!-- Signal info -->
     <eLabel text="SNR:" position="1285,42" size="60,30" halign="center" font="Regular; 25" backgroundColor="background20" transparent="1" valign="center" zPosition="2" noWrap="1" />
-    <widget source="session.FrontendStatus" render="Label" position="1340,42" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan1" zPosition="3" noWrap="1" valign="center">
+    <widget source="session.FrontendStatus" render="Label" position="1340,42" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="accent1" zPosition="3" noWrap="1" valign="center">
       <convert type="FrontendInfo">SNR</convert>
     </widget>
     <eLabel text="AGC:" position="1285,69" size="60,30" halign="center" font="Regular; 25" backgroundColor="background20" transparent="1" valign="center" zPosition="2" noWrap="1" />
-    <widget source="session.FrontendStatus" render="Label" position="1340,69" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan" valign="center" zPosition="3" noWrap="1">
+    <widget source="session.FrontendStatus" render="Label" position="1340,69" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="accent" valign="center" zPosition="3" noWrap="1">
       <convert type="FrontendInfo">AGC</convert>
     </widget>
     <eLabel text="BER:" position="1285,95" size="60,30" halign="center" font="Regular; 25" backgroundColor="background20" transparent="1" valign="center" zPosition="2" noWrap="1" />
-    <widget source="session.FrontendStatus" render="Label" position="1340,95" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan" valign="center" zPosition="3" noWrap="1">
+    <widget source="session.FrontendStatus" render="Label" position="1340,95" size="105,30" font="Regular; 25" backgroundColor="background20" transparent="1" halign="center" foregroundColor="accent" valign="center" zPosition="3" noWrap="1">
       <convert type="FrontendInfo">BER</convert>
     </widget>
   </screen>
@@ -3046,7 +3046,7 @@
   </screen>
   <!--    Cam Name -->
   <screen name="CamName" flags="wfNoBorder">
-    <widget source="session.CurrentService" render="Label" position="50,990" size="500,35" font="Numbers; 30" halign="left" zPosition="2" backgroundColor="deepgrey" transparent="1" text="CCCam2.3.0+Oscam svn11370" valign="center" noWrap="1" foregroundColor="sky">
+    <widget source="session.CurrentService" render="Label" position="50,990" size="500,35" font="Numbers; 30" halign="left" zPosition="2" backgroundColor="deepgrey" transparent="1" text="CCCam2.3.0+Oscam svn11370" valign="center" noWrap="1" foregroundColor="secondary">
       <convert type="GlamourAccess">CamName</convert>
     </widget>
   </screen>
@@ -3249,7 +3249,7 @@
       <convert type="GlamourAccess">Cache</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <widget source="session.CurrentService" render="GlamCI" allVisible="1" position="1570,990" size="250,35" transparent="1" font="RegularB; 27" backgroundColor="sky" foregroundColor="amarillo" zPosition="5" />
+    <widget source="session.CurrentService" render="GlamCI" allVisible="1" position="1570,990" size="250,35" transparent="1" font="RegularB; 27" backgroundColor="secondary" foregroundColor="amarillo" zPosition="5" />
   </screen>
   <!--    Ecm info -->
   <screen name="ECMInfo" flags="wfNoBorder">
@@ -3285,7 +3285,7 @@
   <!-- 08c. CHANNEL SELECTION RADIO ELEMENTS -->
   <!-- Event Infos -->
   <screen name="RadioEventInfos" flags="wfNoBorder">
-    <widget source="session.CurrentService" render="Label" position="215,30" size="565,100" font="RegularB; 34" backgroundColor="sky" transparent="1" valign="bottom" halign="center" foregroundColor="white" zPosition="7">
+    <widget source="session.CurrentService" render="Label" position="215,30" size="565,100" font="RegularB; 34" backgroundColor="secondary" transparent="1" valign="bottom" halign="center" foregroundColor="white" zPosition="7">
       <convert type="ServiceName">Name</convert>
     </widget>
     <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="50,190" size="715,50" font="RegularB; 36" backgroundColor="grey2" transparent="1" valign="center" halign="center" noWrap="1" foregroundColor="black" zPosition="7">
@@ -3362,10 +3362,10 @@
       <convert type="RdsInfo">RasInteractiveAvailable</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <widget source="session.CurrentService" render="Label" position="285,795" size="125,35" font="Numbers; 30" zPosition="6" backgroundColor="background20" transparent="1" foregroundColor="cyan" noWrap="1" halign="left" valign="center">
+    <widget source="session.CurrentService" render="Label" position="285,795" size="125,35" font="Numbers; 30" zPosition="6" backgroundColor="background20" transparent="1" foregroundColor="accent" noWrap="1" halign="left" valign="center">
       <convert type="GlamourBitrate">A:%ACUR kb/s</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="725,790" size="950,40" font="LCDA; 34" halign="center" valign="center" foregroundColor="cyan" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS Text Sample">
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="725,790" size="950,40" font="LCDA; 34" halign="center" valign="center" foregroundColor="accent" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS Text Sample">
       <convert type="GlamourBase">RadioTextOrEvent</convert>
     </widget>
     <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="725,830" size="950,35" font="Regular; 27" halign="center" valign="top" foregroundColor="amarillo" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS Text Sample">
@@ -3396,7 +3396,7 @@
       <convert type="GlamourBase">HasMOT</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <widget source="session.CurrentService" render="Label" position="410,795" size="315,35" font="Numbers; 30" halign="left" valign="center" noWrap="1" transparent="1" backgroundColor="background20" foregroundColor="lightciel" zPosition="6">
+    <widget source="session.CurrentService" render="Label" position="410,795" size="315,35" font="Numbers; 30" halign="left" valign="center" noWrap="1" transparent="1" backgroundColor="background20" foregroundColor="accentlight" zPosition="6">
       <convert type="GlamourBase">DABProtection | DABPTY</convert>
     </widget>
     <widget source="session.CurrentService" render="Label" position="410,833" size="315,35" font="Numbers; 30" halign="left" valign="center" noWrap="1" transparent="1" backgroundColor="background20" foregroundColor="amarillo" zPosition="6">
@@ -3406,20 +3406,20 @@
   <!-- Signal and Orbital Infos  -->
   <screen name="RadioSignalInfos" flags="wfNoBorder">
     <eLabel text="SNR:" position="1315,867" size="65,35" halign="left" font="Regular; 26" backgroundColor="background20" transparent="1" valign="center" zPosition="2" />
-    <widget source="session.FrontendStatus" render="Label" position="1375,867" size="100,35" font="Regular; 26" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan1" zPosition="3">
+    <widget source="session.FrontendStatus" render="Label" position="1375,867" size="100,35" font="Regular; 26" backgroundColor="background20" transparent="1" halign="center" foregroundColor="accent1" zPosition="3">
       <convert type="FrontendInfo">SNR</convert>
     </widget>
     <eLabel text="BER:" position="1500,867" size="60,35" halign="left" font="Regular; 26" backgroundColor="background20" transparent="1" valign="center" zPosition="2" />
-    <widget source="session.FrontendStatus" render="Label" position="1555,867" size="120,35" font="Regular; 27" backgroundColor="background20" transparent="1" halign="center" foregroundColor="cyan" valign="center" zPosition="3">
+    <widget source="session.FrontendStatus" render="Label" position="1555,867" size="120,35" font="Regular; 27" backgroundColor="background20" transparent="1" halign="center" foregroundColor="accent" valign="center" zPosition="3">
       <convert type="FrontendInfo">BER</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="55,867" size="520,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="lightciel" text="Frequency">
+    <widget source="session.CurrentService" render="Label" position="55,867" size="520,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="accentlight" text="Frequency">
       <convert type="GlamourBase">FreqInfo</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="1205,937" size="470,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="cyan1" text="Orbital">
+    <widget source="session.CurrentService" render="Label" position="1205,937" size="470,35" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 26" halign="left" valign="center" noWrap="1" foregroundColor="accent1" text="Orbital">
       <convert type="GlamourBase">Orbital</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="800,937" size="400,35" backgroundColor="background20" transparent="1" zPosition="13" font="Regular; 26" halign="center" valign="center" noWrap="1" foregroundColor="cyan" text="Provider">
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="800,937" size="400,35" backgroundColor="background20" transparent="1" zPosition="13" font="Regular; 26" halign="center" valign="center" noWrap="1" foregroundColor="accent" text="Provider">
       <convert type="ServiceName">Provider</convert>
     </widget>
     <!-- Frequency Info  -->
@@ -3775,7 +3775,7 @@
   </screen>
   <!-- Crypt Info  -->
   <screen name="RadioCryptInfo" flags="wfNoBorder">
-    <widget source="session.CurrentService" render="Label" position="55,902" size="520,35" font="Numbers; 30" halign="left" zPosition="2" backgroundColor="background20" transparent="1" text="Cam Name" valign="center" noWrap="1" foregroundColor="sky">
+    <widget source="session.CurrentService" render="Label" position="55,902" size="520,35" font="Numbers; 30" halign="left" zPosition="2" backgroundColor="background20" transparent="1" text="Cam Name" valign="center" noWrap="1" foregroundColor="secondary">
       <convert type="GlamourAccess">CamName</convert>
     </widget>
     <ePixmap pixmap="GACommon/caids/ird_no.png" position="790,903" size="50,25" zPosition="3" alphatest="blend" transparent="1" />
@@ -3960,8 +3960,8 @@
   <screen name="SetupCommon" flags="wfNoBorder">
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowt810.png" position="540,780" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1040,915" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
-    <widget name="description" position="540,780" size="1320,180" backgroundColor="background20" transparent="1" font="Regular; 32" zPosition="5" foregroundColor="sky" />
-    <widget name="config" font="Regular; 32" headerFont="RegularB;34" headerForegroundColor="cyan1" position="540,105" size="1320,675" scrollbarMode="showOnDemand" foregroundColorSelected="cyan1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/setupsel.png" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="description" position="540,780" size="1320,180" backgroundColor="background20" transparent="1" font="Regular; 32" zPosition="5" foregroundColor="secondary" />
+    <widget name="config" font="Regular; 32" headerFont="RegularB;34" headerForegroundColor="accent1" position="540,105" size="1320,675" scrollbarMode="showOnDemand" foregroundColorSelected="accent1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/setupsel.png" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
     <widget name="footnote" position="50,730" size="470,200" font="Regular; 32" foregroundColor="white" backgroundColor="black" transparent="1" valign="top" halign="center" zPosition="7" />
     <widget name="HelpWindow" position="540,870" size="1320,90" zPosition="11" transparent="1" />
     <widget name="setupimage" position="50,315" size="400,400" conditional="setupimage" alphatest="on" transparent="1" zPosition="5" />
@@ -3973,14 +3973,14 @@
   <screen name="CSBackground" flags="wfNoBorder">
     <panel name="MainBackgroundCS" />
     <panel name="ClockLabel3" />
-    <widget source="Title" render="Label" position="785,35" size="855,100" font="Regular; 34" backgroundColor="background20" transparent="1" halign="left" valign="top" zPosition="4" foregroundColor="cyan1" />
+    <widget source="Title" render="Label" position="785,35" size="855,100" font="Regular; 34" backgroundColor="background20" transparent="1" halign="left" valign="top" zPosition="4" foregroundColor="accent1" />
   </screen>
   <!-- 10-2 Event Infos -->
   <screen name="CSEventInfos" flags="wfNoBorder">
     <widget source="ServiceEvent" render="Picon" position="40,35" size="220,132" transparent="1" alphatest="blend" zPosition="4">
       <convert type="ServiceName">Reference</convert>
     </widget>
-    <widget source="ServiceEvent" render="Label" position="265,15" size="510,100" font="RegularB; 34" backgroundColor="sky" transparent="1" valign="bottom" halign="center" foregroundColor="white" zPosition="7">
+    <widget source="ServiceEvent" render="Label" position="265,15" size="510,100" font="RegularB; 34" backgroundColor="secondary" transparent="1" valign="bottom" halign="center" foregroundColor="white" zPosition="7">
       <convert type="ServiceName">Name</convert>
     </widget>
     <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="50,168" size="720,50" font="RegularB; 32" backgroundColor="grey2" transparent="1" valign="center" halign="center" foregroundColor="black" zPosition="7">
@@ -4017,19 +4017,19 @@
     <widget source="ServiceEvent" render="Label" position="50,915" size="80,40" halign="left" valign="top" foregroundColor="amarillo" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event5,beginTime</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="130,755" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="1">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="130,755" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="1">
       <convert type="GlamourNextEvents">Event1,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=800,nowrap,ellipsis=1" position="130,795" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="2">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=800,nowrap,ellipsis=1" position="130,795" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="2">
       <convert type="GlamourNextEvents">Event2,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=900,nowrap,ellipsis=1" position="130,835" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="3">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=900,nowrap,ellipsis=1" position="130,835" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="3">
       <convert type="GlamourNextEvents">Event3,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1000,nowrap,ellipsis=1" position="130,875" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="4">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1000,nowrap,ellipsis=1" position="130,875" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="4">
       <convert type="GlamourNextEvents">Event4,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1100,nowrap,ellipsis=1" position="130,915" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1100,nowrap,ellipsis=1" position="130,915" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event5,titleWithDuration</convert>
     </widget>
   </screen>
@@ -4055,25 +4055,25 @@
     <widget source="ServiceEvent" render="Label" position="50,905" size="80,40" halign="left" valign="top" foregroundColor="amarillo" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event7,beginTime</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="130,665" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="1">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="130,665" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="1">
       <convert type="GlamourNextEvents">Event1,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=800,nowrap,ellipsis=1" position="130,705" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="2">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=800,nowrap,ellipsis=1" position="130,705" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="2">
       <convert type="GlamourNextEvents">Event2,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=900,nowrap,ellipsis=1" position="130,745" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="3">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=900,nowrap,ellipsis=1" position="130,745" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="3">
       <convert type="GlamourNextEvents">Event3,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1000,nowrap,ellipsis=1" position="130,785" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="4">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1000,nowrap,ellipsis=1" position="130,785" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="4">
       <convert type="GlamourNextEvents">Event4,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1100,nowrap,ellipsis=1" position="130,825" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1100,nowrap,ellipsis=1" position="130,825" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event5,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1200,nowrap,ellipsis=1" position="130,865" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1200,nowrap,ellipsis=1" position="130,865" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event6,titleWithDuration</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1300,nowrap,ellipsis=1" position="130,905" size="640,40" halign="left" valign="top" foregroundColor="sky" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=1300,nowrap,ellipsis=1" position="130,905" size="640,40" halign="left" valign="top" foregroundColor="secondary" backgroundColor="background20" transparent="1" noWrap="1" font="Regular; 29" zPosition="5">
       <convert type="GlamourNextEvents">Event7,titleWithDuration</convert>
     </widget>
   </screen>
@@ -4085,19 +4085,19 @@
   <!-- 10-5 Channel Selection Lists -->
   <screen name="CSList" flags="wfNoBorder">
     <!-- 10-5-1 CS List -->
-    <widget name="list" position="785,135" size="1095,810" itemHeight="90" scrollbarMode="showOnDemand" backgroundColorMarked="sky" backgroundColorMarkedSelected="cyan" colorEventProgressbar="sky" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="cyan2" colorFallbackItem="white" colorServiceDescription="sky" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="lightciel" colorServiceDescriptionSelectedFallback="cyan" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="lightciel" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
+    <widget name="list" position="785,135" size="1095,810" itemHeight="90" scrollbarMode="showOnDemand" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" colorEventProgressbar="secondary" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="accent2" colorFallbackItem="white" colorServiceDescription="secondary" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="accentlight" colorServiceDescriptionSelectedFallback="accent" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
   </screen>
   <screen name="CSListRadio" flags="wfNoBorder">
     <!-- 10-5-2 CS List Radio-->
-    <widget name="list" position="785,135" size="1095,640" itemHeight="80" scrollbarMode="showOnDemand" backgroundColorMarked="sky" backgroundColorMarkedSelected="cyan" colorEventProgressbar="sky" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="cyan2" colorFallbackItem="white" colorServiceDescription="sky" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="lightciel" colorServiceDescriptionSelectedFallback="cyan" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="lightciel" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
+    <widget name="list" position="785,135" size="1095,640" itemHeight="80" scrollbarMode="showOnDemand" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" colorEventProgressbar="secondary" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="accent2" colorFallbackItem="white" colorServiceDescription="secondary" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="accentlight" colorServiceDescriptionSelectedFallback="accent" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
   </screen>
   <screen name="CSListSimple" flags="wfNoBorder">
     <!-- 10-5-3 CS List Simple-->
-    <widget name="list" position="655,135" size="1200,810" itemHeight="90" scrollbarMode="showOnDemand" backgroundColorMarked="sky" backgroundColorMarkedSelected="cyan" colorEventProgressbar="sky" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="cyan2" colorFallbackItem="white" colorServiceDescription="sky" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="lightciel" colorServiceDescriptionSelectedFallback="cyan" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="lightciel" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti90.png" zPosition="3" />
+    <widget name="list" position="655,135" size="1200,810" itemHeight="90" scrollbarMode="showOnDemand" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" colorEventProgressbar="secondary" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="accent2" colorFallbackItem="white" colorServiceDescription="secondary" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="accentlight" colorServiceDescriptionSelectedFallback="accent" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti90.png" zPosition="3" />
   </screen>
   <screen name="CSListPosters" flags="wfNoBorder">
     <!-- 10-5-4 CS List Posters-->
-    <widget name="list" position="785,135" size="1095,540" itemHeight="45" scrollbarMode="showOnDemand" backgroundColorMarked="sky" backgroundColorMarkedSelected="cyan" colorEventProgressbar="sky" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="cyan2" colorFallbackItem="white" colorServiceDescription="sky" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="lightciel" colorServiceDescriptionSelectedFallback="cyan" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="lightciel" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
+    <widget name="list" position="785,135" size="1095,540" itemHeight="45" scrollbarMode="showOnDemand" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" colorEventProgressbar="secondary" colorEventProgressbarBorder="white" colorEventProgressbarBorderSelected="white" colorEventProgressbarSelected="accent2" colorFallbackItem="white" colorServiceDescription="secondary" colorServiceDescriptionFallback="white" colorServiceDescriptionSelected="accentlight" colorServiceDescriptionSelectedFallback="accent" colorServiceRecorded="transpyellow" colorServicePseudoRecorded="transpyellow" colorServiceRecording="transpred" colorServiceSelectedFallback="white" colorServiceStreamed="orange" colorServiceWithAdvertisment="green" fieldMargins="20" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" itemsDistances="15" listMarginLeft="5" listMarginRight="30" nonplayableMargins="20" progressbarBorderWidth="2" progressbarHeight="18" progressBarWidth="75" progressInfoFont="Numbers;33" serviceInfoFont="Regular;31" serviceItemHeight="50" serviceNameFont="RegularB;34" serviceNumberFont="Numbers;31" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselbig.png" zPosition="3" />
   </screen>
   <!-- 11. MOVIE TEMPLATES -->
   <!-- 11-1 BACKGROUND -->
@@ -4107,13 +4107,13 @@
   </screen>
   <!-- 11-2 NAME1 -->
   <screen name="MovieN1" flags="wfNoBorder">
-    <widget source="session.CurrentService" render="Label" position="60,705" size="1830,170" font="Regular; 55" halign="center" valign="bottom" foregroundColor="white" backgroundColor="sky" transparent="1" zPosition="9">
+    <widget source="session.CurrentService" render="Label" position="60,705" size="1830,170" font="Regular; 55" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="9">
       <convert type="ServiceName">Name</convert>
     </widget>
   </screen>
   <!-- 11-3 NAME2 -->
   <screen name="MovieN2" flags="wfNoBorder">
-    <widget source="session.CurrentService" render="Label" position="260,705" size="1630,170" font="Regular; 55" halign="center" valign="bottom" foregroundColor="white" backgroundColor="sky" transparent="1" zPosition="9">
+    <widget source="session.CurrentService" render="Label" position="260,705" size="1630,170" font="Regular; 55" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="9">
       <convert type="ServiceName">Name</convert>
     </widget>
   </screen>
@@ -4132,7 +4132,7 @@
     <widget source="session.CurrentService" render="Label" position="1695,910" size="180,52" font="Numbers; 45" halign="left" valign="center" backgroundColor="background20" transparent="1" noWrap="1">
       <convert type="ServicePosition">Remaining,Negate,ShowHours</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="930,870" size="180,50" font="Numbers; 45" halign="center" valign="bottom" backgroundColor="background20" transparent="1" foregroundColor="sky" noWrap="1" zPosition="9">
+    <widget source="session.CurrentService" render="Label" position="930,870" size="180,50" font="Numbers; 45" halign="center" valign="bottom" backgroundColor="background20" transparent="1" foregroundColor="secondary" noWrap="1" zPosition="9">
       <convert type="ServicePosition">Length,ShowHours</convert>
     </widget>
     <widget source="session.CurrentService" render="Label" position="255,960" size="1620,32" backgroundColor="background20" transparent="1" zPosition="12" font="Regular; 24" halign="left" valign="center" noWrap="1">
@@ -4328,21 +4328,21 @@
   </screen>
   <!-- 11-6 MOVIESELECTION LAYOUT  -->
   <screen name="MovieSLayout" flags="wfNoBorder">
-    <widget source="Title" render="Label" position="665,35" size="875,95" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="cyan1" zPosition="3" />
-    <widget name="list" position="665,135" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" size="1200,720" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="cyan" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/moviesel.png" zPosition="5" />
-    <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 32" valign="center" backgroundColor="background20" transparent="1" halign="right" foregroundColor="sky" zPosition="5" />
-    <widget name="waitingtext" position="665,135" size="1200,720" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="sky" />
-    <widget name="chosenletter" position="1545,35" size="105,95" font="RegularB; 45" halign="center" valign="top" transparent="1" zPosition="7" backgroundColor="background20" foregroundColor="sky" />
+    <widget source="Title" render="Label" position="665,35" size="875,95" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
+    <widget name="list" position="665,135" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" size="1200,720" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/moviesel.png" zPosition="5" />
+    <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 32" valign="center" backgroundColor="background20" transparent="1" halign="right" foregroundColor="secondary" zPosition="5" />
+    <widget name="waitingtext" position="665,135" size="1200,720" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <widget name="chosenletter" position="1545,35" size="105,95" font="RegularB; 45" halign="center" valign="top" transparent="1" zPosition="7" backgroundColor="background20" foregroundColor="secondary" />
   </screen>
   <!-- 11-7 MOVIESELECTION INFOS -->
   <screen name="MovieSInfo" flags="wfNoBorder">
-    <widget source="Service" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap" position="665,855" size="1200,45" foregroundColor="cyan1" font="Regular; 32" transparent="1" backgroundColor="background20" zPosition="7">
+    <widget source="Service" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap" position="665,855" size="1200,45" foregroundColor="accent1" font="Regular; 32" transparent="1" backgroundColor="background20" zPosition="7">
       <convert type="MovieInfo">ShortDescription</convert>
     </widget>
-    <widget source="Service" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="50,185" size="580,700" font="Regular; 32" valign="top" transparent="1" backgroundColor="sky" zPosition="8">
+    <widget source="Service" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="50,185" size="580,700" font="Regular; 32" valign="top" transparent="1" backgroundColor="secondary" zPosition="8">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget source="Service" render="Label" position="50,910" size="100,40" foregroundColor="cyan1" font="RegularB; 30" halign="left" transparent="1" backgroundColor="background20" zPosition="7" noWrap="1">
+    <widget source="Service" render="Label" position="50,910" size="100,40" foregroundColor="accent1" font="RegularB; 30" halign="left" transparent="1" backgroundColor="background20" zPosition="7" noWrap="1">
       <convert type="ServiceTime">Duration</convert>
       <convert type="ClockToText">AsLength</convert>
     </widget>
@@ -4350,7 +4350,7 @@
       <convert type="ServiceTime">StartTime</convert>
       <convert type="ClockToText">LongDate</convert>
     </widget>
-    <widget source="Service" render="Label" position="485,910" size="145,40" transparent="1" foregroundColor="cyan" font="RegularB; 30" backgroundColor="background20" zPosition="7" halign="right">
+    <widget source="Service" render="Label" position="485,910" size="145,40" transparent="1" foregroundColor="accent" font="RegularB; 30" backgroundColor="background20" zPosition="7" halign="right">
       <convert type="MovieInfo">FileSize</convert>
     </widget>
     <widget source="Service" render="Label" position="50,80" size="580,90" zPosition="9" foregroundColor="black" font="RegularB; 36" halign="center" transparent="1" backgroundColor="grey2" valign="center">
@@ -4368,7 +4368,7 @@
   <!-- 11-9 MOVIE PVR STATES -->
   <screen name="MoviePVRState" flags="wfNoBorder">
     <widget name="statusicon" position="65,875" size="180,180" pixmaps="GACommon/pvrstate/pvr_playing.png,GACommon/pvrstate/pvr_paused.png,GACommon/pvrstate/pvr_stop.png,GACommon/pvrstate/pvr_fwd.png,GACommon/pvrstate/pvr_rwd.png,GACommon/pvrstate/pvr_slow.png" backgroundColor="background90" alphatest="blend" transparent="1" scale="1" zPosition="10" />
-    <widget name="speed" position="255,995" size="135,60" font="Numbers; 60" halign="center" valign="center" foregroundColor="cyan2" backgroundColor="background90" transparent="1" zPosition="12" noWrap="1" />
+    <widget name="speed" position="255,995" size="135,60" font="Numbers; 60" halign="center" valign="center" foregroundColor="accent2" backgroundColor="background90" transparent="1" zPosition="12" noWrap="1" />
   </screen>
   <!-- 12. HELP KEYS -->
   <screen name="RCKeys" flags="wfNoBorder">
@@ -4414,7 +4414,7 @@
     <widget conditional="arrowdown2" name="arrowdown2" position="-100,-100" size="55,105" pixmap="GlamourAuraFHD-ATV/icons/arrowdown.png" zPosition="11" alphatest="blend" />
     <widget conditional="arrowup" name="arrowup" position="-100,-100" size="55,105" pixmap="GlamourAuraFHD-ATV/icons/arrowup.png" zPosition="11" alphatest="blend" />
     <widget conditional="arrowup2" name="arrowup2" position="-100,-100" size="55,105" pixmap="GlamourAuraFHD-ATV/icons/arrowup.png" zPosition="11" alphatest="blend" />
-    <widget conditional="long_key" name="long_key" position="50,815" size="470,50" font="Regular; 36" halign="center" foregroundColor="amarillo" backgroundColor="cyan1" transparent="1" zPosition="12" />
+    <widget conditional="long_key" name="long_key" position="50,815" size="470,50" font="Regular; 36" halign="center" foregroundColor="amarillo" backgroundColor="accent1" transparent="1" zPosition="12" />
   </screen>
   <!-- 13. EVENT SCREENS -->
   <screen name="EventIcons" flags="wfNoBorder">
@@ -4471,8 +4471,8 @@
     </widget>
   </screen>
   <screen name="EventDurations" flags="wfNoBorder">
-    <widget name="datetime" position="125,585" size="405,60" font="RegularB; 36" halign="center" backgroundColor="cyan2" transparent="1" zPosition="4" />
-    <widget name="duration" position="125,685" size="405,60" font="RegularB; 36" halign="center" backgroundColor="cyan2" transparent="1" zPosition="5" />
+    <widget name="datetime" position="125,585" size="405,60" font="RegularB; 36" halign="center" backgroundColor="accent2" transparent="1" zPosition="4" />
+    <widget name="duration" position="125,685" size="405,60" font="RegularB; 36" halign="center" backgroundColor="accent2" transparent="1" zPosition="5" />
     <eLabel position="97,665" size="465,3" backgroundColor="dark" foregroundColor="darkgrey" zPosition="4" />
     <widget source="session.Event_Now" render="Progress" position="97,662" size="465,8" pixmap="GlamourAuraFHD-ATV/pointers/pointer_white.png" borderWidth="0" transparent="1" zPosition="5">
       <convert type="EventTime">Progress</convert>
@@ -4486,11 +4486,11 @@
     </widget>
   </screen>
   <screen name="EventsInfos" flags="wfNoBorder">
-    <widget source="Title" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="40,340" size="600,50" font="RegularB; 32" backgroundColor="background20" halign="center" noWrap="1" transparent="1" foregroundColor="sky" zPosition="3" />
-    <widget source="session.Event_Now" render="Label" position="40,390" size="600,90" transparent="1" zPosition="8" foregroundColor="lightciel" font="Regular; 28" halign="center" backgroundColor="background20" valign="center">
+    <widget source="Title" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="40,340" size="600,50" font="RegularB; 32" backgroundColor="background20" halign="center" noWrap="1" transparent="1" foregroundColor="secondary" zPosition="3" />
+    <widget source="session.Event_Now" render="Label" position="40,390" size="600,90" transparent="1" zPosition="8" foregroundColor="accentlight" font="Regular; 28" halign="center" backgroundColor="background20" valign="center">
       <convert type="EventName">Genre</convert>
     </widget>
-    <widget source="session.Event_Now" render="Label" position="40,480" size="600,40" transparent="1" zPosition="8" foregroundColor="cyan1" font="Regular; 28" halign="center" backgroundColor="background20" valign="center" noWrap="1">
+    <widget source="session.Event_Now" render="Label" position="40,480" size="600,40" transparent="1" zPosition="8" foregroundColor="accent1" font="Regular; 28" halign="center" backgroundColor="background20" valign="center" noWrap="1">
       <convert type="EventName">Rating</convert>
     </widget>
     <widget source="session.Event_Now" render="Label" position="40,520" size="600,40" transparent="1" zPosition="8" foregroundColor="amarillo" font="RegularB; 28" halign="center" valign="center" backgroundColor="background20" noWrap="1">
@@ -4501,14 +4501,14 @@
   <!-- 14-1 Single EPG -->
   <screen name="EPGSelectionCommon" flags="wfNoBorder">
     <panel name="EventViewScreen" />
-    <widget source="Title" render="Label" position="645,75" size="1005,60" font="RegularB; 40" backgroundColor="background20" halign="center" transparent="1" foregroundColor="sky" zPosition="3" />
+    <widget source="Title" render="Label" position="645,75" size="1005,60" font="RegularB; 40" backgroundColor="background20" halign="center" transparent="1" foregroundColor="secondary" zPosition="3" />
     <widget source="Event" render="Label" position="60,80" size="565,120" font="Caps; 36" backgroundColor="transwhite" transparent="0" halign="center" zPosition="3" foregroundColor="black" valign="center">
       <convert type="EventName">Name</convert>
     </widget>
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="60,202" size="565,800" font="Regular; 32" backgroundColor="sky" transparent="1" valign="top" zPosition="4">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="60,202" size="565,800" font="Regular; 32" backgroundColor="secondary" transparent="1" valign="top" zPosition="4">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget name="list" position="650,140" size="1220,800" font="Regular;32" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColorSelected="lightciel" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti.png" transparent="1" zPosition="4" itemHeight="50" />
+    <widget name="list" position="650,140" size="1220,800" font="Regular;32" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColorSelected="accentlight" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti.png" transparent="1" zPosition="4" itemHeight="50" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_menu_medium.png" position="1550,45" size="90,45" alphatest="blend" transparent="1" zPosition="5" />
     <panel name="FullKeys2" />
   </screen>
@@ -4518,11 +4518,11 @@
     <widget source="Event" render="Label" position="58,80" size="565,120" font="Caps; 36" backgroundColor="transwhite" transparent="0" halign="center" zPosition="3" foregroundColor="black" valign="center">
       <convert type="EventName">Name</convert>
     </widget>
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="60,200" size="565,780" font="Regular; 32" backgroundColor="sky" transparent="1" valign="top" zPosition="4">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="60,200" size="565,780" font="Regular; 32" backgroundColor="secondary" transparent="1" valign="top" zPosition="4">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget name="list" position="665,220" size="1200,720" font="Regular;28" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColorSelected="lightciel" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti90.png" zPosition="5" />
-    <eLabel name="new eLabel" position="665,210" size="1200,3" zPosition="5" backgroundColor="cyan" foregroundColor="cyan1" />
+    <widget name="list" position="665,220" size="1200,720" font="Regular;28" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColorSelected="accentlight" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti90.png" zPosition="5" />
+    <eLabel name="new eLabel" position="665,210" size="1200,3" zPosition="5" backgroundColor="accent" foregroundColor="accent1" />
     <widget name="now_button_sel" position="670,130" size="705,70" zPosition="3" pixmap="GlamourAuraFHD-ATV/epg/epg_now.png" alphatest="blend" transparent="1" />
     <widget name="next_button_sel" position="670,130" size="705,70" zPosition="3" pixmap="GlamourAuraFHD-ATV/epg/epg_next.png" alphatest="blend" transparent="1" />
     <widget name="more_button_sel" position="670,130" size="705,70" zPosition="3" pixmap="GlamourAuraFHD-ATV/epg/epg_more.png" alphatest="blend" transparent="1" />
@@ -4536,14 +4536,14 @@
   <!-- 14-3 Graphical Multi EPG -->
   <screen name="GraphMultiEPGCommon" flags="wfNoBorder">
     <panel name="EventViewScreen" />
-    <widget source="Title" render="Label" position="650,45" size="890,90" font="Regular; 32" backgroundColor="background20" halign="left" transparent="1" foregroundColor="cyan1" zPosition="3" />
+    <widget source="Title" render="Label" position="650,45" size="890,90" font="Regular; 32" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
     <widget source="Event" render="Label" position="60,80" size="570,120" font="Caps; 36" backgroundColor="transwhite" transparent="0" halign="center" zPosition="3" foregroundColor="black" valign="center">
       <convert type="EventName">Name</convert>
     </widget>
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="62,250" size="570,750" font="Regular; 32" backgroundColor="sky" transparent="1" valign="top" zPosition="4">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="62,250" size="570,750" font="Regular; 32" backgroundColor="secondary" transparent="1" valign="top" zPosition="4">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget source="Event" render="Label" position="60,205" size="85,45" font="Numbers; 36" halign="left" backgroundColor="sky" transparent="1" zPosition="7">
+    <widget source="Event" render="Label" position="60,205" size="85,45" font="Numbers; 36" halign="left" backgroundColor="secondary" transparent="1" zPosition="7">
       <convert type="EventTime">StartTime</convert>
       <convert type="ClockToText">Format:%H:%M </convert>
     </widget>
@@ -4556,8 +4556,8 @@
     </widget>
     <eLabel position="150,225" size="390,2" backgroundColor="grey" zPosition="6" />
     <widget name="timeline_text" position="650,135" size="1220,55" selectionDisabled="1" backgroundColor="background20" transparent="1" zPosition="8" font="Regular; 32" itemHeight="50" />
-    <eLabel position="650,195" size="1220,3" backgroundColor="cyan1" zPosition="8" />
-    <widget name="list" position="650,205" size="1220,720" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearcyan" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
+    <eLabel position="650,195" size="1220,3" backgroundColor="accent1" zPosition="8" />
+    <widget name="list" position="650,205" size="1220,720" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearaccent" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
     <widget name="timeline0" position="665,205" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
     <widget name="timeline1" position="665,205" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
     <widget name="timeline2" position="665,205" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
@@ -4573,10 +4573,10 @@
     <panel name="MainBackgroundEPG" />
     <panel name="ClockLabel3" />
     <ePixmap position="40,420" size="180,180" scale="180,180" zPosition="10" pixmap="GACommon/images/epggraphical.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="240,45" size="1420,90" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="cyan1" zPosition="3" />
+    <widget source="Title" render="Label" position="240,45" size="1420,90" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
     <widget name="timeline_text" position="239,133" size="1620,55" selectionDisabled="1" backgroundColor="background20" transparent="1" zPosition="8" font="Regular; 32" itemHeight="50" />
-    <eLabel position="240,195" size="1620,3" backgroundColor="cyan1" zPosition="8" />
-    <widget name="list" position="240,200" size="1620,720" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearcyan" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
+    <eLabel position="240,195" size="1620,3" backgroundColor="accent1" zPosition="8" />
+    <widget name="list" position="240,200" size="1620,720" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearaccent" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
     <widget name="timeline0" position="255,200" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
     <widget name="timeline1" position="255,200" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
     <widget name="timeline2" position="255,200" zPosition="8" size="3,720" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" transparent="1" alphatest="blend" />
@@ -4594,8 +4594,8 @@
     <panel name="MainBackgroundEPG" />
     <panel name="ClockLabel3" />
     <ePixmap position="40,420" size="180,180" scale="1" zPosition="10" pixmap="GACommon/images/epggraphical.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="240,45" size="1420,90" font="RegularB; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="cyan1" zPosition="3" />
-    <widget source="Event" render="Label" position="240,870" size="1630,50" font="Regular; 33" backgroundColor="background20" transparent="1" foregroundColor="sky" zPosition="5">
+    <widget source="Title" render="Label" position="240,45" size="1420,90" font="RegularB; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
+    <widget source="Event" render="Label" position="240,870" size="1630,50" font="Regular; 33" backgroundColor="background20" transparent="1" foregroundColor="secondary" zPosition="5">
       <convert type="EventName">Name</convert>
     </widget>
     <widget source="Event" render="Label" position="240,920" size="150,35" font="Numbers; 34" halign="center" backgroundColor="background20" transparent="1">
@@ -4610,10 +4610,10 @@
     <widget source="Event" render="Progress" position="400,935" size="1305,8" pixmap="GlamourAuraFHD-ATV/pointers/pointer_main.png" transparent="1" zPosition="1">
       <convert type="EventTime">Progress</convert>
     </widget>
-    <widget name="list" position="240,200" size="1620,660" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearcyan" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
+    <widget name="list" position="240,200" size="1620,660" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearaccent" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
     <widget name="lab1" position="240,200" size="1620,660" halign="center" valign="center" backgroundColor="background20" transparent="0" zPosition="20" />
     <widget name="timeline_text" position="240,135" size="1620,55" selectionDisabled="1" backgroundColor="background20" transparent="1" zPosition="8" font="Regular; 32" itemHeight="50" />
-    <eLabel position="240,190" size="1620,3" backgroundColor="cyan1" zPosition="8" />
+    <eLabel position="240,190" size="1620,3" backgroundColor="accent1" zPosition="8" />
     <widget name="timeline_now" position="255,200" zPosition="9" size="18,660" pixmap="GlamourAuraFHD-ATV/menu/timeline-now.png" transparent="1" alphatest="blend" />
     <widget name="timeline0" position="255,201" size="1,660" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" zPosition="8" />
     <widget name="timeline1" position="255,201" size="1,660" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" zPosition="8" />
@@ -4631,8 +4631,8 @@
     <panel name="MainBackgroundEPG" />
     <panel name="ClockLabel3" />
     <ePixmap position="40,420" size="180,180" scale="1" zPosition="10" pixmap="GACommon/images/epgmulti.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="240,45" size="1420,90" font="RegularB; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="cyan1" zPosition="3" />
-    <widget source="Event" render="Label" position="240,550" size="900,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="sky" zPosition="5" halign="center" noWrap="1">
+    <widget source="Title" render="Label" position="240,45" size="1420,90" font="RegularB; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
+    <widget source="Event" render="Label" position="240,550" size="900,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="secondary" zPosition="5" halign="center" noWrap="1">
       <convert type="EventName">Name</convert>
     </widget>
     <widget source="Event" render="Label" position="240,585" size="150,35" font="Numbers; 34" halign="center" backgroundColor="background20" transparent="1">
@@ -4649,10 +4649,10 @@
     </widget>
     <ePixmap position="845,620" size="300,270" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowtr.png" transparent="1" alphatest="blend" />
     <ePixmap position="233,667" size="300,270" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowbl.png" transparent="1" alphatest="blend" />
-    <widget name="list" position="240,180" size="1620,360" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearcyan" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
+    <widget name="list" position="240,180" size="1620,360" itemHeight="60" ServiceBackgroundColor="background20" ServiceBorderColor="grey" ServiceBorderWidth="1" EntryBackgroundColor="transpdark" EntryBackgroundColorNow="clearpurple" EntryBackgroundColorNowSelected="clearorange" EntryBackgroundColorSelected="clearaccent" EntryBorderColor="grey" EntryForegroundColor="white" EntryForegroundColorNow="white" EntryForegroundColorSelected="amarillo" EventBorderWidth="1" scrollbarMode="showOnDemand" transparent="1" zPosition="8" />
     <widget name="lab1" position="240,180" size="1620,360" halign="center" valign="center" backgroundColor="background20" transparent="0" zPosition="20" />
     <widget name="timeline_text" position="240,135" size="1620,45" selectionDisabled="1" backgroundColor="background20" transparent="1" zPosition="8" font="Regular; 32" itemHeight="50" foregroundColor="yellow" scrollbarMode="showNever" />
-    <eLabel position="240,180" size="1620,3" backgroundColor="cyan1" zPosition="22" />
+    <eLabel position="240,180" size="1620,3" backgroundColor="accent1" zPosition="22" />
     <widget name="timeline_now" position="255,181" zPosition="9" size="18,360" pixmap="GlamourAuraFHD-ATV/menu/timeline-now.png" transparent="1" alphatest="blend" />
     <widget name="timeline0" position="255,180" size="1,360" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" zPosition="8" />
     <widget name="timeline1" position="255,180" size="1,360" pixmap="GlamourAuraFHD-ATV/menu/timeline.png" zPosition="8" />
@@ -4673,7 +4673,7 @@
     <ePixmap pixmap="GACommon/menu/menufadebottom.png" position="0,1005" zPosition="-11" size="1920,75" alphatest="off" transparent="1" />
     <panel name="ClockLabel3" />
     <ePixmap position="60,900" size="180,180" scale="1" zPosition="10" pixmap="GACommon/images/epgvertical.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="220,55" size="1390,90" font="RegularB; 50" foregroundColor="white" backgroundColor="sky" transparent="1" valign="bottom" zPosition="-8" halign="center" noWrap="1" />
+    <widget source="Title" render="Label" position="220,55" size="1390,90" font="RegularB; 50" foregroundColor="white" backgroundColor="secondary" transparent="1" valign="bottom" zPosition="-8" halign="center" noWrap="1" />
     <!-- BACKGROUNDS -->
     <ePixmap position="35,225" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_up2.png" transparent="1" alphatest="on" />
     <ePixmap position="35,770" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_down2.png" transparent="1" alphatest="on" />
@@ -4708,7 +4708,7 @@
     <ePixmap position="1055,895" size="810,45" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" transparent="1" alphatest="blend" />
     <ePixmap position="230,820" size="540,45" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowt540.png" transparent="1" alphatest="blend" />
     <ePixmap position="835,820" size="65,60" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/clockglowtl.png" transparent="1" alphatest="blend" />
-    <widget source="Event" render="Label" position="80,825" size="750,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="sky" zPosition="5" halign="center" valign="center" noWrap="1">
+    <widget source="Event" render="Label" position="80,825" size="750,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="secondary" zPosition="5" halign="center" valign="center" noWrap="1">
       <convert type="EventName">Name</convert>
     </widget>
     <widget source="Event" render="Label" position="80,860" size="100,35" font="Numbers; 34" halign="center" backgroundColor="background20" transparent="1" zPosition="5">
@@ -4723,17 +4723,17 @@
     <widget source="Event" render="Progress" position="185,875" size="540,7" pixmap="GlamourAuraFHD-ATV/pointers/pointer_infobar.png" transparent="1" zPosition="11">
       <convert type="EventTime">Progress</convert>
     </widget>
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="840,820" size="1025,120" font="Regular; 32" backgroundColor="background20" foregroundColor="cyan1" transparent="1" valign="top" zPosition="7">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="840,820" size="1025,120" font="Regular; 32" backgroundColor="background20" foregroundColor="accent1" transparent="1" valign="top" zPosition="7">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget source="Event" render="Label" position="425,890" size="180,40" font="Regular;28" backgroundColor="background20" foregroundColor="cyan1" transparent="1" halign="center" valign="center" zPosition="7">
+    <widget source="Event" render="Label" position="425,890" size="180,40" font="Regular;28" backgroundColor="background20" foregroundColor="accent1" transparent="1" halign="center" valign="center" zPosition="7">
       <convert type="EventTime">Remaining</convert>
       <convert type="RemainingToText">
       </convert>
     </widget>
     <!-- LIST PROPERTIES -->
     <widget name="lab1" position="90,225" size="1775,80" font="Regular;36" halign="center" valign="center" zPosition="20" backgroundColor="background20" foregroundColor="white" transparent="1" />
-    <widget name="bouquetlist" position="90,145" size="1775,80" zPosition="3" itemHeight="45" font="Caps;28" borderColor="lightciel" borderWidth="1" backgroundColor="background20" foregroundColor="white" backgroundColorSelected="blue" foregroundColorSelected="white" transparent="0" scrollbarMode="showNever" />
+    <widget name="bouquetlist" position="90,145" size="1775,80" zPosition="3" itemHeight="45" font="Caps;28" borderColor="accentlight" borderWidth="1" backgroundColor="background20" foregroundColor="white" backgroundColorSelected="accentdeep" foregroundColorSelected="white" transparent="0" scrollbarMode="showNever" />
     <!-- DO NOT CHANGE THIS LINE !!!!!!!!!!!!!!! -->
     <widget enableWrapAround="1" itemHeight="50" font="Regular;0" name="list" position="0,0" size="0,150" zPosition="-10" scrollbarMode="showNever" />
     <widget font="RegularB; 27" halign="center" valign="center" name="currCh1" backgroundColor="transpdark" foregroundColor="white" position="170,145" size="270,80" zPosition="3" transparent="1" />
@@ -4761,11 +4761,11 @@
     <widget source="piconCh5" render="Picon" position="1510,160" size="80,50" zPosition="3" alphatest="blend" transparent="1">
       <convert type="ServiceName">Reference</convert>
     </widget>
-    <widget name="list1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="90,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="cyan" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list2" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="445,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="cyan" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list3" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="800,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="cyan" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list4" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="1155,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="cyan" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list5" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="1510,225" scrollbarMode="showAlways" size="355,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="cyan" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="90,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="accent" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list2" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="445,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="accent" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list3" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="800,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="accent" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list4" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="1155,225" scrollbarMode="showAlways" size="350,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="accent" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list5" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" alphatest="off" position="1510,225" scrollbarMode="showAlways" size="355,595" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" EntryBorderColor="accent" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
     <ePixmap position="240,960" size="120,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_info_big.png" transparent="1" alphatest="blend" />
     <ePixmap position="365,960" size="120,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_menu_big.png" transparent="1" alphatest="blend" />
     <ePixmap position="495,960" size="90,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_ok_big.png" transparent="1" alphatest="blend" />
@@ -4778,7 +4778,7 @@
     <ePixmap pixmap="GACommon/menu/menufadebottom.png" position="0,1005" zPosition="-11" size="1920,75" alphatest="off" transparent="1" />
     <panel name="ClockLabel3" />
     <ePixmap position="60,900" size="180,180" scale="1" zPosition="10" pixmap="GACommon/images/epgvertical.png" transparent="1" alphatest="on" />
-    <widget source="Title" render="Label" position="220,55" size="1390,90" font="Regular; 50" foregroundColor="white" backgroundColor="sky" transparent="1" valign="bottom" zPosition="-8" halign="center" />
+    <widget source="Title" render="Label" position="220,55" size="1390,90" font="Regular; 50" foregroundColor="white" backgroundColor="secondary" transparent="1" valign="bottom" zPosition="-8" halign="center" />
     <!-- BACKGROUNDS -->
     <ePixmap position="35,225" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_up2.png" transparent="1" alphatest="on" />
     <ePixmap position="35,770" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_down2.png" transparent="1" alphatest="on" />
@@ -4803,7 +4803,7 @@
     <ePixmap position="1335,890" size="540,30" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowb540.png" transparent="1" alphatest="blend" />
     <ePixmap position="1245,550" size="540,40" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowt540.png" transparent="1" alphatest="blend" />
     <ePixmap position="1155,650" size="300,270" zPosition="-10" pixmap="GlamourAuraFHD-ATV/menu/accentglowtl.png" transparent="1" alphatest="blend" />
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="1155,555" size="720,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="sky" zPosition="5" halign="center" valign="center" noWrap="1">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=500,nowrap,ellipsis=1" position="1155,555" size="720,35" font="Caps; 28" backgroundColor="background20" transparent="1" foregroundColor="secondary" zPosition="5" halign="center" valign="center" noWrap="1">
       <convert type="EventName">Name</convert>
     </widget>
     <widget source="Event" render="Label" position="1155,590" size="150,35" font="Numbers; 34" halign="center" backgroundColor="background20" transparent="1" zPosition="5">
@@ -4818,14 +4818,14 @@
     <widget source="Event" render="Progress" position="1310,605" size="410,7" pixmap="GlamourAuraFHD-ATV/pointers/pointer_infobar.png" transparent="1" zPosition="11">
       <convert type="EventTime">Progress</convert>
     </widget>
-    <widget source="Event" render="Label" position="1430,615" size="180,35" font="Regular; 27" backgroundColor="background20" foregroundColor="cyan" transparent="1" halign="center" valign="center" zPosition="7">
+    <widget source="Event" render="Label" position="1430,615" size="180,35" font="Regular; 27" backgroundColor="background20" foregroundColor="accent" transparent="1" halign="center" valign="center" zPosition="7">
       <convert type="EventTime">Remaining</convert>
       <convert type="RemainingToText">
       </convert>
     </widget>
     <!-- LIST PROPERTIES -->
     <widget name="lab1" position="90,225" size="1065,80" font="Regular;36" halign="center" valign="center" zPosition="20" backgroundColor="background20" foregroundColor="white" transparent="1" />
-    <widget name="bouquetlist" position="90,145" size="1065,80" zPosition="3" itemHeight="45" font="Caps;28" borderColor="lightciel" borderWidth="1" backgroundColor="background20" foregroundColor="white" backgroundColorSelected="blue" foregroundColorSelected="white" transparent="0" scrollbarMode="showNever" />
+    <widget name="bouquetlist" position="90,145" size="1065,80" zPosition="3" itemHeight="45" font="Caps;28" borderColor="accentlight" borderWidth="1" backgroundColor="background20" foregroundColor="white" backgroundColorSelected="accentdeep" foregroundColorSelected="white" transparent="0" scrollbarMode="showNever" />
     <!-- DO NOT CHANGE THIS LINE !!!!!!!!!!!!!!! -->
     <widget enableWrapAround="1" itemHeight="50" font="Regular;0" name="list" position="0,0" size="0,150" zPosition="-10" scrollbarMode="showNever" />
     <widget font="RegularB; 27" halign="center" valign="center" name="currCh1" backgroundColor="transpdark" foregroundColor="white" position="170,145" size="270,80" zPosition="3" transparent="1" />
@@ -4843,9 +4843,9 @@
     <widget source="piconCh3" render="Picon" position="800,160" size="80,50" zPosition="3" alphatest="blend" transparent="1">
       <convert type="ServiceName">Reference</convert>
     </widget>
-    <widget name="list1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="90,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list2" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="445,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
-    <widget name="list3" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="800,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="lightciel" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsky" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsky" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="lightciel" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list1" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="90,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list2" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="445,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
+    <widget name="list3" selectionPixmap="GlamourAuraFHD-ATV/selections/epgvertsel.png" position="800,225" scrollbarMode="showAlways" size="350,675" zPosition="5" TimeForegroundColor="yellow" TimeBackgroundColor="background40" PrimeTimeForegroundColor="green" PrimeTimeBackgroundColor="background20" EntryForegroundColor="accentlight" EntryBackgroundColor="background20" EntryForegroundColorSelected="amarillo" EntryBackgroundColorSelected="clearsecondary" EntryForegroundColorNow="white" EntryBackgroundColorNow="clearorange" EntryForegroundColorNowSelected="white" EntryBackgroundColorNowSelected="clearsecondary" EntryForegroundColorPast="darkgrey" EntryBackgroundColorPast="transpdark" EntryForegroundColorPastSelected="accentlight" EntryBackgroundColorPastSelected="transpdark" TimeFontVertical="Caps;27" EventFontVertical="Regular;23" transparent="1" />
     <ePixmap position="240,960" size="120,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_info_big.png" transparent="1" alphatest="blend" />
     <ePixmap position="365,960" size="120,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_menu_big.png" transparent="1" alphatest="blend" />
     <ePixmap position="495,960" size="90,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_ok_big.png" transparent="1" alphatest="blend" />
@@ -4862,7 +4862,7 @@
     <!--Upper Infobar -->
     <ePixmap pixmap="GlamourAuraFHD-ATV/infobar/infobar_tuner.png" position="395,40" zPosition="-12" size="1260,85" alphatest="off" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb540.png" position="1100,95" size="540,30" zPosition="-10" alphatest="blend" transparent="1" />
-    <widget source="Event" render="Label" position="450,45" size="1175,50" font="Regular; 33" backgroundColor="background20" transparent="1" foregroundColor="sky" zPosition="5" halign="center">
+    <widget source="Event" render="Label" position="450,45" size="1175,50" font="Regular; 33" backgroundColor="background20" transparent="1" foregroundColor="secondary" zPosition="5" halign="center">
       <convert type="EventName">Name</convert>
     </widget>
     <eLabel position="550,104" size="975,1" backgroundColor="grey" zPosition="1" />
@@ -4942,7 +4942,7 @@
     <widget source="session.CurrentService" render="Label" position="40,760" size="600,95" font="Numbers; 28" transparent="1" zPosition="5" foregroundColor="amarillo" backgroundColor="transpyellow" halign="center" valign="center">
       <convert type="GlamourBase">PidInfoDecHex</convert>
     </widget>
-    <widget name="channel" position="665,85" size="795,75" font="RegularB; 40" halign="left" backgroundColor="background20" transparent="1" valign="center" foregroundColor="sky" zPosition="5" />
+    <widget name="channel" position="665,85" size="795,75" font="RegularB; 40" halign="left" backgroundColor="background20" transparent="1" valign="center" foregroundColor="secondary" zPosition="5" />
     <widget name="FullDescription" position="665,160" size="0,0" font="Regular; 33" backgroundColor="background20" transparent="1" zPosition="1" />
     <panel name="EventsInfos" />
     <panel name="EventDurations" />
