@@ -11,7 +11,7 @@
 	<!-- Crypt Info -->
 	<panel name="CasInfo" />
 	<!-- Weather Info -->
-	<panel name="WeatherToday" />
+	<panel name="WeatherToday" condition="!config.plugins.GlamourAuraSetup.hideWeatherPanel.value" />
 	<panel name="PostersMainInfobar" />
   </screen>
 </skin>

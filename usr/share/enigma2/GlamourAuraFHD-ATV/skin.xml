@@ -255,7 +255,7 @@
     <!-- Crypt Info -->
     <panel name="CasInfo" />
     <!-- Weather Info -->
-    <panel name="WeatherToday" />
+    <panel name="WeatherToday" condition="!config.plugins.GlamourAuraSetup.hideWeatherPanel.value" />
     <panel name="FullKeysTR" />
   </screen>
   <!-- 02. Second Infobar -->
@@ -268,7 +268,7 @@
     <!-- Pid and Reference info -->
     <panel name="PIDSInfobar" />
     <!-- CPU Info and Temp Info Panel -->
-    <panel name="CPUTempInfobar" />
+    <panel name="CPUTempInfobar" condition="!config.plugins.GlamourAuraSetup.hideCPUPanel.value" />
     <!-- Memory Info -->
     <panel name="MemoryInfobar" />
     <!-- Bitrate -->
@@ -280,7 +280,7 @@
     <ePixmap pixmap="GACommon/infobar/infobar_ecminfo.png" position="0,1030" zPosition="-2" size="1920,35" alphatest="off" transparent="1" />
     <panel name="ECMInfo" />
     <!-- Weather Info -->
-    <panel name="WeatherForecast" />
+    <panel name="WeatherForecast" condition="!config.plugins.GlamourAuraSetup.hideWeatherPanel.value" />
     <panel name="FullKeysTR" />
   </screen>
   <!-- 03. Radio Infobar -->
@@ -307,7 +307,7 @@
       <convert type="RdsInfo">RasInteractiveAvailable</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <widget source="RdsDecoder" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="360,942" size="740,40" font="Numbers; 35" halign="center" valign="center" foregroundColor="accent1" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS test sample">
+    <widget source="RdsDecoder" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1,id=RadioInfoBar.1" position="360,942" size="740,40" font="Numbers; 35" halign="center" valign="center" foregroundColor="accent1" backgroundColor="background20" noWrap="1" transparent="1" zPosition="4" text="RDS test sample">
       <convert type="RdsInfo">RadioText</convert>
     </widget>
     <ePixmap pixmap="GACommon/icons/infobar/hbbtv_off.png" position="1468,947" size="60,30" zPosition="1" alphatest="blend" transparent="1" />
@@ -365,7 +365,7 @@
     <panel name="ECMInfo" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/infobar/halo_bottom.png" position="0,975" zPosition="-12" size="1920,88" alphatest="off" transparent="1" />
     <!--/* WEATHER WIDGET -->
-    <panel name="WeatherToday" />
+    <panel name="WeatherToday" condition="!config.plugins.GlamourAuraSetup.hideWeatherPanel.value" />
   </screen>
   <!-- 04. Subservices Quickzap -->
   <screen name="SubservicesQuickzap" position="0,0" size="1920,1080" title="Subservices" backgroundColor="transparent" flags="wfNoBorder">
@@ -384,7 +384,7 @@
     <ePixmap pixmap="GACommon/infobar/infobar_ecminfo.png" position="0,1030" zPosition="-2" size="1920,35" alphatest="off" transparent="1" />
     <panel name="ECMInfo" />
     <!-- Weather Info -->
-    <panel name="WeatherToday" />
+    <panel name="WeatherToday" condition="!config.plugins.GlamourAuraSetup.hideWeatherPanel.value" />
   </screen>
   <!-- ###MENUS -->
   <!-- 00. Menu General-->
@@ -666,7 +666,7 @@
     <widget source="session.CurrentService" position="135,15" render="GlamPix" size="84,30" alphatest="blend" path="icons/audio" zPosition="4" transparent="1">
       <convert type="GlamourAudioInfo">AudioIcon</convert>
     </widget>
-    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="230,10" size="1440,50" font="LCDA; 40" noWrap="1" backgroundColor="background20" foregroundColor="accent1" alphaBlend="1" halign="left" valign="bottom" zPosition="7" transparent="1">
+    <widget source="session.CurrentService" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1,id=Standby.1" position="230,10" size="1440,50" font="LCDA; 40" noWrap="1" backgroundColor="background20" foregroundColor="accent1" alphaBlend="1" halign="left" valign="bottom" zPosition="7" transparent="1">
       <convert type="GlamourBase">RadioTextOrEvent</convert>
       <convert type="ConditionalShowHide" />
     </widget>
@@ -984,7 +984,7 @@ self.instance.child().setTransparent(1)
     <!-- CS Event Infos -->
     <panel name="CSEventInfos" />
     <!-- CS Extended Description -->
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="50,225" size="720,520" font="RegularB; 29" backgroundColor="secondary" transparent="1" valign="top" zPosition="4">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=ChannelSelection.1" position="50,225" size="720,520" font="RegularB; 29" backgroundColor="secondary" transparent="1" valign="top" zPosition="4">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
     <!-- CS Next Events -->
@@ -1009,7 +1009,7 @@ self.instance.child().setTransparent(1)
     <!-- CS Event Infos -->
     <panel name="CSEventInfos" />
     <!-- CS Extended Description -->
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="785,685" size="1095,280" font="RegularB; 29" foregroundColor="accent1" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=ChannelSelection_PIG.1" position="785,685" size="1095,280" font="RegularB; 29" foregroundColor="accent1" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
     <!-- CS Next Events -->
@@ -1025,7 +1025,7 @@ self.instance.child().setTransparent(1)
   <!-- 01-4. Channel Selection Full screen -->
   <screen name="ChannelSelection_Full" label="Full-screen channel list" base="ChannelSelection" position="0,0" size="1920,1080" title="Channel Selection" backgroundColor="transparent" flags="wfNoBorder">
     <panel name="ScreenElements7" />
-    <widget source="Title" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1" position="40,35" size="1620,95" font="RegularB;50" foregroundColor="white" backgroundColor="accent1" transparent="1" valign="bottom" halign="center" zPosition="4" />
+    <widget source="Title" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=700,nowrap,ellipsis=1,id=ChannelSelection_Full.1" position="40,35" size="1620,95" font="RegularB;50" foregroundColor="white" backgroundColor="accent1" transparent="1" valign="bottom" halign="center" zPosition="4" />
     <widget name="list" position="0,145" size="1920,810" itemHeight="135" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" transparent="1" alphatest="off" zPosition="3" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselfull.png" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" condition="not (config.channelSelection.widgetStyle.value in ('Channel grid', 'Channel grid with progress'))" />
     <widget name="list" position="85,145" size="1750,810" itemHeight="270" scrollbarMode="showNever" enableWrapAround="1" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorServiceNotAvail="darkgrey" transparent="1" alphatest="off" zPosition="3" backgroundColorMarked="secondary" backgroundColorMarkedSelected="accent" foregroundColorMarked="white" foregroundColorMarkedSelected="accentlight" condition="config.channelSelection.widgetStyle.value in ('Channel grid', 'Channel grid with progress')" selectionPixmap="GlamourAuraFHD-ATV/selections/channelselfull.png" />
     <panel name="FullKeysBT" />
@@ -1387,7 +1387,7 @@ if not self["videofps"].text:
   <!-- 07. Graphical EPG PIG -->
   <screen name="GraphicalEPGPIG" position="0,0" size="1920,1080" title="Electronic Program Guide" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="GraphicalEPGPIGCommon" />
-    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="240,625" size="900,310" font="Regular; 32" backgroundColor="background20" foregroundColor="accentlight" transparent="1" valign="top" zPosition="7">
+    <widget source="Event" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=GraphicalEPGPIG.1" position="240,625" size="900,310" font="Regular; 32" backgroundColor="background20" foregroundColor="accentlight" transparent="1" valign="top" zPosition="7">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
   </screen>
@@ -1643,10 +1643,10 @@ if not self["videofps"].text:
     <widget source="Title" render="Label" position="655,35" size="875,95" font="RegularB; 40" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
     <widget name="config" position="655,130" font="RegularB;40" size="1200,750" itemHeight="50" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/epgselmulti.png" alphatest="off" zPosition="5" />
     <widget name="description" position="50,785" size="580,100" font="Regular; 32" valign="top" backgroundColor="transwhite" transparent="0" halign="center" foregroundColor="black" zPosition="5" />
-    <widget source="Service" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap" position="655,880" size="1200,45" foregroundColor="accent1" font="Regular; 32" transparent="1" backgroundColor="background20" zPosition="7">
+    <widget source="Service" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,id=MovieSelectionFileManagerList.1" position="655,880" size="1200,45" foregroundColor="accent1" font="Regular; 32" transparent="1" backgroundColor="background20" zPosition="7">
       <convert type="MovieInfo">ShortDescription</convert>
     </widget>
-    <widget source="Service" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap" position="50,185" size="580,600" font="Regular; 32" valign="top" transparent="1" backgroundColor="secondary" zPosition="8">
+    <widget source="Service" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSelectionFileManagerList.2" position="50,185" size="580,600" font="Regular; 32" valign="top" transparent="1" backgroundColor="secondary" zPosition="8">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
     <widget source="Service" render="Label" position="50,910" size="100,40" foregroundColor="accent1" font="RegularB; 30" halign="left" transparent="1" backgroundColor="background20" zPosition="7" noWrap="1">

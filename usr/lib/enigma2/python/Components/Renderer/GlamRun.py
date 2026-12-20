@@ -1,6 +1,9 @@
 # GlamRun renderer (Python 3) by MCelliotG, for Glamour skins or standalone
-# options: movetype, direction, speed (px/s), startdelay (ms), repeat (0=infinite), gap (px), wrap/nowrap, always, ellipsis
+# options: movetype, direction, speed (px/s), startdelay (ms), repeat (0=infinite), gap (px), wrap/nowrap, always, ellipsis, id
+# id: names the place for the user's own scrolling settings (/etc/enigma2/glamscroll.json, made by GlamourAura Setup)
 
+from json import load
+from os import stat
 from time import monotonic
 
 from enigma import (
@@ -11,6 +14,32 @@ from Components.Renderer.Renderer import Renderer
 from skin import parseColor, parseFont
 
 NONE, RUNNING = 0, 1
+GLAMSCROLL = 1  # this renderer reads the user's scrolling settings
+SETTINGS_FILE = "/etc/enigma2/glamscroll.json"
+_settings = {"stamp": None, "options": {}}
+
+
+def userOptions(ident, options):
+    """the user's options for a place, if they were made for the skin's options it has now"""
+    try:
+        st = stat(SETTINGS_FILE)
+        stamp = (st.st_mtime, st.st_size)
+    except OSError:
+        _settings["stamp"], _settings["options"] = None, {}
+        return None
+    if stamp != _settings["stamp"]:
+        _settings["stamp"], _settings["options"] = stamp, {}
+        try:
+            with open(SETTINGS_FILE) as fd:
+                data = load(fd)
+            _settings["options"] = data.get("options") or {}
+        except Exception as err:
+            print("[GlamRun] %s: %s" % (SETTINGS_FILE, err))
+    item = _settings["options"].get(ident)
+    if isinstance(item, dict) and item.get("skin") == options:
+        return item.get("user")
+    return None
+
 LEFT, RIGHT, TOP, BOTTOM = 0, 1, 2, 3
 
 
@@ -198,7 +227,9 @@ class GlamRun(Renderer):
             elif name == 'noWrap':
                 self._wrap_option(name, value)
             elif name == 'options':
-                self._read_options(value)
+                ident = dict(token.strip().partition('=')[::2] for token in value.split(',')).get('id')
+                user = userOptions(ident, value) if ident else None
+                self._read_options(user if user is not None else value)
             else:
                 inherited.append((name, value))
                 if name == 'backgroundColor':

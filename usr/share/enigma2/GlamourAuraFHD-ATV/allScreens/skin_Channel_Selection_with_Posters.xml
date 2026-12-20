@@ -9,10 +9,10 @@
   <!-- CS Event Infos -->
     <panel name="CSEventInfos" />
   <!-- CS Extended Description -->
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap" position="50,225" size="720,520" font="RegularB; 29" foregroundColor="white" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap,id=skin_Channel_Selection_with_Posters:ChannelSelection.1" position="50,225" size="720,520" font="RegularB; 29" foregroundColor="white" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap" position="53,228" size="720,520" font="RegularB; 29" foregroundColor="black" backgroundColor="black" transparent="1" valign="top" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap,id=skin_Channel_Selection_with_Posters:ChannelSelection.2" position="53,228" size="720,520" font="RegularB; 29" foregroundColor="black" backgroundColor="black" transparent="1" valign="top" zPosition="5">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
   <!-- CS Next Events -->
@@ -32,10 +32,10 @@
     <!-- CS Event Infos -->
     <panel name="CSEventInfos" />
     <!-- CS Extended Description -->
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap" position="50,225" size="720,520" font="RegularB; 29" foregroundColor="white" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap,id=skin_Channel_Selection_with_Posters:ChannelSelection_PIG.1" position="50,225" size="720,520" font="RegularB; 29" foregroundColor="white" backgroundColor="background20" transparent="1" valign="top" zPosition="6">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
-    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap" position="53,228" size="720,520" font="RegularB; 29" foregroundColor="black" backgroundColor="black" transparent="1" valign="top" zPosition="5">
+    <widget source="ServiceEvent" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=2,startdelay=5000,wrap,id=skin_Channel_Selection_with_Posters:ChannelSelection_PIG.2" position="53,228" size="720,520" font="RegularB; 29" foregroundColor="black" backgroundColor="black" transparent="1" valign="top" zPosition="5">
       <convert type="EventName">ExtendedDescription</convert>
     </widget>
     <!-- CS Next Events -->

@@ -40,15 +40,47 @@ ICY_MAX_METAINT = 256 * 1024
 _icy = {"lock": threading.Lock(), "data": {}, "busy": False, "bitrate": {}}
 
 
+_GREEK_LETTER = re.compile("[\u0370-\u03ff\u1f00-\u1fff]")
+
+
+def fixMojibake(text):
+	"""Greek (or any UTF-8) text that a station sent in one encoding and the player read in another:
+	'ÌÇÔÑÏÐÁÍÏÓ' (Windows-1253 read as Latin-1) -> 'ΜΗΤΡΟΠΑΝΟΣ', 'ÎÎ·ÏÏÎ¿' (UTF-8 read as Latin-1) -> 'Μητρο'.
+	Text that is already right, or Latin text with a few accents (Café, Grönemeyer), stays as it is."""
+	if not text or all(ord(c) < 128 for c in text) or _GREEK_LETTER.search(text):
+		return text
+	raw = None
+	for codec in ("cp1252", "latin-1"):
+		try:
+			raw = text.encode(codec)
+			break
+		except UnicodeEncodeError:
+			continue
+	if raw is None:
+		return text
+	try:
+		fixed = raw.decode("utf-8")  # UTF-8 read as Latin-1: the bytes tell for sure
+		if fixed != text:
+			return fixed
+	except UnicodeDecodeError:
+		pass
+	greek = raw.decode("cp1253", "replace")
+	if "\ufffd" in greek:
+		return text
+	letters = [c for c in greek if c.isalpha()]
+	count = sum(1 for c in letters if _GREEK_LETTER.match(c))
+	# Windows-1253 read as Latin-1: only when the result is mostly Greek letters
+	if count >= 3 and count >= 0.5 * len(letters):
+		return greek
+	return text
+
+
 def _icyDecode(raw):
 	try:
 		return raw.decode("utf-8")
 	except UnicodeDecodeError:
-		try:
-			lang = config.osd.language.value
-		except Exception:
-			lang = ""
-		return raw.decode("cp1253" if str(lang).startswith("el") else "latin-1", "replace")
+		# not UTF-8: Windows-1253 when that gives Greek, else Latin-1 (whatever the language of the menus)
+		return fixMojibake(raw.decode("latin-1"))
 
 
 def _icySplitUrl(url):
@@ -200,6 +232,7 @@ RADIOPICTURE_DIR = "/tmp/glamradiopicture"
 RADIOPICTURE_TIMEOUT = 5
 RADIOPICTURE_RETRY = 60       # how often a station without a song title and without a picture is tried again
 RADIOPICTURE_SONG_RETRY = 3600  # how often a song text without a picture is searched again
+RADIOPICTURE_ARTIST = True    # a song in no catalogue: an album cover of its artist (before the station's picture)
 RADIOPICTURE_FILES = 30       # pictures kept on disk
 RADIOPICTURE_LOGOS = 100      # station logos kept on disk
 RADIOPICTURE_LOGO_RETRY = 6 * 3600  # how often a station without a logo is looked up again
@@ -447,7 +480,9 @@ def _musicbrainzTracks(artist, title):
 	if now < _cover["mbNext"]:
 		time.sleep(_cover["mbNext"] - now)
 	_cover["mbNext"] = time.time() + MUSICBRAINZ_INTERVAL
-	query = "artist:%s AND recording:%s" % (_luceneTerm(artist), _luceneTerm(_cleanTitle(title)))
+	# the artist's words in any order (ΚΑΜΠΑΚΑΚΗΣ ΗΛΙΑΣ = Ηλίας Καμπακάκης), the title as a phrase
+	words = [_luceneTerm(w) for w in re.findall(r"\w+", artist, re.U) if len(w) > 1] or [_luceneTerm(artist)]
+	query = "artist:(%s) AND recording:%s" % (" AND ".join(words), _luceneTerm(_cleanTitle(title)))
 	try:
 		data = _httpGet(MUSICBRAINZ_SEARCH + "?" + urlencode({"query": query, "fmt": "json", "limit": 10}))
 	except Exception as err:
@@ -466,23 +501,52 @@ def _musicbrainzTracks(artist, title):
 	return tracks
 
 
+def _swapped(name):
+	"""ΚΑΜΠΑΚΑΚΗΣ ΗΛΙΑΣ -> ΗΛΙΑΣ ΚΑΜΠΑΚΑΚΗΣ: Greek stations often write the surname first; '' for other names"""
+	words = name.split()
+	return " ".join(words[::-1]) if len(words) == 2 else ""
+
+
 def _searchProviders(artist, title):
 	"""(name, search by artist, general search) of each catalogue, in order"""
 	greek = bool(re.search("[Ͱ-Ͽἀ-῿]", artist + title))
-	itunes = ("itunes",
-		lambda: _itunesTracks({"term": artist, "attribute": "artistTerm", "limit": 25}),
-		lambda: _itunesTracks({"term": "%s %s" % (artist, _cleanTitle(title)), "limit": 10}))
-	# Deezer finds nothing in Greek letters: its Greek catalogue is written in Latin
 	a, t = (greeklish(artist), greeklish(title)) if greek else (artist, title)
+
+	def itunesSearch(term, **extra):
+		# Apple's search interface finds nothing for most Greek names in capitals (ΑΝΤΩΝΗΣ ΡΕΜΟΣ): many Greek
+		# artists are written in Latin there (Antonis Remos); then the same search in Latin letters
+		params = dict({"term": term}, **extra)
+		tracks = _itunesTracks(params)
+		if not tracks and greek:
+			params["term"] = greeklish(term)
+			tracks = _itunesTracks(params)
+		return tracks
+
+	def deezerArtist():
+		tracks = _deezerTracks('artist:"%s"' % a, 25)
+		if not tracks and _swapped(a):  # 'artist:' wants the name in its order: dimos anastasiadis
+			tracks = _deezerTracks('artist:"%s"' % _swapped(a), 25)
+		return tracks
+	itunes = ("itunes",
+		lambda: itunesSearch(artist, attribute="artistTerm", limit=25),
+		lambda: itunesSearch("%s %s" % (artist, _cleanTitle(title)), limit=10))
+	# Deezer finds nothing in Greek letters: its Greek catalogue is written in Latin
 	deezer = ("deezer",
-		lambda: _deezerTracks('artist:"%s"' % a, 25),
+		deezerArtist,
 		lambda: _deezerTracks("%s %s" % (a, _cleanTitle(t)), 10))
 	musicbrainz = ("musicbrainz", lambda: _musicbrainzTracks(artist, title), None)
 	return itunes, deezer, musicbrainz
 
 
+def _sameArtist(candidate, wanted):
+	"""stricter than _artistMatches: the whole name (Pitsa Papadopoulou = ΠΙΤΣΑ ΠΑΠΑΔΟΠΟΥΛΟΥ), not one word of it"""
+	c, w = _matchKey(candidate), _matchKey(wanted)
+	return len(w) >= 5 and (c == w or (c.startswith(w + " ") or w.startswith(c + " ")) and len(c) >= 5)
+
+
 def _searchCovers(artist, title):
-	"""cover URLs of a song, best first: one per catalogue that knows it"""
+	"""cover URLs of a song, best first: one per catalogue that knows it.
+	On the way, an album cover of the artist is kept in _cover["artistArt"], for a song that no catalogue has."""
 	interpretations = [(artist, title)]
 	variant = (greeklishH(artist) or artist, greeklishH(title) or title)
 	if variant != (artist, title):
@@ -497,6 +561,11 @@ def _searchCovers(artist, title):
 				try:
 					tracks = search()
 					track = _bestMatch(tracks, wantArtist, wantTitle)
+					if search is byArtist and not _cover.get("artistArt"):
+						for t in tracks:
+							if t["art"] and _sameArtist(t["artist"], wantArtist):
+								_cover["artistArt"] = [t["art"]]
+								break
 					# what each catalogue answered, for the log: itunes:25 (results), deezer:5+ (a match)
 					_cover["trace"].append("%s:%d%s" % (name, len(tracks), "+" if track and track["art"] else ""))
 				except Exception as err:
@@ -623,14 +692,14 @@ def _tryCovers(arts):
 
 def _isStationName(text, url):
 	"""a text that is only the station's name or address (no song to look for)"""
-	words = re.findall(r"[a-z0-9]+", _stripAccents(text.lower()))
+	words = re.findall(r"[a-z0-9]+", greeklish(text))  # Greek letters too: ΡΟΖΑ ΔΗΜΗΤΡΗΣ ΜΗΤΡΟΠΑΝΟΣ is no station name
 	host = (urlsplit(url).hostname or "") if url else ""
 	return not words or len(words) <= 3 and any(len(w) >= 4 and w in host for w in words)
 
 
 def _coverFetch(key, text, url):
 	path, retry, songs, source = "", RADIOPICTURE_RETRY, [], "none"
-	_cover["errors"], _cover["trace"] = [], []
+	_cover["errors"], _cover["trace"], _cover["artistArt"] = [], [], []
 	try:
 		songs = songCandidates(text)
 		if songs:
@@ -655,6 +724,10 @@ def _coverFetch(key, text, url):
 				source = "panel" if path else source
 				if path and songs:
 					retry = RADIOPICTURE_RETRY  # a panel picture: look again for the song's own cover
+		if not path and RADIOPICTURE_ARTIST and _cover["artistArt"]:
+			path = _tryCovers(_cover["artistArt"])  # the song is in no catalogue: an album of the artist (after the station's own panel)
+			if path:
+				source = "artist"
 	except Exception as err:
 		path = ""
 		_cover["errors"].append("fetch: %s" % err)
@@ -1708,7 +1781,7 @@ class GlamourBase(Poll, Converter, object):
 
 			def tag(field):
 				value = info.getInfoString(field)
-				return " ".join((value or "").split())
+				return fixMojibake(" ".join((value or "").split()))
 
 			title = tag(iServiceInformation.sTagTitle)
 			artist = tag(iServiceInformation.sTagArtist)
@@ -1823,8 +1896,8 @@ class GlamourBase(Poll, Converter, object):
 				return ""
 			ref = info.getInfoString(iServiceInformation.sServiceref) or ""
 			if url:
-				title = " ".join((info.getInfoString(iServiceInformation.sTagTitle) or "").split())
-				artist = " ".join((info.getInfoString(iServiceInformation.sTagArtist) or "").split())
+				title = fixMojibake(" ".join((info.getInfoString(iServiceInformation.sTagTitle) or "").split()))
+				artist = fixMojibake(" ".join((info.getInfoString(iServiceInformation.sTagArtist) or "").split()))
 				if not title and not artist:
 					title = icyMetadata(url)[0]
 				elif title and artist and not re.search(r"\s[-\u2013\u2014]\s", title):
