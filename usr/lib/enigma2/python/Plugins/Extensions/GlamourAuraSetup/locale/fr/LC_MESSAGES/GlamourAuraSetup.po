@@ -1,0 +1,1577 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GlamourAuraSetup\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Weather panel"
+msgstr "Panneau météo"
+
+msgid "The weather of today and the forecast (infobars, radio, subservices); the weather on the infobar is not this."
+msgstr "La météo du jour et les prévisions (infobars, radio, sous-services) ; ce n'est pas la météo sur l'infobar."
+
+msgid "CPU info panel"
+msgstr "Panneau d'infos CPU"
+
+msgid "Temperature, CPU load and speed, fan, uptime and IP addresses in the second infobar."
+msgstr "Température, charge et fréquence du CPU, ventilateur, temps de fonctionnement et adresses IP dans la seconde infobar."
+
+msgid "Digital time in the analogue clock"
+msgstr "Heure numérique dans l'horloge analogique"
+
+msgid "The hours and minutes under the date, inside the analogue clock (Additional screens)."
+msgstr "Les heures et les minutes sous la date, dans l'horloge analogique (Écrans supplémentaires)."
+
+msgid "Analogue clock"
+msgstr "Horloge analogique"
+
+msgid "A round clock with hands in the menus and windows, in the place of the digital one. Its time in digits: Parts of the skin."
+msgstr "Une horloge ronde à aiguilles dans les menus et les fenêtres, à la place de l'horloge numérique. Son heure en chiffres : Éléments du skin."
+
+msgid "Infobar with posters"
+msgstr "Infobar avec affiches"
+
+msgid "Posters of the current and the next event in the infobar."
+msgstr "Affiches du programme en cours et du suivant dans l'infobar."
+
+msgid "Second infobar with posters"
+msgstr "Deuxième infobar avec affiches"
+
+msgid "Posters and ratings of the current and the next event in the second infobar."
+msgstr "Affiches et notes du programme en cours et du suivant dans la deuxième infobar."
+
+msgid "Channel list with posters"
+msgstr "Liste des chaînes avec affiches"
+
+msgid "Pictures of the current and the next event in the channel list."
+msgstr "Images du programme en cours et du suivant dans la liste des chaînes."
+
+msgid "EPG with posters"
+msgstr "EPG avec affiches"
+
+msgid "Pictures of the selected event in the EPG screens."
+msgstr "Images du programme sélectionné dans les écrans EPG."
+
+msgid "Event view with posters"
+msgstr "Détails du programme avec affiches"
+
+msgid "Pictures and rating of the event in the event view."
+msgstr "Images et note dans les détails du programme."
+
+msgid "none"
+msgstr "aucun"
+
+msgid "minimal"
+msgstr "minimal"
+
+msgid "subtle"
+msgstr "discret"
+
+msgid "strong"
+msgstr "fort"
+
+msgid "Reds"
+msgstr "Rouges"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Scarlet"
+msgstr "Écarlate"
+
+msgid "Vermilion"
+msgstr "Vermillon"
+
+msgid "Lava"
+msgstr "Lave"
+
+msgid "Blood orange"
+msgstr "Sanguine"
+
+msgid "Mahogany"
+msgstr "Rouge acajou"
+
+msgid "Terracotta"
+msgstr "Terre cuite"
+
+msgid "Ruby red"
+msgstr "Rouge rubis"
+
+msgid "Burgundy"
+msgstr "Bourgogne"
+
+msgid "Bordeaux red"
+msgstr "Rouge bordeaux"
+
+msgid "Dark red"
+msgstr "Rouge foncé"
+
+msgid "Maroon"
+msgstr "Rouge marron"
+
+msgid "Wine red"
+msgstr "Lie-de-vin"
+
+msgid "Sour cherry"
+msgstr "Griotte"
+
+msgid "Garnet"
+msgstr "Grenat"
+
+msgid "Bordeaux"
+msgstr "Bordeaux"
+
+msgid "Caput mortuum"
+msgstr "Caput mortuum"
+
+msgid "Pinks"
+msgstr "Roses"
+
+msgid "Neon pink"
+msgstr "Rose néon"
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Rosé"
+msgstr "Rose vif"
+
+msgid "Rose"
+msgstr "Rose"
+
+msgid "Raspberry"
+msgstr "Framboise"
+
+msgid "Watermelon"
+msgstr "Pastèque"
+
+msgid "Cyclamen"
+msgstr "Cyclamen"
+
+msgid "Carnation"
+msgstr "Œillet"
+
+msgid "Flamingo"
+msgstr "Flamant rose"
+
+msgid "Pink"
+msgstr "Rose clair"
+
+msgid "Salmon"
+msgstr "Saumon"
+
+msgid "Sugared almond"
+msgstr "Dragée"
+
+msgid "Puce"
+msgstr "Puce"
+
+msgid "Old rose"
+msgstr "Vieux rose"
+
+msgid "Purples"
+msgstr "Violets"
+
+msgid "Lavender"
+msgstr "Lavande"
+
+msgid "Lilac"
+msgstr "Lilas"
+
+msgid "Fuchsia"
+msgstr "Fuchsia"
+
+msgid "Red violet"
+msgstr "Rouge violet"
+
+msgid "Purple"
+msgstr "Mauve"
+
+msgid "Amethyst"
+msgstr "Améthyste"
+
+msgid "Violet"
+msgstr "Violet"
+
+msgid "Vivid violet"
+msgstr "Violet vif"
+
+msgid "Plum"
+msgstr "Prune"
+
+msgid "Aubergine"
+msgstr "Aubergine"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Blues and cyans"
+msgstr "Bleus et cyans"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Aquamarine"
+msgstr "Aigue-marine"
+
+msgid "Light turquoise"
+msgstr "Turquoise clair"
+
+msgid "Turquoise"
+msgstr "Turquoise"
+
+msgid "Teal"
+msgstr "Bleu canard"
+
+msgid "Baby blue"
+msgstr "Bleu layette"
+
+msgid "Sea blue"
+msgstr "Bleu mer"
+
+msgid "Sky"
+msgstr "Ciel"
+
+msgid "Cerulean"
+msgstr "Céruléen"
+
+msgid "Electric blue"
+msgstr "Bleu électrique"
+
+msgid "Air force blue"
+msgstr "Bleu aviation"
+
+msgid "Glaucous"
+msgstr "Glauque"
+
+msgid "Royal blue"
+msgstr "Bleu roi"
+
+msgid "Azure"
+msgstr "Azur"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Ultramarine"
+msgstr "Outremer"
+
+msgid "Indigo blue"
+msgstr "Bleu indigo"
+
+msgid "Petrol"
+msgstr "Bleu pétrole"
+
+msgid "Navy blue"
+msgstr "Bleu de marine"
+
+msgid "Marine blue"
+msgstr "Bleu marine"
+
+msgid "Greens"
+msgstr "Verts"
+
+msgid "Lime"
+msgstr "Citron vert"
+
+msgid "Lime yellow"
+msgstr "Jaune citron vert"
+
+msgid "Cabbage green"
+msgstr "Vert chou"
+
+msgid "Acid green"
+msgstr "Vert acide"
+
+msgid "Chartreuse"
+msgstr "Chartreuse"
+
+msgid "Chlorophyll"
+msgstr "Chlorophylle"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Spring green"
+msgstr "Vert printemps"
+
+msgid "Mint green"
+msgstr "Vert menthe"
+
+msgid "Green almond"
+msgstr "Amande verte"
+
+msgid "Pistachio"
+msgstr "Pistache"
+
+msgid "Laurel green"
+msgstr "Vert laurier"
+
+msgid "Asparagus"
+msgstr "Asperge"
+
+msgid "Tea green"
+msgstr "Vert thé"
+
+msgid "Fern"
+msgstr "Fougère"
+
+msgid "Emerald"
+msgstr "Émeraude"
+
+msgid "Sea green"
+msgstr "Vert d'eau"
+
+msgid "Mint"
+msgstr "Menthe"
+
+msgid "Jungle green"
+msgstr "Vert jungle"
+
+msgid "Moss"
+msgstr "Mousse"
+
+msgid "Artichoke"
+msgstr "Artichaut"
+
+msgid "Khaki"
+msgstr "Kaki"
+
+msgid "Greyish green"
+msgstr "Vert grisâtre"
+
+msgid "Fern green"
+msgstr "Vert fougère"
+
+msgid "Laurel"
+msgstr "Laurier"
+
+msgid "Avocado"
+msgstr "Avocat"
+
+msgid "Forest green"
+msgstr "Vert forêt"
+
+msgid "Hooker's green"
+msgstr "Vert de Hooker"
+
+msgid "Artichoke green"
+msgstr "Vert artichaut"
+
+msgid "Olive"
+msgstr "Olive"
+
+msgid "Dark moss"
+msgstr "Mousse foncée"
+
+msgid "Pine"
+msgstr "Pin"
+
+msgid "Cypress green"
+msgstr "Vert cyprès"
+
+msgid "Yellows"
+msgstr "Jaunes"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Sunflower"
+msgstr "Tournesol"
+
+msgid "Bright yellow"
+msgstr "Jaune lumineux"
+
+msgid "Melon"
+msgstr "Melon"
+
+msgid "Gold"
+msgstr "Or"
+
+msgid "Amber"
+msgstr "Ambre"
+
+msgid "Egg yolk"
+msgstr "Jaune d'œuf"
+
+msgid "Saffron"
+msgstr "Safran"
+
+msgid "Marigold"
+msgstr "Souci"
+
+msgid "Goldenrod"
+msgstr "Verge d'or"
+
+msgid "Mustard"
+msgstr "Moutarde"
+
+msgid "Ochre"
+msgstr "Ocre"
+
+msgid "Oranges"
+msgstr "Oranges"
+
+msgid "Light apricot"
+msgstr "Abricot clair"
+
+msgid "Apricot"
+msgstr "Abricot"
+
+msgid "Peach"
+msgstr "Pêche"
+
+msgid "Tangerine"
+msgstr "Mandarine"
+
+msgid "Coral"
+msgstr "Corail"
+
+msgid "Pumpkin"
+msgstr "Citrouille"
+
+msgid "Fire orange"
+msgstr "Orange feu"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Browns"
+msgstr "Bruns"
+
+msgid "Tan"
+msgstr "Tan"
+
+msgid "Café au lait"
+msgstr "Café au lait"
+
+msgid "Camel"
+msgstr "Camel"
+
+msgid "Cinnamon"
+msgstr "Cannelle"
+
+msgid "Clay"
+msgstr "Argile"
+
+msgid "Rust"
+msgstr "Rouille"
+
+msgid "Cinnamon brown"
+msgstr "Brun cannelle"
+
+msgid "Snuff brown"
+msgstr "Tabac"
+
+msgid "Sepia"
+msgstr "Sépia"
+
+msgid "Brown"
+msgstr "Brun"
+
+msgid "Chocolate"
+msgstr "Chocolat"
+
+msgid "Acajou"
+msgstr "Acajou"
+
+msgid "Beiges and off-whites"
+msgstr "Beiges et blancs cassés"
+
+msgid "Sugar white"
+msgstr "Blanc sucre"
+
+msgid "Ivory"
+msgstr "Ivoire"
+
+msgid "Champagne"
+msgstr "Champagne"
+
+msgid "Ecru"
+msgstr "Écru"
+
+msgid "Pearl"
+msgstr "Perle"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Sand"
+msgstr "Sable"
+
+msgid "Greys"
+msgstr "Gris"
+
+msgid "White"
+msgstr "Blanc"
+
+msgid "Platinum"
+msgstr "Platine"
+
+msgid "Cement"
+msgstr "Ciment"
+
+msgid "Fog grey"
+msgstr "Gris brume"
+
+msgid "Mouse grey"
+msgstr "Gris souris"
+
+msgid "Taupe grey"
+msgstr "Gris taupe"
+
+msgid "Smoke"
+msgstr "Fumée"
+
+msgid "Lead"
+msgstr "Plomb"
+
+msgid "Graphite"
+msgstr "Graphite"
+
+msgid "Anthracite"
+msgstr "Anthracite"
+
+msgid "Pastels"
+msgstr "Pastels"
+
+msgid "Isabelline"
+msgstr "Isabelle"
+
+msgid "Pastel pink"
+msgstr "Rose pastel"
+
+msgid "Pastel yellow"
+msgstr "Jaune pastel"
+
+msgid "Pastel orange"
+msgstr "Orange pastel"
+
+msgid "Pastel green"
+msgstr "Vert pastel"
+
+msgid "Pastel turquoise"
+msgstr "Turquoise pastel"
+
+msgid "Pastel blue"
+msgstr "Bleu pastel"
+
+msgid "Pastel purple"
+msgstr "Mauve pastel"
+
+msgid "Neon"
+msgstr "Néon"
+
+msgid "Neon yellow"
+msgstr "Jaune néon"
+
+msgid "Neon green"
+msgstr "Vert néon"
+
+msgid "Neon cyan"
+msgstr "Cyan néon"
+
+msgid "Neon blue"
+msgstr "Bleu néon"
+
+msgid "Electric purple"
+msgstr "Violet électrique"
+
+msgid "Deep electric purple"
+msgstr "Violet électrique profond"
+
+msgid "Neon orange"
+msgstr "Orange néon"
+
+msgid "Metallics"
+msgstr "Métalliques"
+
+msgid "Metallic gold"
+msgstr "Or métallique"
+
+msgid "Silver"
+msgstr "Argent"
+
+msgid "Bronze"
+msgstr "Bronze"
+
+msgid "Copper"
+msgstr "Cuivre"
+
+msgid "left to right"
+msgstr "de gauche à droite"
+
+msgid "right to left"
+msgstr "de droite à gauche"
+
+msgid "top to bottom"
+msgstr "de haut en bas"
+
+msgid "bottom to top"
+msgstr "de bas en haut"
+
+msgid "diagonally down"
+msgstr "en diagonale vers le bas"
+
+msgid "diagonally up, to the left"
+msgstr "en diagonale vers le haut, à gauche"
+
+msgid "diagonally up"
+msgstr "en diagonale vers le haut"
+
+msgid "diagonally down, to the left"
+msgstr "en diagonale vers le bas, à gauche"
+
+msgid "Selection bars"
+msgstr "Barres de sélection"
+
+msgid "Panels and backgrounds"
+msgstr "Panneaux et fonds"
+
+msgid "Icons and buttons"
+msgstr "Icônes et boutons"
+
+msgid "Pointers"
+msgstr "Pointeurs"
+
+msgid "Spinner"
+msgstr "Indicateur d'attente"
+
+msgid "Big title picture (title_aura)"
+msgstr "Grande image du titre (title_aura)"
+
+msgid "Vertical halos"
+msgstr "Halos verticaux"
+
+msgid "Infobar halos"
+msgstr "Halos des infobars"
+
+msgid "Window halos"
+msgstr "Halos des fenêtres"
+
+msgid "Channel list aura (chanselaura)"
+msgstr "Aura de la liste des chaînes (chanselaura)"
+
+msgid "Event view aura (eventviewaura)"
+msgstr "Aura de la vue des programmes (eventviewaura)"
+
+msgid "Satfinder aura (satfinderaura)"
+msgstr "Aura du satfinder (satfinderaura)"
+
+msgid "Menu triangle"
+msgstr "Triangle du menu"
+
+msgid "Digital clock aura"
+msgstr "Aura de l'horloge numérique"
+
+msgid "Glows and halos"
+msgstr "Lueurs et halos"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Infobar"
+msgstr "Infobar"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "Windows"
+msgstr "Fenêtres"
+
+msgid "Buttons"
+msgstr "Boutons"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "Weather icons"
+msgstr "Icônes météo"
+
+msgid "Audio, codec and resolution icons"
+msgstr "Icônes audio, codec et résolution"
+
+msgid "Infobar icons"
+msgstr "Icônes de l'infobar"
+
+msgid "Other icons"
+msgstr "Autres icônes"
+
+msgid "Everything else"
+msgstr "Tout le reste"
+
+msgid "Main accent"
+msgstr "Accent principal"
+
+msgid "Accent 1 (selected text)"
+msgstr "Accent 1 (texte sélectionné)"
+
+msgid "Accent 2"
+msgstr "Accent 2"
+
+msgid "Accent 3"
+msgstr "Accent 3"
+
+msgid "Deep accent"
+msgstr "Accent foncé"
+
+msgid "Light accent"
+msgstr "Accent clair"
+
+msgid "Secondary"
+msgstr "Secondaire"
+
+msgid "Clear accent (translucent)"
+msgstr "Accent transparent (translucide)"
+
+msgid "Clear secondary (translucent)"
+msgstr "Secondaire transparent (translucide)"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Soft"
+msgstr "Douce"
+
+msgid "Softer"
+msgstr "Très douce"
+
+msgid "Font: Regular (texts)"
+msgstr "Police : Regular (textes)"
+
+msgid "Font: RegularB (bold)"
+msgstr "Police : RegularB (gras)"
+
+msgid "Font: Caps (dates, days)"
+msgstr "Police : Caps (dates, jours)"
+
+msgid "Font: Numbers (clock, numbers)"
+msgstr "Police : Numbers (horloge, nombres)"
+
+msgid "Greek"
+msgstr "grec"
+
+msgid "Cyrillic"
+msgstr "cyrillique"
+
+msgid "accented Latin"
+msgstr "latin accentué"
+
+msgid "Latin"
+msgstr "latin"
+
+msgid "digits"
+msgstr "chiffres"
+
+msgid "as the skin"
+msgstr "comme le skin"
+
+msgid "all scroll"
+msgstr "tous défilent"
+
+msgid "none scrolls"
+msgstr "aucun ne défile"
+
+msgid "once"
+msgstr "une fois"
+
+msgid "2 times"
+msgstr "2 fois"
+
+msgid "3 times"
+msgstr "3 fois"
+
+msgid "continuously"
+msgstr "en continu"
+
+msgid "yes"
+msgstr "oui"
+
+msgid "no"
+msgstr "non"
+
+msgid "horizontal"
+msgstr "horizontal"
+
+msgid "vertical"
+msgstr "vertical"
+
+msgid "does not scroll"
+msgstr "ne défile pas"
+
+msgid "%d times"
+msgstr "%d fois"
+
+msgid "A long title that scrolls when it does not fit in its place: GlamourAura text scrolling"
+msgstr "Un long titre qui défile quand il ne tient pas à sa place : défilement du texte GlamourAura"
+
+msgid "A long description that scrolls upwards when it does not fit in its place. "
+msgstr "Une longue description qui défile vers le haut quand elle ne tient pas à sa place. "
+
+msgid "Own"
+msgstr "Personnalisée"
+
+msgid "Gradient: %s"
+msgstr "Dégradé : %s"
+
+msgid "Colour stops: %s"
+msgstr "Positions des couleurs : %s"
+
+msgid "Painting: %s"
+msgstr "Peinture : %s"
+
+msgid "vivid"
+msgstr "vive"
+
+msgid "soft"
+msgstr "douce"
+
+msgid "Transition: %s"
+msgstr "Transition : %s"
+
+msgid "Direction: %s"
+msgstr "Direction : %s"
+
+msgid "the master's pictures"
+msgstr "les images du skin principal"
+
+msgid "Own XML colours: %s"
+msgstr "Couleurs XML personnelles : %s"
+
+msgid "Made: %s"
+msgstr "Créé : %s"
+
+msgid "Master version: %s"
+msgstr "Version du skin principal : %s"
+
+msgid "Restart the GUI now so that the changes are shown?"
+msgstr "Redémarrer l'interface maintenant pour afficher les modifications ?"
+
+msgid "Close without saving the changes?"
+msgstr "Fermer sans enregistrer les modifications ?"
+
+msgid "GlamourAura Setup"
+msgstr "GlamourAura Setup"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Activate"
+msgstr "Activer"
+
+msgid "Rebuild"
+msgstr "Recréer"
+
+msgid "New variant"
+msgstr "Nouvelle variante"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Progress"
+msgstr "Progression"
+
+msgid "edit"
+msgstr "modifier"
+
+msgid "activate"
+msgstr "activer"
+
+msgid "open"
+msgstr "ouvrir"
+
+msgid "progress"
+msgstr "progression"
+
+msgid "rebuild more, presets"
+msgstr "recréer plusieurs, préréglages"
+
+msgid "about"
+msgstr "à propos"
+
+msgid "(active)"
+msgstr "(actif)"
+
+msgid "master"
+msgstr "principal"
+
+msgid "(outdated)"
+msgstr "(périmé)"
+
+msgid "Settings for every GlamourAura skin"
+msgstr "Réglages pour tous les skins GlamourAura"
+
+msgid "Text scrolling"
+msgstr "Défilement du texte"
+
+msgid "Parts of the skin"
+msgstr "Éléments du skin"
+
+msgid "Additional screens"
+msgstr "Écrans supplémentaires"
+
+msgid "Weather (OAWeather)"
+msgstr "Météo (OAWeather)"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "The master skin. Every variant is a full copy of it with its own colours."
+msgstr "Le skin principal. Chaque variante en est une copie complète avec ses propres couleurs."
+
+msgid "Screens with posters and the analogue clock: Additional screens, below."
+msgstr "Écrans avec affiches et horloge analogique : « Écrans supplémentaires », plus bas."
+
+msgid "This is the active theme."
+msgstr "C'est le thème actif."
+
+msgid "Press OK or GREEN to edit it."
+msgstr "Appuyez sur OK ou VERT pour le modifier."
+
+msgid "The master is not edited: press BLUE for a new variant of it."
+msgstr "Le skin principal ne se modifie pas : appuyez sur BLEU pour en faire une nouvelle variante."
+
+msgid "the master skin has a new version"
+msgstr "le skin principal a une nouvelle version"
+
+msgid "the XML files of the master skin changed"
+msgstr "les fichiers XML du skin principal ont changé"
+
+msgid "pictures of the master skin changed"
+msgstr "des images du skin principal ont changé"
+
+msgid "Outdated: %s."
+msgstr "Obsolète : %s."
+
+msgid "YELLOW: rebuild it. MENU: all the %d outdated ones together."
+msgstr "JAUNE : recréer. MENU : les %d obsolètes ensemble."
+
+msgid "YELLOW: rebuild it."
+msgstr "JAUNE : recréer."
+
+msgid "How the long texts of every GlamourAura skin scroll: speeds, delays, repeats, ellipsis; for all of them or place by place."
+msgstr "Comment défilent les longs textes de tous les skins GlamourAura : vitesses, délais, répétitions, points de suspension ; pour tous ou emplacement par emplacement."
+
+msgid "Needs a newer GlamourAura skin."
+msgstr "Nécessite une version plus récente du skin GlamourAura."
+
+msgid "Now: as in the skin."
+msgstr "Actuellement : comme dans le skin."
+
+msgid "Now: own settings (changed places: %d)."
+msgstr "Actuellement : réglages personnels (emplacements modifiés : %d)."
+
+msgid "Show or hide parts of the skin: weather panel, CPU info panel; digital time and glow of the hands in the analogue clock."
+msgstr "Afficher ou masquer des éléments du skin : panneau météo, panneau CPU ; heure numérique et halo des aiguilles de l'horloge analogique."
+
+msgid "Hidden: %s"
+msgstr "Masqués : %s"
+
+msgid "All are shown."
+msgstr "Tous sont affichés."
+
+msgid "Other versions of some screens: with posters, with an analogue clock. The same choices as in the setup of AtileHD."
+msgstr "D'autres versions de certains écrans : avec affiches, avec horloge analogique. Les mêmes choix que dans AtileHD."
+
+msgid "On: %s"
+msgstr "Activés : %s"
+
+msgid "All are off."
+msgstr "Tous sont désactivés."
+
+msgid "Location and units of the weather that the skin shows (OAWeather)."
+msgstr "Lieu et unités de la météo affichée par le skin (OAWeather)."
+
+msgid "GlamourAura Setup %s by MCelliotG."
+msgstr "GlamourAura Setup %s par MCelliotG."
+
+msgid "Being made: %s"
+msgstr "En cours : %s"
+
+msgid "The master skin %s is not installed."
+msgstr "Le skin principal %s n'est pas installé."
+
+msgid "The installed master skin is older than the colorizer: please update it."
+msgstr "Le skin principal installé est plus ancien que le colorizer : veuillez le mettre à jour."
+
+msgid "python3-pillow is missing: opkg install python3-pillow"
+msgstr "python3-pillow manque : opkg install python3-pillow"
+
+msgid "pngquant is missing: the 8-bit pictures will be of lower quality."
+msgstr "pngquant manque : les images 8 bits seront de moindre qualité."
+
+msgid "The master skin %s (with the neutral colour names) is needed to make variants."
+msgstr "Le skin principal %s (avec les noms de couleurs neutres) est nécessaire pour créer des variantes."
+
+msgid "python3-pillow is missing.\nInstall it with: opkg install python3-pillow"
+msgstr "python3-pillow manque.\nInstallez-le avec : opkg install python3-pillow"
+
+msgid "The installed GlamourAura skin does not have the text scrolling settings yet: please update it."
+msgstr "Le skin GlamourAura installé n'a pas encore les réglages de défilement : veuillez le mettre à jour."
+
+msgid "The installed GlamourAura skin does not have these settings yet: please update it."
+msgstr "Le skin GlamourAura installé n'a pas encore ces réglages : veuillez le mettre à jour."
+
+msgid "OAWeather is not installed.\nInstall it with: opkg install enigma2-plugin-extensions-oaweather"
+msgstr "OAWeather n'est pas installé.\nInstallez-le avec : opkg install enigma2-plugin-extensions-oaweather"
+
+msgid "OAWeather could not be opened: %s"
+msgstr "Impossible d'ouvrir OAWeather : %s"
+
+msgid "Activate %s now?"
+msgstr "Activer %s maintenant ?"
+
+msgid "Activate %s and restart the GUI now?"
+msgstr "Activer %s et redémarrer l'interface maintenant ?"
+
+msgid "Delete %s?"
+msgstr "Supprimer %s ?"
+
+msgid "Rebuild the outdated variants (%d)"
+msgstr "Recréer les variantes périmées (%d)"
+
+msgid "Rebuild %s"
+msgstr "Recréer %s"
+
+msgid "Rebuild all variants"
+msgstr "Recréer toutes les variantes"
+
+msgid "Full rebuild of %s: every picture again"
+msgstr "Recréation complète de %s : toutes les images"
+
+msgid "Make the preset %s as it is"
+msgstr "Créer le préréglage %s tel quel"
+
+msgid "OAWeather is not installed."
+msgstr "OAWeather n'est pas installé."
+
+msgid "Location: %s"
+msgstr "Lieu : %s"
+
+msgid "Temperature: %s"
+msgstr "Température : %s"
+
+msgid "OAWeather: open it once from the plugins to set it up."
+msgstr "OAWeather : ouvrez-le une fois depuis les plugins pour le configurer."
+
+msgid "These settings are for every GlamourAura skin, the master and all variants."
+msgstr "Ces réglages valent pour tous les skins GlamourAura, le principal et toutes les variantes."
+
+msgid "Yellow: everything as in the skin"
+msgstr "Jaune : tout comme dans le skin"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "As the skin"
+msgstr "Comme le skin"
+
+msgid "Scrolling"
+msgstr "Défilement"
+
+msgid "As the skin has it, or every scrolling text on or off."
+msgstr "Comme dans le skin, ou tous les textes défilants activés ou désactivés."
+
+msgid "Horizontal speed %"
+msgstr "Vitesse horizontale %"
+
+msgid "On the speeds of the skin (100 = as it is): titles, names, radio text."
+msgstr "Par rapport aux vitesses du skin (100 = inchangé) : titres, noms, radiotexte."
+
+msgid "Vertical speed %"
+msgstr "Vitesse verticale %"
+
+msgid "On the speeds of the skin (100 = as it is): descriptions."
+msgstr "Par rapport aux vitesses du skin (100 = inchangé) : descriptions."
+
+msgid "Start delay %"
+msgstr "Délai de départ %"
+
+msgid "On the delays of the skin: titles still start before descriptions, the next events one after the other."
+msgstr "Par rapport aux délais du skin : les titres démarrent toujours avant les descriptions, les programmes suivants l'un après l'autre."
+
+msgid "Repeats"
+msgstr "Répétitions"
+
+msgid "How many times a text scrolls."
+msgstr "Nombre de défilements d'un texte."
+
+msgid "Ellipsis (...)"
+msgstr "Points de suspension (...)"
+
+msgid "Three dots at the end of a horizontal text that does not fit."
+msgstr "Trois points à la fin d'un texte horizontal qui ne tient pas."
+
+msgid "Single places (%d, changed: %d)"
+msgstr "Emplacements précis (%d, modifiés : %d)"
+
+msgid "OK: every scrolling text of the skin with its settings; your own for a place win over the general ones."
+msgstr "OK : tous les textes défilants du skin avec leurs réglages ; les vôtres pour un emplacement priment sur les généraux."
+
+msgid "Sample: %s"
+msgstr "Exemple : %s"
+
+msgid "Now: %s"
+msgstr "Maintenant : %s"
+
+msgid "In the skin: %s"
+msgstr "Dans le skin : %s"
+
+msgid "Every text scrolls again as in the skin. Go on?"
+msgstr "Tous les textes défileront de nouveau comme dans le skin. Continuer ?"
+
+msgid "shown"
+msgstr "affiché"
+
+msgid "hidden"
+msgstr "masqué"
+
+msgid "Glow of the clock's hands"
+msgstr "Halo des aiguilles de l'horloge"
+
+msgid "The light round the hands of the analogue clock. Their pictures are made again for every skin; it takes a little while."
+msgstr "La lumière autour des aiguilles de l'horloge analogique. Leurs images sont recréées pour chaque skin ; cela prend un peu de temps."
+
+msgid "For every GlamourAura skin, the master and all variants."
+msgstr "Pour tous les skins GlamourAura, le principal et toutes les variantes."
+
+msgid "Defaults"
+msgstr "Par défaut"
+
+msgid "(no preview picture yet)"
+msgstr "(pas encore d'image d'aperçu)"
+
+msgid "Another skin is being made now. Try again when it is ready."
+msgstr "Un autre skin est en cours de création. Réessayez quand il sera prêt."
+
+msgid "All off"
+msgstr "Tout désactiver"
+
+msgid "These variants were made before a screen that you chose existed. They get it when you rebuild them (MENU on the first screen):"
+msgstr "Ces variantes ont été créées avant l'existence d'un écran que vous avez choisi. Elles l'auront quand vous les recréerez (MENU sur le premier écran) :"
+
+msgid "Colour variants and settings for the GlamourAura skin."
+msgstr "Variantes de couleurs et réglages pour le skin GlamourAura."
+
+msgid "Skin: %s %s"
+msgstr "Skin : %s %s"
+
+msgid "Image: openATV %s"
+msgstr "Image : openATV %s"
+
+msgid "fast skin reload on"
+msgstr "rechargement rapide du skin activé"
+
+msgid "Variants: %d"
+msgstr "Variantes : %d"
+
+msgid "Skin and plugin by MCelliotG"
+msgstr "Skin et plugin par MCelliotG"
+
+msgid "Scan the code to open the skin on GitHub: news, questions and new versions."
+msgstr "Scannez le code pour ouvrir le skin sur GitHub : nouveautés, questions et nouvelles versions."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Swatch book"
+msgstr "Nuancier"
+
+msgid "OK: take the colour"
+msgstr "OK : prendre la couleur"
+
+msgid "CH+ / CH-: next / previous family"
+msgstr "CH+ / CH- : famille suivante / précédente"
+
+msgid "Yellow: hex"
+msgstr "Jaune : hex"
+
+msgid "Blue: fine tune"
+msgstr "Bleu : réglage fin"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Hex"
+msgstr "Hex"
+
+msgid "Fine tune"
+msgstr "Réglage fin"
+
+msgid "now: %s"
+msgstr "actuelle : %s"
+
+msgid "%s is not a colour of the form rrggbb (e.g. ff6f20)."
+msgstr "%s n'est pas une couleur de la forme rrggbb (ex. ff6f20)."
+
+msgid "Colour as hex (rrggbb):"
+msgstr "Couleur en hex (rrggbb) :"
+
+msgid "Colour"
+msgstr "Couleur"
+
+msgid "Hue"
+msgstr "Teinte"
+
+msgid "Saturation"
+msgstr "Saturation"
+
+msgid "Brightness"
+msgstr "Luminosité"
+
+msgid "LEFT / RIGHT change the value.\nYellow: type a hex colour (rrggbb).\nBlue: the swatch book."
+msgstr "GAUCHE / DROITE : changer la valeur.\nJaune : saisir une couleur hex (rrggbb).\nBleu : le nuancier."
+
+msgid "OK: edit a place"
+msgstr "OK : modifier un emplacement"
+
+msgid "Yellow: back to the general settings"
+msgstr "Jaune : retour aux réglages généraux"
+
+msgid "Blue: all back to the general settings"
+msgstr "Bleu : tout revient aux réglages généraux"
+
+msgid "General"
+msgstr "Généraux"
+
+msgid "All general"
+msgstr "Tout général"
+
+msgid "(your own settings)"
+msgstr "(vos réglages)"
+
+msgid "The sample under it scrolls with these settings."
+msgstr "L'exemple ci-dessous défile avec ces réglages."
+
+msgid "Every place back to the general settings?"
+msgstr "Remettre tous les emplacements aux réglages généraux ?"
+
+msgid "Off: the text stays where it is."
+msgstr "Non : le texte reste immobile."
+
+msgid "Speed (px/s)"
+msgstr "Vitesse (px/s)"
+
+msgid "Pixels per second."
+msgstr "Pixels par seconde."
+
+msgid "Start delay (ms)"
+msgstr "Délai de départ (ms)"
+
+msgid "How long the text waits before it scrolls."
+msgstr "Durée d'attente du texte avant de défiler."
+
+msgid "Three dots at the end of a text that does not fit."
+msgstr "Trois points à la fin d'un texte qui ne tient pas."
+
+msgid "Edit %s"
+msgstr "Modifier %s"
+
+msgid "New GlamourAura variant"
+msgstr "Nouvelle variante GlamourAura"
+
+msgid "Own colours"
+msgstr "Couleurs personnelles"
+
+msgid "Vivid (keeps brightness)"
+msgstr "Vive (garde la luminosité)"
+
+msgid "Soft (keeps luminance)"
+msgstr "Douce (garde la luminance)"
+
+msgid "evenly"
+msgstr "réparties"
+
+msgid "my own"
+msgstr "personnelles"
+
+msgid "as the master"
+msgstr "comme le skin principal"
+
+msgid "as the others"
+msgstr "comme les autres"
+
+msgid "as its group"
+msgstr "comme son groupe"
+
+msgid "OK on a colour: colour picker"
+msgstr "OK sur une couleur : sélecteur de couleur"
+
+msgid "LEFT / RIGHT: palette"
+msgstr "GAUCHE / DROITE : palette"
+
+msgid "Yellow on an XML colour: back to automatic"
+msgstr "Jaune sur une couleur XML : retour à l'automatique"
+
+msgid "Make skin"
+msgstr "Créer le skin"
+
+msgid "More settings"
+msgstr "Plus de réglages"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "The variant is made as /usr/share/enigma2/GlamourAura<name>: letters and digits, starting with a letter."
+msgstr "La variante est créée dans /usr/share/enigma2/GlamourAura<nom> : lettres et chiffres, commençant par une lettre."
+
+msgid "Preset"
+msgstr "Préréglage"
+
+msgid "A ready-made variant, or 'Own colours'. Changing a colour of a preset makes it your own."
+msgstr "Une variante toute prête, ou « Couleurs personnelles ». Modifier une couleur d'un préréglage le rend personnel."
+
+msgid "Colours of the gradient"
+msgstr "Couleurs du dégradé"
+
+msgid "From 1 to 5 colours; the pictures go from the first to the last."
+msgstr "De 1 à 5 couleurs ; les images vont de la première à la dernière."
+
+msgid "Colour %d"
+msgstr "Couleur %d"
+
+msgid "LEFT / RIGHT: palette, OK: colour picker, Yellow: type a hex colour."
+msgstr "GAUCHE / DROITE : palette, OK : sélecteur de couleur, Jaune : saisir une couleur hex."
+
+msgid "Colour stops"
+msgstr "Positions des couleurs"
+
+msgid "Where every colour sits on the pictures: spread evenly, or your own positions."
+msgstr "Où se trouve chaque couleur sur les images : réparties également, ou à vos propres positions."
+
+msgid "Position of colour %d %%"
+msgstr "Position de la couleur %d %%"
+
+msgid "0 is the start of a picture, 100 its end. E.g. 0 / 70 / 100: the first colour covers most of it."
+msgstr "0 est le début de l'image, 100 sa fin. Ex. 0 / 70 / 100 : la première couleur en couvre la plus grande partie."
+
+msgid "Painting"
+msgstr "Peinture"
+
+msgid "Vivid paints like the hand-made Mango, Lime and Rose; soft like Berry."
+msgstr "Vive peint comme Mango, Lime et Rose faits à la main ; douce comme Berry."
+
+msgid "Brightness %"
+msgstr "Luminosité %"
+
+msgid "Lower than 100 makes the coloured parts darker (Lime was painted at 80)."
+msgstr "En dessous de 100, les parties colorées sont plus sombres (Lime a été peint à 80)."
+
+msgid "Transition"
+msgstr "Transition"
+
+msgid "How the colours melt into each other: soft and softer spread every change over a wider stretch."
+msgstr "Comment les couleurs se fondent : douce et très douce étalent chaque changement sur une plus grande étendue."
+
+msgid "Direction of the gradient"
+msgstr "Direction du dégradé"
+
+msgid "For every picture, unless set below for a kind of picture."
+msgstr "Pour toutes les images, sauf si elle est réglée plus bas pour un type d'image."
+
+msgid "The direction for this kind of picture. The preview shows its pictures."
+msgstr "La direction pour ce type d'image. L'aperçu montre ses images."
+
+msgid "The big title picture (1920 x 135) has its own direction; 'as its group' follows the panels."
+msgstr "La grande image du titre (1920 x 135) a sa propre direction ; « comme son groupe » suit les panneaux."
+
+msgid "Tall halos look best with the colour going from left to right. The preview shows them."
+msgstr "Les halos hauts rendent mieux avec la couleur qui va de gauche à droite. L'aperçu les montre."
+
+msgid "The halos of the infobars are bright at the bottom: from top to bottom, the last colour is on their bright edge."
+msgstr "Les halos des infobars sont lumineux en bas : de haut en bas, la dernière couleur est sur le bord lumineux."
+
+msgid "The wide halos of the windows are bright at the top: from bottom to top, the last colour is on their bright edge."
+msgstr "Les halos larges des fenêtres sont lumineux en haut : de bas en haut, la dernière couleur est sur le bord lumineux."
+
+msgid "A direction of its own for this big aura panel; 'as its group' follows the panels. The preview shows it."
+msgstr "Une direction propre à ce grand panneau aura ; « comme son groupe » suit les panneaux. L'aperçu le montre."
+
+msgid "A direction of its own for this picture; 'as its group' follows the panels. The preview shows it."
+msgstr "Une direction propre à cette image ; « comme son groupe » suit les panneaux. L'aperçu la montre."
+
+msgid "The dial and the aura of the analogue clock. Its hands always go from the centre to the tip."
+msgstr "Le cadran et l'aura de l'horloge analogique. Sur les aiguilles, la couleur va toujours du centre à la pointe."
+
+msgid "Directions for each category of picture, your own colours for the texts and lines of the XMLs, and the fonts."
+msgstr "Directions pour chaque catégorie d'image, vos propres couleurs pour les textes et lignes des XML, et les polices."
+
+msgid "Directions per category"
+msgstr "Directions par catégorie"
+
+msgid "The direction for this category, over the one of its group. The preview shows its pictures."
+msgstr "La direction pour cette catégorie, au-dessus de celle de son groupe. L'aperçu montre ses images."
+
+msgid "Colours of texts and lines (XML)"
+msgstr "Couleurs des textes et des lignes (XML)"
+
+msgid "Fix the contrast automatically"
+msgstr "Corriger le contraste automatiquement"
+
+msgid "Your own text colours get lighter where they would be hard to read (on the dark panels and on the selection bar). The number is the contrast; '!' marks a hard one."
+msgstr "Vos couleurs de texte s'éclaircissent là où elles seraient difficiles à lire (sur les panneaux sombres et sur la barre de sélection). Le nombre est le contraste ; « ! » signale une couleur peu lisible."
+
+msgid "Automatic follows the gradient. OK: choose your own, Yellow: back to automatic."
+msgstr "L'automatique suit le dégradé. OK : choisir la vôtre, Jaune : retour à l'automatique."
+
+msgid "Fonts"
+msgstr "Polices"
+
+msgid "The font of this role in the whole variant. The preview shows it and warns about missing letters."
+msgstr "La police de ce rôle dans toute la variante. L'aperçu la montre et signale les caractères manquants."
+
+msgid "Size %"
+msgstr "Taille %"
+
+msgid "Fonts differ in size at the same points: this scales the role (100 = as the master)."
+msgstr "Les polices n'ont pas la même taille à corps égal : ceci met le rôle à l'échelle (100 = comme le skin principal)."
+
+msgid "automatic"
+msgstr "automatique"
+
+msgid "own"
+msgstr "personnelle"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Colour %d of the gradient"
+msgstr "Couleur %d du dégradé"
+
+msgid "The name may have only letters (a-z) and digits, starting with a letter, up to 24 characters."
+msgstr "Le nom ne peut contenir que des lettres (a-z) et des chiffres, commencer par une lettre, 24 caractères au plus."
+
+msgid "%s exists already. Replace it?"
+msgstr "%s existe déjà. Le remplacer ?"
+
+msgid "No preview: python3-pillow is missing."
+msgstr "Pas d'aperçu : python3-pillow manque."
+
+msgid "Preview..."
+msgstr "Aperçu..."
+
+msgid "no letters for: %s"
+msgstr "caractères manquants : %s"
+
+msgid "has every letter of the sample"
+msgstr "contient tous les caractères de l'exemple"
+
+msgid "%s: 1 picture is recoloured"
+msgstr "%s : 1 image est recolorée"
+
+msgid "%s: %d pictures are recoloured"
+msgstr "%s : %d images sont recolorées"
+
+msgid "%d shown"
+msgstr "%d affichées"
+
+msgid "1 keeps its colour (blue, red ... in the name)"
+msgstr "1 garde sa couleur (blue, red ... dans le nom)"
+
+msgid "%d keep their colour (blue, red ... in the name)"
+msgstr "%d gardent leur couleur (blue, red ... dans le nom)"
+
+msgid "Preview of a few pictures (%s s). On a kind of picture it shows only its pictures."
+msgstr "Aperçu de quelques images (%s s). Sur un type d'image, il ne montre que ses images."
+
+msgid "Preview failed: %s"
+msgstr "Échec de l'aperçu : %s"
+
+msgid "Recolouring the pictures"
+msgstr "Recoloration des images"
+
+msgid "8-bit pictures (pngquant)"
+msgstr "Images 8 bits (pngquant)"
+
+msgid "Turning the hands of the clock"
+msgstr "Création des aiguilles"
+
+msgid "Finishing"
+msgstr "Finalisation"
+
+msgid "Starting..."
+msgstr "Démarrage..."
+
+msgid "%s: pictures made %d, kept as they were %d"
+msgstr "%s : %d images créées, %d conservées"
+
+msgid "%s: %s problems in the XMLs (see the log)"
+msgstr "%s : %s problèmes dans les XML (voir le journal)"
+
+msgid "Nothing was made."
+msgstr "Rien n'a été créé."
+
+msgid "Done, with problems."
+msgstr "Terminé, avec des problèmes."
+
+msgid "Done."
+msgstr "Terminé."
+
+msgid "GlamourAura: the hands of the clock are ready. Open GlamourAura Setup to see them."
+msgstr "GlamourAura : les aiguilles de l'horloge sont prêtes. Ouvrez GlamourAura Setup pour les appliquer."
+
+msgid "GlamourAura: nothing was made."
+msgstr "GlamourAura : rien n'a été créé."
+
+msgid "Ready: %s"
+msgstr "Prêtes : %s"
+
+msgid "The new look of the active skin comes with a GUI restart."
+msgstr "La nouvelle apparence du skin actif sera visible après un redémarrage de l'interface."
+
+msgid "%s: stopped"
+msgstr "%s : arrêté"
+
+msgid "%s is the active skin. Restart the GUI now to see the new colours?"
+msgstr "%s est le skin actif. Redémarrer l'interface maintenant pour voir les nouvelles couleurs ?"
+
+msgid "%s is ready. Activate it now?"
+msgstr "%s est prêt. L'activer maintenant ?"
+
+msgid "%s is ready. Activate it and restart the GUI now?"
+msgstr "%s est prêt. L'activer et redémarrer l'interface maintenant ?"
+
+msgid "Hands of the analogue clock"
+msgstr "Aiguilles de l'horloge analogique"
+
+msgid "Making GlamourAura variants"
+msgstr "Création de variantes GlamourAura"
+
+msgid "Making %s"
+msgstr "Création de %s"
+
+msgid "The receiver stays usable; the pictures are made at low priority."
+msgstr "Le récepteur reste utilisable ; les images sont créées en basse priorité."
+
+msgid "BLUE or EXIT: hide this screen; the work goes on and a message tells you when it is ready."
+msgstr "BLEU ou EXIT : masquer cet écran ; le travail continue et un message vous prévient quand c'est prêt."
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "Hide"
+msgstr "Masquer"
+
+msgid "Time: %s"
+msgstr "Durée : %s"
+
+msgid "Failed: %s"
+msgstr "Échecs : %s"
+
+msgid "GlamourAura: the work goes on in the background."
+msgstr "GlamourAura : le travail continue en arrière-plan."
+
+msgid "Stop making the skin?"
+msgstr "Arrêter la création du skin ?"
+
+msgid "GlamourAura was upgraded to %s.\nThese variants were made from an older version: %s\n\nMake them again now? (the receiver stays usable)"
+msgstr "GlamourAura a été mis à jour en %s.\nCes variantes ont été créées avec une version plus ancienne : %s\n\nLes recréer maintenant ? (le récepteur reste utilisable)"
+
+msgid "Colour variants of the GlamourAura skin"
+msgstr "Variantes de couleurs du skin GlamourAura"
+

@@ -1,0 +1,43 @@
+﻿<skin>
+  <!-- ANALOG CLOCK in the place of the digital one (ClockLabel1: top left, ClockLabel2: top right) -->
+  <screen name="ClockLabel1" flags="wfNoBorder">
+    <!-- the strip to the edge of the screen -->
+    <eLabel name="clockin" position="0,45" size="150,105" backgroundColor="background20" foregroundColor="background20" zPosition="-11" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/clockglowtl.png" position="0,45" size="65,60" zPosition="-8" alphatest="blend" transparent="1" />
+    <!-- dial -->
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_aura.png" position="40,0" size="220,210" zPosition="1" alphatest="blend" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_face.png" position="58,8" size="184,184" zPosition="2" alphatest="blend" transparent="1" />
+    <!-- hands -->
+    <widget source="global.CurrentTime" render="GlamClock" hand="hour" path="GlamourAuraFHD-ATV/clock/hands" position="58,8" size="184,184" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="global.CurrentTime" render="GlamClock" hand="minute" path="GlamourAuraFHD-ATV/clock/hands" position="58,8" size="184,184" zPosition="4" alphatest="blend" transparent="1" />
+    <widget source="global.CurrentTime" render="GlamClock" hand="second" path="GlamourAuraFHD-ATV/clock/hands" position="58,8" size="184,184" zPosition="5" alphatest="blend" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_cap.png" position="142,92" size="16,16" zPosition="6" alphatest="blend" transparent="1" />
+    <!-- date, and the digital time (GlamourAura Setup, Parts of the skin) -->
+    <widget source="global.CurrentTime" render="Label" position="95,42" size="110,38" font="Caps; 25" halign="center" valign="center" backgroundColor="deepgrey" foregroundColor="white" borderColor="black" borderWidth="2" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ClockToText">Format:%e %b.</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="95,116" size="110,50" font="Numbers; 36" halign="center" valign="center" backgroundColor="deepgrey" foregroundColor="secondary" borderColor="black" borderWidth="2" transparent="1" zPosition="7" noWrap="1" condition="!config.plugins.GlamourAuraSetup.hideClockTime.value">
+      <convert type="ClockToText">Format:%H:%M</convert>
+    </widget>
+  </screen>
+  <screen name="ClockLabel2" flags="wfNoBorder">
+    <!-- the strip to the edge of the screen -->
+    <eLabel name="clockin" position="1770,55" size="150,85" backgroundColor="background20" foregroundColor="background20" zPosition="-11" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/clockglowbr.png" position="1855,80" size="65,60" zPosition="-8" alphatest="blend" transparent="1" />
+    <!-- dial -->
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_aura.png" position="1660,0" size="220,210" zPosition="1" alphatest="blend" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_face.png" position="1678,8" size="184,184" zPosition="2" alphatest="blend" transparent="1" />
+    <!-- hands -->
+    <widget source="global.CurrentTime" render="GlamClock" hand="hour" path="GlamourAuraFHD-ATV/clock/hands" position="1678,8" size="184,184" zPosition="3" alphatest="blend" transparent="1" />
+    <widget source="global.CurrentTime" render="GlamClock" hand="minute" path="GlamourAuraFHD-ATV/clock/hands" position="1678,8" size="184,184" zPosition="4" alphatest="blend" transparent="1" />
+    <widget source="global.CurrentTime" render="GlamClock" hand="second" path="GlamourAuraFHD-ATV/clock/hands" position="1678,8" size="184,184" zPosition="5" alphatest="blend" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/clock/clock_cap.png" position="1762,92" size="16,16" zPosition="6" alphatest="blend" transparent="1" />
+    <!-- date, and the digital time (GlamourAura Setup, Parts of the skin) -->
+    <widget source="global.CurrentTime" render="Label" position="1715,42" size="110,38" font="Caps; 25" halign="center" valign="center" backgroundColor="deepgrey" foregroundColor="white" borderColor="black" borderWidth="2" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ClockToText">Format:%e %b.</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1715,116" size="110,50" font="Numbers; 36" halign="center" valign="center" backgroundColor="deepgrey" foregroundColor="secondary" borderColor="black" borderWidth="2" transparent="1" zPosition="7" noWrap="1" condition="!config.plugins.GlamourAuraSetup.hideClockTime.value">
+      <convert type="ClockToText">Format:%H:%M</convert>
+    </widget>
+  </screen>
+</skin>

@@ -1,0 +1,1577 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GlamourAuraSetup\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Weather panel"
+msgstr "Πάνελ καιρού"
+
+msgid "The weather of today and the forecast (infobars, radio, subservices); the weather on the infobar is not this."
+msgstr "Ο σημερινός καιρός και η πρόγνωση (infobar, ραδιόφωνο, subservices)· δεν είναι ο καιρός πάνω στο infobar."
+
+msgid "CPU info panel"
+msgstr "Πάνελ πληροφοριών CPU"
+
+msgid "Temperature, CPU load and speed, fan, uptime and IP addresses in the second infobar."
+msgstr "Θερμοκρασία, φόρτος και ταχύτητα CPU, ανεμιστήρας, χρόνος λειτουργίας και διευθύνσεις IP στο δεύτερο infobar."
+
+msgid "Digital time in the analogue clock"
+msgstr "Ψηφιακή ώρα στο αναλογικό ρολόι"
+
+msgid "The hours and minutes under the date, inside the analogue clock (Additional screens)."
+msgstr "Οι ώρες και τα λεπτά μέσα στο αναλογικό ρολόι, κάτω από την ημερομηνία (Επιπλέον οθόνες)."
+
+msgid "Analogue clock"
+msgstr "Αναλογικό ρολόι"
+
+msgid "A round clock with hands in the menus and windows, in the place of the digital one. Its time in digits: Parts of the skin."
+msgstr "Στρογγυλό ρολόι με δείκτες στα μενού και τα παράθυρα, στη θέση του ψηφιακού. Η ώρα του σε ψηφία: Μέρη του skin."
+
+msgid "Infobar with posters"
+msgstr "Infobar με posters"
+
+msgid "Posters of the current and the next event in the infobar."
+msgstr "Posters του τρέχοντος και του επόμενου προγράμματος στην infobar."
+
+msgid "Second infobar with posters"
+msgstr "Δεύτερη infobar με posters"
+
+msgid "Posters and ratings of the current and the next event in the second infobar."
+msgstr "Posters και βαθμολογίες του τρέχοντος και του επόμενου προγράμματος στη δεύτερη infobar."
+
+msgid "Channel list with posters"
+msgstr "Λίστα καναλιών με posters"
+
+msgid "Pictures of the current and the next event in the channel list."
+msgstr "Εικόνες του τρέχοντος και του επόμενου προγράμματος στη λίστα καναλιών."
+
+msgid "EPG with posters"
+msgstr "EPG με posters"
+
+msgid "Pictures of the selected event in the EPG screens."
+msgstr "Εικόνες του επιλεγμένου προγράμματος στις οθόνες EPG."
+
+msgid "Event view with posters"
+msgstr "Προβολή προγράμματος με posters"
+
+msgid "Pictures and rating of the event in the event view."
+msgstr "Εικόνες και βαθμολογία στην προβολή προγράμματος."
+
+msgid "none"
+msgstr "όχι"
+
+msgid "minimal"
+msgstr "ελάχιστο"
+
+msgid "subtle"
+msgstr "διακριτικό"
+
+msgid "strong"
+msgstr "έντονο"
+
+msgid "Reds"
+msgstr "Κόκκινα"
+
+msgid "Red"
+msgstr "Κόκκινο"
+
+msgid "Scarlet"
+msgstr "Σκάρλετ"
+
+msgid "Vermilion"
+msgstr "Βερμιγιόν"
+
+msgid "Lava"
+msgstr "Λάβα"
+
+msgid "Blood orange"
+msgstr "Σαγκουινί"
+
+msgid "Mahogany"
+msgstr "Μαόνι"
+
+msgid "Terracotta"
+msgstr "Κεραμιδί"
+
+msgid "Ruby red"
+msgstr "Ρουμπινί"
+
+msgid "Burgundy"
+msgstr "Μπουργκουντί"
+
+msgid "Bordeaux red"
+msgstr "Μπορντοροδοκόκκινο"
+
+msgid "Dark red"
+msgstr "Καστανέρυθρο"
+
+msgid "Maroon"
+msgstr "Μαρόν"
+
+msgid "Wine red"
+msgstr "Κόκκινο του κρασιού"
+
+msgid "Sour cherry"
+msgstr "Βυσσινί"
+
+msgid "Garnet"
+msgstr "Γκρενά"
+
+msgid "Bordeaux"
+msgstr "Μπορντό"
+
+msgid "Caput mortuum"
+msgstr "Καπούτ μόρτουμ"
+
+msgid "Pinks"
+msgstr "Ροζ"
+
+msgid "Neon pink"
+msgstr "Ροζ νέον"
+
+msgid "Magenta"
+msgstr "Ματζέντα"
+
+msgid "Rosé"
+msgstr "Ροζέ"
+
+msgid "Rose"
+msgstr "Τριανταφυλλί"
+
+msgid "Raspberry"
+msgstr "Βατόμουρο"
+
+msgid "Watermelon"
+msgstr "Καρπουζί"
+
+msgid "Cyclamen"
+msgstr "Σεκλαμέν"
+
+msgid "Carnation"
+msgstr "Γαρυφαλί"
+
+msgid "Flamingo"
+msgstr "Φλαμίνγκο"
+
+msgid "Pink"
+msgstr "Ροζ"
+
+msgid "Salmon"
+msgstr "Σομόν"
+
+msgid "Sugared almond"
+msgstr "Κουφετί"
+
+msgid "Puce"
+msgstr "Πους"
+
+msgid "Old rose"
+msgstr "Σάπιο μήλο"
+
+msgid "Purples"
+msgstr "Μωβ"
+
+msgid "Lavender"
+msgstr "Λεβάντα"
+
+msgid "Lilac"
+msgstr "Λιλά"
+
+msgid "Fuchsia"
+msgstr "Φούξια"
+
+msgid "Red violet"
+msgstr "Κοκκινοβιολετί"
+
+msgid "Purple"
+msgstr "Μωβ"
+
+msgid "Amethyst"
+msgstr "Αμέθυστος"
+
+msgid "Violet"
+msgstr "Βιολετί"
+
+msgid "Vivid violet"
+msgstr "Ζωηρό βιολετί"
+
+msgid "Plum"
+msgstr "Δαμασκηνί"
+
+msgid "Aubergine"
+msgstr "Μελιτζανί"
+
+msgid "Indigo"
+msgstr "Ινδικό"
+
+msgid "Blues and cyans"
+msgstr "Μπλε και κυανά"
+
+msgid "Cyan"
+msgstr "Κυανό"
+
+msgid "Aquamarine"
+msgstr "Ακουαμαρίνα"
+
+msgid "Light turquoise"
+msgstr "Ανοιχτό τυρκουάζ"
+
+msgid "Turquoise"
+msgstr "Τυρκουάζ"
+
+msgid "Teal"
+msgstr "Γαλαζοπράσινο"
+
+msgid "Baby blue"
+msgstr "Μπέιμπι μπλου"
+
+msgid "Sea blue"
+msgstr "Θαλασσί"
+
+msgid "Sky"
+msgstr "Ουρανί"
+
+msgid "Cerulean"
+msgstr "Σερούλιαν"
+
+msgid "Electric blue"
+msgstr "Ηλεκτρίκ"
+
+msgid "Air force blue"
+msgstr "Ραφ"
+
+msgid "Glaucous"
+msgstr "Γλαυκό"
+
+msgid "Royal blue"
+msgstr "Μπλε ρουά"
+
+msgid "Azure"
+msgstr "Αζούρ"
+
+msgid "Blue"
+msgstr "Μπλε"
+
+msgid "Ultramarine"
+msgstr "Ουλτραμαρίνη"
+
+msgid "Indigo blue"
+msgstr "Ίντιγκο"
+
+msgid "Petrol"
+msgstr "Πετρόλ"
+
+msgid "Navy blue"
+msgstr "Ναυτικό μπλε"
+
+msgid "Marine blue"
+msgstr "Μπλε μαρέν"
+
+msgid "Greens"
+msgstr "Πράσινα"
+
+msgid "Lime"
+msgstr "Λάιμ"
+
+msgid "Lime yellow"
+msgstr "Κιτρινοπράσινο"
+
+msgid "Cabbage green"
+msgstr "Λαχανί"
+
+msgid "Acid green"
+msgstr "Άσιντ πράσινο"
+
+msgid "Chartreuse"
+msgstr "Σαρτρέζ"
+
+msgid "Chlorophyll"
+msgstr "Χλωροφύλλη"
+
+msgid "Green"
+msgstr "Πράσινο"
+
+msgid "Spring green"
+msgstr "Πράσινο της άνοιξης"
+
+msgid "Mint green"
+msgstr "Πράσινο της μέντας"
+
+msgid "Green almond"
+msgstr "Τσαγαλί"
+
+msgid "Pistachio"
+msgstr "Φυστικί"
+
+msgid "Laurel green"
+msgstr "Πράσινο λαουρέλ"
+
+msgid "Asparagus"
+msgstr "Σπαραγγί"
+
+msgid "Tea green"
+msgstr "Πράσινο τσάι"
+
+msgid "Fern"
+msgstr "Φτέρη"
+
+msgid "Emerald"
+msgstr "Σμαραγδί"
+
+msgid "Sea green"
+msgstr "Βεραμάν"
+
+msgid "Mint"
+msgstr "Μέντα"
+
+msgid "Jungle green"
+msgstr "Πράσινο ζούγκλας"
+
+msgid "Moss"
+msgstr "Βρύο"
+
+msgid "Artichoke"
+msgstr "Αγκινάρα"
+
+msgid "Khaki"
+msgstr "Χακί"
+
+msgid "Greyish green"
+msgstr "Μουχρί"
+
+msgid "Fern green"
+msgstr "Πράσινο της φτέρης"
+
+msgid "Laurel"
+msgstr "Δάφνης"
+
+msgid "Avocado"
+msgstr "Αβοκάντο"
+
+msgid "Forest green"
+msgstr "Πράσινο του δάσους"
+
+msgid "Hooker's green"
+msgstr "Πράσινο χούκερ"
+
+msgid "Artichoke green"
+msgstr "Πράσινο αγκινάρας"
+
+msgid "Olive"
+msgstr "Λαδί"
+
+msgid "Dark moss"
+msgstr "Σκούρο βρύο"
+
+msgid "Pine"
+msgstr "Πεύκο"
+
+msgid "Cypress green"
+msgstr "Κυπαρισσί"
+
+msgid "Yellows"
+msgstr "Κίτρινα"
+
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+msgid "Sunflower"
+msgstr "Ηλιοτροπίου"
+
+msgid "Bright yellow"
+msgstr "Φωτεινό κίτρινο"
+
+msgid "Melon"
+msgstr "Πεπονιού"
+
+msgid "Gold"
+msgstr "Χρυσό"
+
+msgid "Amber"
+msgstr "Κεχριμπαρί"
+
+msgid "Egg yolk"
+msgstr "Αυγουλί"
+
+msgid "Saffron"
+msgstr "Κροκί"
+
+msgid "Marigold"
+msgstr "Κατιφέ"
+
+msgid "Goldenrod"
+msgstr "Πορτοκαλοκίτρινο"
+
+msgid "Mustard"
+msgstr "Μουσταρδί"
+
+msgid "Ochre"
+msgstr "Ώχρα"
+
+msgid "Oranges"
+msgstr "Πορτοκαλί"
+
+msgid "Light apricot"
+msgstr "Άστριοι"
+
+msgid "Apricot"
+msgstr "Βερικοκί"
+
+msgid "Peach"
+msgstr "Ροδακινί"
+
+msgid "Tangerine"
+msgstr "Μανταρινί"
+
+msgid "Coral"
+msgstr "Κοραλλί"
+
+msgid "Pumpkin"
+msgstr "Κολοκυθί"
+
+msgid "Fire orange"
+msgstr "Πορτοκαλί φωτιάς"
+
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+msgid "Browns"
+msgstr "Καφέ"
+
+msgid "Tan"
+msgstr "Ταμπά"
+
+msgid "Café au lait"
+msgstr "Καφεγαλατί"
+
+msgid "Camel"
+msgstr "Καμηλό"
+
+msgid "Cinnamon"
+msgstr "Κανέλα"
+
+msgid "Clay"
+msgstr "Πηλός"
+
+msgid "Rust"
+msgstr "Σκουριά"
+
+msgid "Cinnamon brown"
+msgstr "Κανελί"
+
+msgid "Snuff brown"
+msgstr "Σκατουλί"
+
+msgid "Sepia"
+msgstr "Σέπια"
+
+msgid "Brown"
+msgstr "Καφέ"
+
+msgid "Chocolate"
+msgstr "Σοκολατί"
+
+msgid "Acajou"
+msgstr "Ακαζού"
+
+msgid "Beiges and off-whites"
+msgstr "Μπεζ και υπόλευκα"
+
+msgid "Sugar white"
+msgstr "Ζαχαρί"
+
+msgid "Ivory"
+msgstr "Ιβουάρ"
+
+msgid "Champagne"
+msgstr "Σαμπανιζέ"
+
+msgid "Ecru"
+msgstr "Εκρού"
+
+msgid "Pearl"
+msgstr "Πέρλα"
+
+msgid "Beige"
+msgstr "Μπεζ"
+
+msgid "Sand"
+msgstr "Άμμος"
+
+msgid "Greys"
+msgstr "Γκρι"
+
+msgid "White"
+msgstr "Λευκό"
+
+msgid "Platinum"
+msgstr "Πλατίνα"
+
+msgid "Cement"
+msgstr "Τσιμεντί"
+
+msgid "Fog grey"
+msgstr "Πουσί"
+
+msgid "Mouse grey"
+msgstr "Ποντικί"
+
+msgid "Taupe grey"
+msgstr "Γκριζοποντικί"
+
+msgid "Smoke"
+msgstr "Καπνί"
+
+msgid "Lead"
+msgstr "Μολυβί"
+
+msgid "Graphite"
+msgstr "Γραφίτης"
+
+msgid "Anthracite"
+msgstr "Ανθρακί"
+
+msgid "Pastels"
+msgstr "Παστέλ"
+
+msgid "Isabelline"
+msgstr "Ιζαμπέλα"
+
+msgid "Pastel pink"
+msgstr "Παστέλ ροζ"
+
+msgid "Pastel yellow"
+msgstr "Παστέλ κίτρινο"
+
+msgid "Pastel orange"
+msgstr "Παστέλ πορτοκαλί"
+
+msgid "Pastel green"
+msgstr "Παστέλ πράσινο"
+
+msgid "Pastel turquoise"
+msgstr "Παστέλ τυρκουάζ"
+
+msgid "Pastel blue"
+msgstr "Παστέλ μπλε"
+
+msgid "Pastel purple"
+msgstr "Παστέλ μωβ"
+
+msgid "Neon"
+msgstr "Νέον"
+
+msgid "Neon yellow"
+msgstr "Κίτρινο νέον"
+
+msgid "Neon green"
+msgstr "Πράσινο νέον"
+
+msgid "Neon cyan"
+msgstr "Κυανό νέον"
+
+msgid "Neon blue"
+msgstr "Μπλε νέον"
+
+msgid "Electric purple"
+msgstr "Ελεκτρίκ μωβ"
+
+msgid "Deep electric purple"
+msgstr "Βαθύ ελεκτρίκ μωβ"
+
+msgid "Neon orange"
+msgstr "Πορτοκαλί νέον"
+
+msgid "Metallics"
+msgstr "Μεταλλικά"
+
+msgid "Metallic gold"
+msgstr "Μεταλλικό χρυσό"
+
+msgid "Silver"
+msgstr "Ασημί"
+
+msgid "Bronze"
+msgstr "Μπρονζέ"
+
+msgid "Copper"
+msgstr "Χαλκός"
+
+msgid "left to right"
+msgstr "από αριστερά προς τα δεξιά"
+
+msgid "right to left"
+msgstr "από δεξιά προς τα αριστερά"
+
+msgid "top to bottom"
+msgstr "από πάνω προς τα κάτω"
+
+msgid "bottom to top"
+msgstr "από κάτω προς τα πάνω"
+
+msgid "diagonally down"
+msgstr "διαγώνια προς τα κάτω"
+
+msgid "diagonally up, to the left"
+msgstr "διαγώνια προς τα πάνω αριστερά"
+
+msgid "diagonally up"
+msgstr "διαγώνια προς τα πάνω"
+
+msgid "diagonally down, to the left"
+msgstr "διαγώνια προς τα κάτω αριστερά"
+
+msgid "Selection bars"
+msgstr "Μπάρες επιλογής"
+
+msgid "Panels and backgrounds"
+msgstr "Πάνελ και φόντα"
+
+msgid "Icons and buttons"
+msgstr "Εικονίδια και πλήκτρα"
+
+msgid "Pointers"
+msgstr "Δείκτες"
+
+msgid "Spinner"
+msgstr "Spinner"
+
+msgid "Big title picture (title_aura)"
+msgstr "Μεγάλο png του τίτλου (title_aura)"
+
+msgid "Vertical halos"
+msgstr "Κάθετα halos"
+
+msgid "Infobar halos"
+msgstr "Halos των infobar"
+
+msgid "Window halos"
+msgstr "Halos των παραθύρων"
+
+msgid "Channel list aura (chanselaura)"
+msgstr "Aura λίστας καναλιών (chanselaura)"
+
+msgid "Event view aura (eventviewaura)"
+msgstr "Aura πληροφοριών εκπομπής (eventviewaura)"
+
+msgid "Satfinder aura (satfinderaura)"
+msgstr "Aura του satfinder (satfinderaura)"
+
+msgid "Menu triangle"
+msgstr "Τρίγωνο μενού"
+
+msgid "Digital clock aura"
+msgstr "Aura του ψηφιακού ρολογιού"
+
+msgid "Glows and halos"
+msgstr "Λάμψεις και φωτοστέφανα"
+
+msgid "Menu"
+msgstr "Μενού"
+
+msgid "Infobar"
+msgstr "Infobar"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "Windows"
+msgstr "Παράθυρα"
+
+msgid "Buttons"
+msgstr "Πλήκτρα"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "Weather icons"
+msgstr "Εικονίδια καιρού"
+
+msgid "Audio, codec and resolution icons"
+msgstr "Εικονίδια ήχου, codec και ανάλυσης"
+
+msgid "Infobar icons"
+msgstr "Εικονίδια infobar"
+
+msgid "Other icons"
+msgstr "Άλλα εικονίδια"
+
+msgid "Everything else"
+msgstr "Όλα τα υπόλοιπα"
+
+msgid "Main accent"
+msgstr "Κύριο χρώμα έμφασης"
+
+msgid "Accent 1 (selected text)"
+msgstr "Έμφαση 1 (επιλεγμένο κείμενο)"
+
+msgid "Accent 2"
+msgstr "Έμφαση 2"
+
+msgid "Accent 3"
+msgstr "Έμφαση 3"
+
+msgid "Deep accent"
+msgstr "Βαθύ χρώμα έμφασης"
+
+msgid "Light accent"
+msgstr "Ανοιχτό χρώμα έμφασης"
+
+msgid "Secondary"
+msgstr "Δευτερεύον"
+
+msgid "Clear accent (translucent)"
+msgstr "Ημιδιάφανο χρώμα έμφασης"
+
+msgid "Clear secondary (translucent)"
+msgstr "Ημιδιάφανο δευτερεύον"
+
+msgid "Normal"
+msgstr "Κανονική"
+
+msgid "Soft"
+msgstr "Απαλή"
+
+msgid "Softer"
+msgstr "Πολύ απαλή"
+
+msgid "Font: Regular (texts)"
+msgstr "Γραμματοσειρά: Regular (κείμενα)"
+
+msgid "Font: RegularB (bold)"
+msgstr "Γραμματοσειρά: RegularB (έντονα)"
+
+msgid "Font: Caps (dates, days)"
+msgstr "Γραμματοσειρά: Caps (ημερομηνίες, ημέρες)"
+
+msgid "Font: Numbers (clock, numbers)"
+msgstr "Γραμματοσειρά: Numbers (ρολόι, αριθμοί)"
+
+msgid "Greek"
+msgstr "ελληνικά"
+
+msgid "Cyrillic"
+msgstr "κυριλλικά"
+
+msgid "accented Latin"
+msgstr "λατινικά με τόνους"
+
+msgid "Latin"
+msgstr "λατινικά"
+
+msgid "digits"
+msgstr "ψηφία"
+
+msgid "as the skin"
+msgstr "όπως το skin"
+
+msgid "all scroll"
+msgstr "κυλούν όλα"
+
+msgid "none scrolls"
+msgstr "δεν κυλά κανένα"
+
+msgid "once"
+msgstr "μία φορά"
+
+msgid "2 times"
+msgstr "2 φορές"
+
+msgid "3 times"
+msgstr "3 φορές"
+
+msgid "continuously"
+msgstr "συνεχώς"
+
+msgid "yes"
+msgstr "ναι"
+
+msgid "no"
+msgstr "όχι"
+
+msgid "horizontal"
+msgstr "οριζόντια"
+
+msgid "vertical"
+msgstr "κάθετα"
+
+msgid "does not scroll"
+msgstr "δεν κυλά"
+
+msgid "%d times"
+msgstr "%d φορές"
+
+msgid "A long title that scrolls when it does not fit in its place: GlamourAura text scrolling"
+msgstr "Ένας μεγάλος τίτλος που κυλά όταν δεν χωρά στη θέση του: κύλιση κειμένου GlamourAura"
+
+msgid "A long description that scrolls upwards when it does not fit in its place. "
+msgstr "Μια μεγάλη περιγραφή που κυλά προς τα πάνω όταν δεν χωρά στη θέση της. "
+
+msgid "Own"
+msgstr "Δικό μου"
+
+msgid "Gradient: %s"
+msgstr "Gradient: %s"
+
+msgid "Colour stops: %s"
+msgstr "Θέσεις χρωμάτων: %s"
+
+msgid "Painting: %s"
+msgstr "Βαφή: %s"
+
+msgid "vivid"
+msgstr "ζωντανή"
+
+msgid "soft"
+msgstr "απαλή"
+
+msgid "Transition: %s"
+msgstr "Μετάβαση: %s"
+
+msgid "Direction: %s"
+msgstr "Κατεύθυνση: %s"
+
+msgid "the master's pictures"
+msgstr "τα png του κύριου skin"
+
+msgid "Own XML colours: %s"
+msgstr "Δικά μου χρώματα xml: %s"
+
+msgid "Made: %s"
+msgstr "Δημιουργία: %s"
+
+msgid "Master version: %s"
+msgstr "Έκδοση κύριου skin: %s"
+
+msgid "Restart the GUI now so that the changes are shown?"
+msgstr "Επανεκκίνηση του GUI τώρα για να εμφανιστούν οι αλλαγές;"
+
+msgid "Close without saving the changes?"
+msgstr "Κλείσιμο χωρίς αποθήκευση των αλλαγών;"
+
+msgid "GlamourAura Setup"
+msgstr "GlamourAura Setup"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Activate"
+msgstr "Ενεργοποίηση"
+
+msgid "Rebuild"
+msgstr "Αναδημιουργία"
+
+msgid "New variant"
+msgstr "Νέα παραλλαγή"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Progress"
+msgstr "Πρόοδος"
+
+msgid "edit"
+msgstr "επεξεργασία"
+
+msgid "activate"
+msgstr "ενεργοποίηση"
+
+msgid "open"
+msgstr "άνοιγμα"
+
+msgid "progress"
+msgstr "πρόοδος"
+
+msgid "rebuild more, presets"
+msgstr "αναδημιουργία όλων, προρυθμίσεις"
+
+msgid "about"
+msgstr "πληροφορίες"
+
+msgid "(active)"
+msgstr "(ενεργό)"
+
+msgid "master"
+msgstr "κύριο"
+
+msgid "(outdated)"
+msgstr "(παλιό)"
+
+msgid "Settings for every GlamourAura skin"
+msgstr "Ρυθμίσεις για όλα τα GlamourAura"
+
+msgid "Text scrolling"
+msgstr "Κύλιση κειμένου"
+
+msgid "Parts of the skin"
+msgstr "Μέρη του skin"
+
+msgid "Additional screens"
+msgstr "Επιπλέον οθόνες"
+
+msgid "Weather (OAWeather)"
+msgstr "Καιρός (OAWeather)"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "The master skin. Every variant is a full copy of it with its own colours."
+msgstr "Το κύριο skin. Κάθε παραλλαγή είναι πλήρες αντίγραφό του με δικά της χρώματα."
+
+msgid "Screens with posters and the analogue clock: Additional screens, below."
+msgstr "Οθόνες με posters και αναλογικό ρολόι: στις «Επιπλέον οθόνες», πιο κάτω."
+
+msgid "This is the active theme."
+msgstr "Αυτό είναι το ενεργό θέμα."
+
+msgid "Press OK or GREEN to edit it."
+msgstr "Πιέστε OK ή το ΠΡΑΣΙΝΟ για επεξεργασία του θέματος."
+
+msgid "The master is not edited: press BLUE for a new variant of it."
+msgstr "Το κύριο skin δεν αλλάζει: πιέστε το ΜΠΛΕ για νέα παραλλαγή του."
+
+msgid "the master skin has a new version"
+msgstr "το βασικό skin έχει νέα έκδοση"
+
+msgid "the XML files of the master skin changed"
+msgstr "άλλαξαν τα XML του βασικού skin"
+
+msgid "pictures of the master skin changed"
+msgstr "άλλαξαν png του βασικού skin"
+
+msgid "Outdated: %s."
+msgstr "Παλιό: %s."
+
+msgid "YELLOW: rebuild it. MENU: all the %d outdated ones together."
+msgstr "ΚΙΤΡΙΝΟ: αναδημιουργία. MENU: και τα %d παλιά μαζί."
+
+msgid "YELLOW: rebuild it."
+msgstr "ΚΙΤΡΙΝΟ: αναδημιουργία."
+
+msgid "How the long texts of every GlamourAura skin scroll: speeds, delays, repeats, ellipsis; for all of them or place by place."
+msgstr "Πώς κυλούν τα μεγάλα κείμενα σε όλα τα GlamourAura: ταχύτητες, καθυστερήσεις, επαναλήψεις, αποσιωπητικά· για όλα μαζί ή σημείο προς σημείο."
+
+msgid "Needs a newer GlamourAura skin."
+msgstr "Χρειάζεται νεότερη έκδοση του GlamourAura."
+
+msgid "Now: as in the skin."
+msgstr "Τώρα: όπως στο skin."
+
+msgid "Now: own settings (changed places: %d)."
+msgstr "Τώρα: δικές σου ρυθμίσεις (αλλαγμένα σημεία: %d)."
+
+msgid "Show or hide parts of the skin: weather panel, CPU info panel; digital time and glow of the hands in the analogue clock."
+msgstr "Εμφάνιση ή απόκρυψη μερών του skin: πάνελ καιρού, πάνελ CPU· ψηφιακή ώρα και glow δεικτών στο αναλογικό ρολόι."
+
+msgid "Hidden: %s"
+msgstr "Κρυφά: %s"
+
+msgid "All are shown."
+msgstr "Εμφανίζονται όλα."
+
+msgid "Other versions of some screens: with posters, with an analogue clock. The same choices as in the setup of AtileHD."
+msgstr "Άλλες εκδοχές κάποιων οθονών: με posters, με αναλογικό ρολόι. Είναι οι ίδιες επιλογές με του AtileHD."
+
+msgid "On: %s"
+msgstr "Ενεργές: %s"
+
+msgid "All are off."
+msgstr "Όλες είναι ανενεργές."
+
+msgid "Location and units of the weather that the skin shows (OAWeather)."
+msgstr "Τοποθεσία και μονάδες του καιρού που δείχνει το skin (OAWeather)."
+
+msgid "GlamourAura Setup %s by MCelliotG."
+msgstr "GlamourAura Setup %s από τον MCelliotG."
+
+msgid "Being made: %s"
+msgstr "Δημιουργείται: %s"
+
+msgid "The master skin %s is not installed."
+msgstr "Το κύριο skin %s δεν είναι εγκατεστημένο."
+
+msgid "The installed master skin is older than the colorizer: please update it."
+msgstr "Το εγκατεστημένο κύριο skin είναι παλιότερο από τον colorizer: ενημέρωσέ το."
+
+msgid "python3-pillow is missing: opkg install python3-pillow"
+msgstr "Λείπει το python3-pillow: opkg install python3-pillow"
+
+msgid "pngquant is missing: the 8-bit pictures will be of lower quality."
+msgstr "Λείπει το pngquant: τα 8bit png θα βγουν χαμηλότερης ποιότητας."
+
+msgid "The master skin %s (with the neutral colour names) is needed to make variants."
+msgstr "Για τις παραλλαγές χρειάζεται το κύριο skin %s (με τα ουδέτερα ονόματα χρωμάτων)."
+
+msgid "python3-pillow is missing.\nInstall it with: opkg install python3-pillow"
+msgstr "Λείπει το python3-pillow.\nΕγκατάστησέ το με: opkg install python3-pillow"
+
+msgid "The installed GlamourAura skin does not have the text scrolling settings yet: please update it."
+msgstr "Το εγκατεστημένο GlamourAura δεν έχει ακόμα τις ρυθμίσεις κύλισης: ενημέρωσέ το."
+
+msgid "The installed GlamourAura skin does not have these settings yet: please update it."
+msgstr "Το εγκατεστημένο GlamourAura δεν έχει ακόμα αυτές τις ρυθμίσεις: ενημέρωσέ το."
+
+msgid "OAWeather is not installed.\nInstall it with: opkg install enigma2-plugin-extensions-oaweather"
+msgstr "Το OAWeather δεν είναι εγκατεστημένο.\nΕγκατάστησέ το με: opkg install enigma2-plugin-extensions-oaweather"
+
+msgid "OAWeather could not be opened: %s"
+msgstr "Το OAWeather δεν άνοιξε: %s"
+
+msgid "Activate %s now?"
+msgstr "Ενεργοποίηση του %s τώρα;"
+
+msgid "Activate %s and restart the GUI now?"
+msgstr "Ενεργοποίηση του %s και επανεκκίνηση του GUI τώρα;"
+
+msgid "Delete %s?"
+msgstr "Διαγραφή του %s;"
+
+msgid "Rebuild the outdated variants (%d)"
+msgstr "Αναδημιουργία των παλιών παραλλαγών (%d)"
+
+msgid "Rebuild %s"
+msgstr "Αναδημιουργία του %s"
+
+msgid "Rebuild all variants"
+msgstr "Αναδημιουργία όλων των παραλλαγών"
+
+msgid "Full rebuild of %s: every picture again"
+msgstr "Πλήρης αναδημιουργία του %s: όλα τα png από την αρχή"
+
+msgid "Make the preset %s as it is"
+msgstr "Δημιουργία της προρύθμισης %s ως έχει"
+
+msgid "OAWeather is not installed."
+msgstr "Το OAWeather δεν είναι εγκατεστημένο."
+
+msgid "Location: %s"
+msgstr "Τοποθεσία: %s"
+
+msgid "Temperature: %s"
+msgstr "Θερμοκρασία: %s"
+
+msgid "OAWeather: open it once from the plugins to set it up."
+msgstr "OAWeather: άνοιξέ το μία φορά από τα πρόσθετα για να ρυθμιστεί."
+
+msgid "These settings are for every GlamourAura skin, the master and all variants."
+msgstr "Οι ρυθμίσεις ισχύουν για όλα τα GlamourAura, το κύριο και όλες τις παραλλαγές."
+
+msgid "Yellow: everything as in the skin"
+msgstr "Κίτρινο: όλα όπως στο skin"
+
+msgid "Cancel"
+msgstr "Άκυρο"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "As the skin"
+msgstr "Όπως το skin"
+
+msgid "Scrolling"
+msgstr "Κύλιση"
+
+msgid "As the skin has it, or every scrolling text on or off."
+msgstr "Όπως το έχει το skin, ή όλα τα κυλιόμενα κείμενα ενεργά ή ανενεργά."
+
+msgid "Horizontal speed %"
+msgstr "Οριζόντια ταχύτητα %"
+
+msgid "On the speeds of the skin (100 = as it is): titles, names, radio text."
+msgstr "Πάνω στις ταχύτητες του skin (100 = όπως είναι): τίτλοι, ονόματα, radiotext."
+
+msgid "Vertical speed %"
+msgstr "Κάθετη ταχύτητα %"
+
+msgid "On the speeds of the skin (100 = as it is): descriptions."
+msgstr "Πάνω στις ταχύτητες του skin (100 = όπως είναι): περιγραφές."
+
+msgid "Start delay %"
+msgstr "Καθυστέρηση έναρξης %"
+
+msgid "On the delays of the skin: titles still start before descriptions, the next events one after the other."
+msgstr "Πάνω στις καθυστερήσεις του skin: οι τίτλοι ξεκινούν πάλι πριν από τις περιγραφές και τα επόμενα προγράμματα το ένα μετά το άλλο."
+
+msgid "Repeats"
+msgstr "Επαναλήψεις"
+
+msgid "How many times a text scrolls."
+msgstr "Πόσες φορές κυλά ένα κείμενο."
+
+msgid "Ellipsis (...)"
+msgstr "Αποσιωπητικά (...)"
+
+msgid "Three dots at the end of a horizontal text that does not fit."
+msgstr "Τρεις τελείες στο τέλος ενός οριζόντιου κειμένου που δεν χωρά."
+
+msgid "Single places (%d, changed: %d)"
+msgstr "Μεμονωμένα σημεία (%d, αλλαγμένα: %d)"
+
+msgid "OK: every scrolling text of the skin with its settings; your own for a place win over the general ones."
+msgstr "OK: όλα τα κυλιόμενα κείμενα του skin με τις ρυθμίσεις τους· οι δικές σου για ένα σημείο υπερισχύουν των γενικών."
+
+msgid "Sample: %s"
+msgstr "Δείγμα: %s"
+
+msgid "Now: %s"
+msgstr "Τώρα: %s"
+
+msgid "In the skin: %s"
+msgstr "Στο skin: %s"
+
+msgid "Every text scrolls again as in the skin. Go on?"
+msgstr "Όλα τα κείμενα θα κυλούν ξανά όπως στο skin. Συνέχεια;"
+
+msgid "shown"
+msgstr "εμφανίζεται"
+
+msgid "hidden"
+msgstr "κρυφό"
+
+msgid "Glow of the clock's hands"
+msgstr "Glow στους δείκτες του ρολογιού"
+
+msgid "The light round the hands of the analogue clock. Their pictures are made again for every skin; it takes a little while."
+msgstr "Το φως γύρω από τους δείκτες του αναλογικού ρολογιού. Τα png τους ξαναφτιάχνονται για κάθε skin και θέλει λίγο χρόνο."
+
+msgid "For every GlamourAura skin, the master and all variants."
+msgstr "Για όλα τα GlamourAura, το κύριο και όλες τις παραλλαγές."
+
+msgid "Defaults"
+msgstr "Προεπιλογές"
+
+msgid "(no preview picture yet)"
+msgstr "(δεν υπάρχει ακόμα εικόνα προεπισκόπησης)"
+
+msgid "Another skin is being made now. Try again when it is ready."
+msgstr "Δημιουργείται ήδη άλλο skin. Δοκιμάστε ξανά όταν είναι έτοιμο."
+
+msgid "All off"
+msgstr "Όλες ανενεργές"
+
+msgid "These variants were made before a screen that you chose existed. They get it when you rebuild them (MENU on the first screen):"
+msgstr "Αυτές οι παραλλαγές φτιάχτηκαν πριν υπάρξει κάποια από τις οθόνες που διαλέξατε. Θα την αποκτήσουν όταν τις ξαναφτιάξετε (MENU στην πρώτη οθόνη):"
+
+msgid "Colour variants and settings for the GlamourAura skin."
+msgstr "Χρωματικές παραλλαγές και ρυθμίσεις για το skin GlamourAura."
+
+msgid "Skin: %s %s"
+msgstr "Skin: %s %s"
+
+msgid "Image: openATV %s"
+msgstr "Image: openATV %s"
+
+msgid "fast skin reload on"
+msgstr "γρήγορη αλλαγή skin ενεργή"
+
+msgid "Variants: %d"
+msgstr "Παραλλαγές: %d"
+
+msgid "Skin and plugin by MCelliotG"
+msgstr "Skin και plugin από τον MCelliotG"
+
+msgid "Scan the code to open the skin on GitHub: news, questions and new versions."
+msgstr "Σάρωσε τον κωδικό για να ανοίξεις το skin στο GitHub: νέα, ερωτήσεις και νέες εκδόσεις."
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Swatch book"
+msgstr "Δειγματολόγιο"
+
+msgid "OK: take the colour"
+msgstr "OK: επιλογή χρώματος"
+
+msgid "CH+ / CH-: next / previous family"
+msgstr "CH+ / CH-: επόμενη / προηγούμενη οικογένεια"
+
+msgid "Yellow: hex"
+msgstr "Κίτρινο: hex"
+
+msgid "Blue: fine tune"
+msgstr "Μπλε: λεπτομέρειες"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Hex"
+msgstr "Hex"
+
+msgid "Fine tune"
+msgstr "Λεπτομέρειες"
+
+msgid "now: %s"
+msgstr "τώρα: %s"
+
+msgid "%s is not a colour of the form rrggbb (e.g. ff6f20)."
+msgstr "Το %s δεν είναι χρώμα της μορφής rrggbb (π.χ. ff6f20)."
+
+msgid "Colour as hex (rrggbb):"
+msgstr "Χρώμα σε hex (rrggbb):"
+
+msgid "Colour"
+msgstr "Χρώμα"
+
+msgid "Hue"
+msgstr "Απόχρωση"
+
+msgid "Saturation"
+msgstr "Κορεσμός"
+
+msgid "Brightness"
+msgstr "Φωτεινότητα"
+
+msgid "LEFT / RIGHT change the value.\nYellow: type a hex colour (rrggbb).\nBlue: the swatch book."
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: αλλαγή τιμής.\nΚίτρινο: πληκτρολόγηση χρώματος hex (rrggbb).\nΜπλε: το δειγματολόγιο."
+
+msgid "OK: edit a place"
+msgstr "OK: επεξεργασία σημείου"
+
+msgid "Yellow: back to the general settings"
+msgstr "Κίτρινο: πίσω στις γενικές ρυθμίσεις"
+
+msgid "Blue: all back to the general settings"
+msgstr "Μπλε: όλα πίσω στις γενικές ρυθμίσεις"
+
+msgid "General"
+msgstr "Γενικές"
+
+msgid "All general"
+msgstr "Όλα γενικές"
+
+msgid "(your own settings)"
+msgstr "(δικές σου ρυθμίσεις)"
+
+msgid "The sample under it scrolls with these settings."
+msgstr "Το δείγμα από κάτω κυλά με αυτές τις ρυθμίσεις."
+
+msgid "Every place back to the general settings?"
+msgstr "Να γυρίσουν όλα τα σημεία στις γενικές ρυθμίσεις;"
+
+msgid "Off: the text stays where it is."
+msgstr "Όχι: το κείμενο μένει ακίνητο."
+
+msgid "Speed (px/s)"
+msgstr "Ταχύτητα (px/s)"
+
+msgid "Pixels per second."
+msgstr "Pixel ανά δευτερόλεπτο."
+
+msgid "Start delay (ms)"
+msgstr "Καθυστέρηση έναρξης (ms)"
+
+msgid "How long the text waits before it scrolls."
+msgstr "Πόσο περιμένει το κείμενο πριν αρχίσει να κυλά."
+
+msgid "Three dots at the end of a text that does not fit."
+msgstr "Τρεις τελείες στο τέλος ενός κειμένου που δεν χωρά."
+
+msgid "Edit %s"
+msgstr "Επεξεργασία %s"
+
+msgid "New GlamourAura variant"
+msgstr "Νέα παραλλαγή GlamourAura"
+
+msgid "Own colours"
+msgstr "Δικά μου χρώματα"
+
+msgid "Vivid (keeps brightness)"
+msgstr "Ζωντανή (κρατά τη φωτεινότητα)"
+
+msgid "Soft (keeps luminance)"
+msgstr "Απαλή (κρατά τη λαμπρότητα)"
+
+msgid "evenly"
+msgstr "ισόποσα"
+
+msgid "my own"
+msgstr "δικές μου"
+
+msgid "as the master"
+msgstr "όπως το κύριο"
+
+msgid "as the others"
+msgstr "όπως οι υπόλοιπες"
+
+msgid "as its group"
+msgstr "όπως η ομάδα του"
+
+msgid "OK on a colour: colour picker"
+msgstr "OK σε χρώμα: επιλογή χρώματος"
+
+msgid "LEFT / RIGHT: palette"
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: παλέτα"
+
+msgid "Yellow on an XML colour: back to automatic"
+msgstr "Κίτρινο σε χρώμα xml: πίσω στο αυτόματο"
+
+msgid "Make skin"
+msgstr "Δημιουργία skin"
+
+msgid "More settings"
+msgstr "Περισσότερα"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "The variant is made as /usr/share/enigma2/GlamourAura<name>: letters and digits, starting with a letter."
+msgstr "Η παραλλαγή φτιάχνεται ως /usr/share/enigma2/GlamourAura<όνομα>: λατινικά γράμματα και ψηφία, με γράμμα στην αρχή."
+
+msgid "Preset"
+msgstr "Προρύθμιση"
+
+msgid "A ready-made variant, or 'Own colours'. Changing a colour of a preset makes it your own."
+msgstr "Μια έτοιμη παραλλαγή ή «Δικά μου χρώματα». Αν αλλάξεις ένα χρώμα της προρύθμισης, γίνεται δική σου."
+
+msgid "Colours of the gradient"
+msgstr "Χρώματα του gradient"
+
+msgid "From 1 to 5 colours; the pictures go from the first to the last."
+msgstr "Από 1 έως 5 χρώματα· τα png πηγαίνουν από το πρώτο στο τελευταίο."
+
+msgid "Colour %d"
+msgstr "Χρώμα %d"
+
+msgid "LEFT / RIGHT: palette, OK: colour picker, Yellow: type a hex colour."
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: παλέτα, OK: επιλογή χρώματος, Κίτρινο: πληκτρολόγηση hex."
+
+msgid "Colour stops"
+msgstr "Θέσεις χρωμάτων"
+
+msgid "Where every colour sits on the pictures: spread evenly, or your own positions."
+msgstr "Πού βρίσκεται κάθε χρώμα στα png: μοιρασμένα ισόποσα ή σε δικές σου θέσεις."
+
+msgid "Position of colour %d %%"
+msgstr "Θέση χρώματος %d %%"
+
+msgid "0 is the start of a picture, 100 its end. E.g. 0 / 70 / 100: the first colour covers most of it."
+msgstr "0 είναι η αρχή του png, 100 το τέλος του. Π.χ. 0 / 70 / 100: το πρώτο χρώμα καλύπτει το μεγαλύτερο μέρος."
+
+msgid "Painting"
+msgstr "Βαφή"
+
+msgid "Vivid paints like the hand-made Mango, Lime and Rose; soft like Berry."
+msgstr "Η ζωντανή βάφει όπως τα χειροποίητα Mango, Lime και Rose· η απαλή όπως το Berry."
+
+msgid "Brightness %"
+msgstr "Φωτεινότητα %"
+
+msgid "Lower than 100 makes the coloured parts darker (Lime was painted at 80)."
+msgstr "Κάτω από 100 σκουραίνουν τα χρωματιστά μέρη (το Lime βάφτηκε στο 80)."
+
+msgid "Transition"
+msgstr "Μετάβαση"
+
+msgid "How the colours melt into each other: soft and softer spread every change over a wider stretch."
+msgstr "Πώς σβήνει το ένα χρώμα στο άλλο: η απαλή και η πολύ απαλή απλώνουν κάθε αλλαγή σε μεγαλύτερο εύρος."
+
+msgid "Direction of the gradient"
+msgstr "Κατεύθυνση του gradient"
+
+msgid "For every picture, unless set below for a kind of picture."
+msgstr "Για όλα τα png, εκτός αν οριστεί παρακάτω για κάποιο είδος."
+
+msgid "The direction for this kind of picture. The preview shows its pictures."
+msgstr "Η κατεύθυνση για αυτό το είδος png. Η προεπισκόπηση δείχνει τα png του."
+
+msgid "The big title picture (1920 x 135) has its own direction; 'as its group' follows the panels."
+msgstr "Το μεγάλο png του τίτλου (1920 x 135) έχει δική του κατεύθυνση· το «όπως η ομάδα του» ακολουθεί τα πάνελ."
+
+msgid "Tall halos look best with the colour going from left to right. The preview shows them."
+msgstr "Τα ψηλά halos δείχνουν καλύτερα με το χρώμα να αλλάζει από αριστερά προς τα δεξιά. Η προεπισκόπηση τα δείχνει."
+
+msgid "The halos of the infobars are bright at the bottom: from top to bottom, the last colour is on their bright edge."
+msgstr "Τα halos των infobar έχουν τη φωτεινή ακμή κάτω: από πάνω προς τα κάτω, το τελευταίο χρώμα πέφτει στην ακμή."
+
+msgid "The wide halos of the windows are bright at the top: from bottom to top, the last colour is on their bright edge."
+msgstr "Τα φαρδιά halos των παραθύρων έχουν τη φωτεινή ακμή πάνω: από κάτω προς τα πάνω, το τελευταίο χρώμα πέφτει στην ακμή."
+
+msgid "A direction of its own for this big aura panel; 'as its group' follows the panels. The preview shows it."
+msgstr "Δική του κατεύθυνση για αυτό το μεγάλο πάνελ aura· το «όπως η ομάδα του» ακολουθεί τα πάνελ. Η προεπισκόπηση το δείχνει."
+
+msgid "A direction of its own for this picture; 'as its group' follows the panels. The preview shows it."
+msgstr "Δική του κατεύθυνση για αυτό το png· το «όπως η ομάδα του» ακολουθεί τα πάνελ. Η προεπισκόπηση το δείχνει."
+
+msgid "The dial and the aura of the analogue clock. Its hands always go from the centre to the tip."
+msgstr "Το καντράν και το aura του αναλογικού ρολογιού. Στους δείκτες το χρώμα πάει πάντα από το κέντρο προς τη μύτη."
+
+msgid "Directions for each category of picture, your own colours for the texts and lines of the XMLs, and the fonts."
+msgstr "Κατευθύνσεις για κάθε κατηγορία png, δικά σου χρώματα για τα κείμενα και τις γραμμές των xml, και οι γραμματοσειρές."
+
+msgid "Directions per category"
+msgstr "Κατευθύνσεις ανά κατηγορία"
+
+msgid "The direction for this category, over the one of its group. The preview shows its pictures."
+msgstr "Η κατεύθυνση για αυτό το είδος png, πάνω από την κατεύθυνση της ομάδας του. Η προεπισκόπηση δείχνει τα png του."
+
+msgid "Colours of texts and lines (XML)"
+msgstr "Χρώματα κειμένων και γραμμών (xml)"
+
+msgid "Fix the contrast automatically"
+msgstr "Αυτόματη διόρθωση αντίθεσης"
+
+msgid "Your own text colours get lighter where they would be hard to read (on the dark panels and on the selection bar). The number is the contrast; '!' marks a hard one."
+msgstr "Τα δικά σου χρώματα κειμένων γίνονται πιο φωτεινά όπου θα διαβάζονταν δύσκολα (στα σκούρα πάνελ και στη μπάρα επιλογής). Ο αριθμός είναι η αντίθεση· το «!» δείχνει δυσανάγνωστο χρώμα."
+
+msgid "Automatic follows the gradient. OK: choose your own, Yellow: back to automatic."
+msgstr "Το αυτόματο ακολουθεί το gradient. OK: δικό σου χρώμα, Κίτρινο: πίσω στο αυτόματο."
+
+msgid "Fonts"
+msgstr "Γραμματοσειρές"
+
+msgid "The font of this role in the whole variant. The preview shows it and warns about missing letters."
+msgstr "Η γραμματοσειρά αυτού του ρόλου σε όλη την παραλλαγή. Η προεπισκόπηση τη δείχνει και προειδοποιεί για χαρακτήρες που λείπουν."
+
+msgid "Size %"
+msgstr "Μέγεθος %"
+
+msgid "Fonts differ in size at the same points: this scales the role (100 = as the master)."
+msgstr "Οι γραμματοσειρές βγαίνουν σε διαφορετικό μέγεθος στα ίδια pt: αυτό κλιμακώνει τον ρόλο (100 = όπως το κύριο)."
+
+msgid "automatic"
+msgstr "αυτόματο"
+
+msgid "own"
+msgstr "δικό μου"
+
+msgid "Automatic"
+msgstr "Αυτόματο"
+
+msgid "Colour %d of the gradient"
+msgstr "Χρώμα %d του gradient"
+
+msgid "The name may have only letters (a-z) and digits, starting with a letter, up to 24 characters."
+msgstr "Το όνομα έχει μόνο λατινικά γράμματα (a-z) και ψηφία, με γράμμα στην αρχή, έως 24 χαρακτήρες."
+
+msgid "%s exists already. Replace it?"
+msgstr "Το %s υπάρχει ήδη. Να αντικατασταθεί;"
+
+msgid "No preview: python3-pillow is missing."
+msgstr "Χωρίς προεπισκόπηση: λείπει το python3-pillow."
+
+msgid "Preview..."
+msgstr "Προεπισκόπηση..."
+
+msgid "no letters for: %s"
+msgstr "λείπουν χαρακτήρες για: %s"
+
+msgid "has every letter of the sample"
+msgstr "έχει όλους τους χαρακτήρες του δείγματος"
+
+msgid "%s: 1 picture is recoloured"
+msgstr "%s: βάφεται 1 png"
+
+msgid "%s: %d pictures are recoloured"
+msgstr "%s: βάφονται %d png"
+
+msgid "%d shown"
+msgstr "εμφανίζονται %d"
+
+msgid "1 keeps its colour (blue, red ... in the name)"
+msgstr "1 κρατά το χρώμα του (blue, red ... στο όνομα)"
+
+msgid "%d keep their colour (blue, red ... in the name)"
+msgstr "%d κρατούν το χρώμα τους (blue, red ... στο όνομα)"
+
+msgid "Preview of a few pictures (%s s). On a kind of picture it shows only its pictures."
+msgstr "Προεπισκόπηση μερικών png (%s s). Σε ένα είδος png δείχνει μόνο τα δικά του."
+
+msgid "Preview failed: %s"
+msgstr "Η προεπισκόπηση απέτυχε: %s"
+
+msgid "Recolouring the pictures"
+msgstr "Χρωματισμός των png"
+
+msgid "8-bit pictures (pngquant)"
+msgstr "8bit png (pngquant)"
+
+msgid "Turning the hands of the clock"
+msgstr "Δημιουργία των δεικτών"
+
+msgid "Finishing"
+msgstr "Ολοκλήρωση"
+
+msgid "Starting..."
+msgstr "Ξεκινά..."
+
+msgid "%s: pictures made %d, kept as they were %d"
+msgstr "%s: φτιάχτηκαν %d png, έμειναν ως έχουν %d"
+
+msgid "%s: %s problems in the XMLs (see the log)"
+msgstr "%s: %s προβλήματα στα xml (δες το log)"
+
+msgid "Nothing was made."
+msgstr "Δεν φτιάχτηκε τίποτα."
+
+msgid "Done, with problems."
+msgstr "Έτοιμο, με προβλήματα."
+
+msgid "Done."
+msgstr "Έτοιμο."
+
+msgid "GlamourAura: the hands of the clock are ready. Open GlamourAura Setup to see them."
+msgstr "GlamourAura: οι δείκτες του ρολογιού είναι έτοιμοι. Ανοίξτε το GlamourAura Setup για να εφαρμοστούν."
+
+msgid "GlamourAura: nothing was made."
+msgstr "GlamourAura: δεν δημιουργήθηκε τίποτα."
+
+msgid "Ready: %s"
+msgstr "Έτοιμα: %s"
+
+msgid "The new look of the active skin comes with a GUI restart."
+msgstr "Η νέα εμφάνιση του ενεργού skin θα φανεί μετά από επανεκκίνηση του GUI."
+
+msgid "%s: stopped"
+msgstr "%s: διακόπηκε"
+
+msgid "%s is the active skin. Restart the GUI now to see the new colours?"
+msgstr "Το %s είναι το ενεργό skin. Επανεκκίνηση του GUI τώρα για να εμφανιστούν τα νέα χρώματα;"
+
+msgid "%s is ready. Activate it now?"
+msgstr "Το %s είναι έτοιμο. Ενεργοποίηση τώρα;"
+
+msgid "%s is ready. Activate it and restart the GUI now?"
+msgstr "Το %s είναι έτοιμο. Ενεργοποίηση και επανεκκίνηση του GUI τώρα;"
+
+msgid "Hands of the analogue clock"
+msgstr "Δείκτες του αναλογικού ρολογιού"
+
+msgid "Making GlamourAura variants"
+msgstr "Δημιουργία παραλλαγών GlamourAura"
+
+msgid "Making %s"
+msgstr "Δημιουργία του %s"
+
+msgid "The receiver stays usable; the pictures are made at low priority."
+msgstr "Ο δέκτης μένει διαθέσιμος· τα png φτιάχνονται με χαμηλή προτεραιότητα."
+
+msgid "BLUE or EXIT: hide this screen; the work goes on and a message tells you when it is ready."
+msgstr "ΜΠΛΕ ή EXIT: απόκρυψη· η δημιουργία συνεχίζεται και ένα μήνυμα σας ειδοποιεί όταν τελειώσει."
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Time: %s"
+msgstr "Χρόνος: %s"
+
+msgid "Failed: %s"
+msgstr "Απέτυχαν: %s"
+
+msgid "GlamourAura: the work goes on in the background."
+msgstr "GlamourAura: η δημιουργία συνεχίζεται στο παρασκήνιο."
+
+msgid "Stop making the skin?"
+msgstr "Διακοπή της δημιουργίας του skin;"
+
+msgid "GlamourAura was upgraded to %s.\nThese variants were made from an older version: %s\n\nMake them again now? (the receiver stays usable)"
+msgstr "Το GlamourAura αναβαθμίστηκε στην έκδοση %s.\nΑυτές οι παραλλαγές φτιάχτηκαν από παλιότερη έκδοση: %s\n\nΝα ξαναφτιαχτούν τώρα; (ο δέκτης μένει διαθέσιμος)"
+
+msgid "Colour variants of the GlamourAura skin"
+msgstr "Χρωματικές παραλλαγές του skin GlamourAura"
+
