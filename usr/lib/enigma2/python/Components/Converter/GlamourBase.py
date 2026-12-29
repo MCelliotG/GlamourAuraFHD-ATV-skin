@@ -1195,7 +1195,7 @@ class GlamourBase(Poll, Converter, object):
 		"IsRadioTextMETA": 70,
 		"IsRadioService": 64, "DABSampleRate": 65, "DABChannelMode": 66,
 		"DABStereo": 67, "IsStereo": 68, "IsJointStereo": 69, "RadioOrbital": 1,
-		"RadioPicture": 71, "HasRadioPicture": 72, "DABSlide": 73
+		"RadioPicture": 71, "HasRadioPicture": 72, "DABSlide": 73, "RadioDisplayRotate": 74
 	}
 	for key, value in TYPE_MAP.items():
 		locals()[key.upper()] = value
@@ -1212,6 +1212,11 @@ class GlamourBase(Poll, Converter, object):
 		self.tpDataUpdate = None
 		self.converterName = type
 		self.type = self.TYPE_MAP.get(type, 0)
+		if type == "RadioDisplayRotate" or type.startswith("RadioDisplayRotate:"):
+			self.type = self.RADIODISPLAYROTATE
+			self._radioDisplayReference = None
+			self._radioDisplayStarted = 0.0
+			self._radioDisplayFields = self.parseRadioDisplayFields(type.partition(":")[2])
 		textTokens = [name for name, value in self.TYPE_MAP.items() if value in (46, 47, 48, 49, 50, 51, 52, 53, 57, 58, 65, 66)]
 		self.dabTemplatePattern = re.compile(r"\b(?:" + "|".join(re.escape(token) for token in sorted(textTokens, key=len, reverse=True)) + r")\b")
 		self.isDABTemplate = bool(self.dabTemplatePattern.search(type))
@@ -1781,7 +1786,7 @@ class GlamourBase(Poll, Converter, object):
 
 			def tag(field):
 				value = info.getInfoString(field)
-				return fixMojibake(" ".join((value or "").split()))
+				return " ".join(fixMojibake(value or "").split())
 
 			title = tag(iServiceInformation.sTagTitle)
 			artist = tag(iServiceInformation.sTagArtist)
@@ -1896,8 +1901,8 @@ class GlamourBase(Poll, Converter, object):
 				return ""
 			ref = info.getInfoString(iServiceInformation.sServiceref) or ""
 			if url:
-				title = fixMojibake(" ".join((info.getInfoString(iServiceInformation.sTagTitle) or "").split()))
-				artist = fixMojibake(" ".join((info.getInfoString(iServiceInformation.sTagArtist) or "").split()))
+				title = " ".join(fixMojibake(info.getInfoString(iServiceInformation.sTagTitle) or "").split())
+				artist = " ".join(fixMojibake(info.getInfoString(iServiceInformation.sTagArtist) or "").split())
 				if not title and not artist:
 					title = icyMetadata(url)[0]
 				elif title and artist and not re.search(r"\s[-\u2013\u2014]\s", title):
@@ -1927,8 +1932,59 @@ class GlamourBase(Poll, Converter, object):
 		except (AttributeError, TypeError, ValueError, RuntimeError):
 			return ""
 
+	@staticmethod
+	def parseRadioDisplayFields(options):
+		defaults = {"name": 4, "radiotextorevent": 12, "rtptextoreventdescription": 12}
+		fields = []
+		for option in options.replace("|", ",").split(","):
+			name, _, duration = option.strip().partition("@")
+			name = name.strip().casefold()
+			if name == "radiotext":  # Compatibility with the initial parameter syntax.
+				name = "radiotextorevent"
+			if name in defaults:
+				duration = duration.strip()
+				seconds = int(duration) if re.fullmatch(r"[1-9][0-9]{0,2}", duration) else defaults[name]
+				fields.append((name, seconds))
+		return fields or [("name", defaults["name"]), ("radiotextorevent", defaults["radiotextorevent"])]
+
+	def radioDisplayRotate(self):
+		service = self.source.service
+		info = service.info() if service is not None else None
+		if info is None:
+			self._radioDisplayReference = None
+			return ""
+
+		station = (info.getName() or "").replace("\x86", "").replace("\x87", "").strip()
+		reference = info.getInfoString(iServiceInformation.sServiceref) or station
+		now = monotonic()
+		if reference != self._radioDisplayReference:
+			self._radioDisplayReference = reference
+			self._radioDisplayStarted = now
+
+		values = {"name": station}
+		entries = []
+		seen = set()
+		for field, seconds in self._radioDisplayFields:
+			if field not in values:
+				text = self.radioTextData(description=field == "rtptextoreventdescription")[0]
+				values[field] = text.strip()
+			text = values[field]
+			if text and text not in seen:
+				entries.append((text, seconds))
+				seen.add(text)
+		if not entries:
+			return station
+		offset = (now - self._radioDisplayStarted) % sum(seconds for _, seconds in entries)
+		for text, seconds in entries:
+			if offset < seconds:
+				return text
+			offset -= seconds
+		return entries[-1][0]
+
 	@cached
 	def getText(self):
+		if self.type == self.RADIODISPLAYROTATE:
+			return self.radioDisplayRotate()
 		if self.type == self.DABSLIDE:
 			try:
 				service = self.source.service
@@ -2210,6 +2266,14 @@ class GlamourBase(Poll, Converter, object):
 	boolean = property(_booleanProperty)
 
 	def changed(self, what):
+		if self.type == self.RADIODISPLAYROTATE:
+			if what[0] == self.CHANGED_CLEAR or (what[0] == self.CHANGED_SPECIFIC and what[1] in (iPlayableService.evStart, iPlayableService.evEnd)):
+				self._radioDisplayReference = None
+			text = "" if what[0] == self.CHANGED_CLEAR else self.radioDisplayRotate()
+			if text != self._lastRadioText:
+				self._lastRadioText = text
+				Converter.changed(self, what)
+			return
 		if self.isDABTemplate or self.type in (self.FREQINFO, self.ORBITAL, self.RESCODEC, self.PIDINFODEC, self.PIDINFOHEX, self.PIDINFODECHEX, self.HDRINFO, self.VIDEOCODEC, self.FPS, self.VIDEOSIZE, self.STREAMURL, self.STREAMTYPE):
 			if what[0] == self.CHANGED_CLEAR:
 				self._lastDisplayText = None

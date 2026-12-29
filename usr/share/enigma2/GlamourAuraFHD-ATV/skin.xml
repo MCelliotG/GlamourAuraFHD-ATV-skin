@@ -1625,10 +1625,16 @@ if not self["videofps"].text:
   </screen>
   <!-- 07. Movie Context -->
   <screen name="MovieContextMenu" position="0,0" size="1920,1080" title="Movielist menu" flags="wfNoBorder" backgroundColor="transparent">
-    <panel name="ScreenElements1" />
-    <ePixmap pixmap="GACommon/images/movie.png" position="255,315" size="400,400" transparent="1" alphatest="on" zPosition="5" />
-    <widget name="menu" font="Regular;30" position="810,125" size="930,800" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/listsel930.png" alphatest="off" zPosition="5" />
-  </screen>
+  <panel name="ScreenElements4" />
+  <ePixmap pixmap="GACommon/images/movie.png" position="255,315" size="400,400" transparent="1" alphatest="on" zPosition="5" />
+  <widget name="menu" font="Regular;30" position="810,75" size="930,850" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/listsel930.png" alphatest="off" zPosition="5" />
+</screen>
+  <screen name="MovieSelectionContextMenu" position="0,0" size="1920,1080" title="Movielist menu" flags="wfNoBorder" backgroundColor="transparent">
+  <panel name="ScreenElements4" />
+  <ePixmap pixmap="GACommon/images/movie.png" position="255,315" size="400,400" transparent="1" alphatest="on" zPosition="5" />
+  <widget name="menu" font="Regular;30" position="810,75" size="930,750" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/listsel930.png" alphatest="off" zPosition="5" />
+  <panel name="FullKeysM" />
+</screen>
   <!-- 08. Directory Browser -->
   <screen name="DirectoryBrowser" position="0,0" size="1920,1080" title="Directorybrowser" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />

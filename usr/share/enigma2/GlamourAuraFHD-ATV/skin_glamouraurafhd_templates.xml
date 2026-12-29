@@ -4328,11 +4328,12 @@
   </screen>
   <!-- 11-6 MOVIESELECTION LAYOUT  -->
   <screen name="MovieSLayout" flags="wfNoBorder">
-    <widget source="Title" render="Label" position="665,35" size="875,95" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" />
+    <widget source="Title" render="Label" position="665,35" size="875,95" font="Regular; 34" backgroundColor="background20" halign="left" transparent="1" foregroundColor="accent1" zPosition="3" valign="bottom" />
     <widget name="list" position="665,135" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" size="1200,720" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/moviesel.png" zPosition="5" />
     <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 32" valign="center" backgroundColor="background20" transparent="1" halign="right" foregroundColor="secondary" zPosition="5" />
     <widget name="waitingtext" position="665,135" size="1200,720" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
-    <widget name="chosenletter" position="1545,35" size="105,95" font="RegularB; 45" halign="center" valign="top" transparent="1" zPosition="7" backgroundColor="background20" foregroundColor="secondary" />
+    <widget name="chosenletter" position="1545,35" size="105,95" font="RegularB; 45" halign="center" valign="bottom" transparent="1" zPosition="7" backgroundColor="background20" foregroundColor="secondary" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="1660,35" size="205,90" font="RegularB;25" halign="right" valign="bottom" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="5" />
   </screen>
   <!-- 11-7 MOVIESELECTION INFOS -->
   <screen name="MovieSInfo" flags="wfNoBorder">
@@ -4995,5 +4996,10 @@
     <widget source="ServiceEvent" render="GlamPosters" nexts="5" usedImage="poster" position="1680,685" size="187,280" zPosition="10" transparent="1" />
     <widget source="ServiceEvent" render="GlamPosters" nexts="5" usedText="{source}: {rating}/10" position="1680,685" size="187,30" font="Numbers; 28" foregroundColor="amarillo" backgroundColor="background90" alphaBlend="1" halign="center" valign="center" zPosition="20" />
     <widget source="ServiceEvent" render="GlamPosters" nexts="5" usedImage="rating" position="1680,945" size="187,19" alphatest="blend" transparent="1" zPosition="20" />
+  </screen>
+  <screen name="ChannelSelectionRadioSummary" position="0,0" size="132,64">
+    <widget source="session.CurrentService" render="RollerCharLCD" position="0,0" size="132,20" font="Regular;18" noWrap="1">
+      <convert type="GlamourBase">RadioDisplayRotate:Name@5,RadioTextOrEvent@20</convert>
+    </widget>
   </screen>
 </skin>

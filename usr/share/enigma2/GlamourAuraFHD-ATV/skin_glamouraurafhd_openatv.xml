@@ -20,6 +20,30 @@
     <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_menu_medium.png" position="765,905" size="90,45" alphatest="blend" zPosition="4" transparent="1" />
     <panel name="FullKeys2" />
   </screen>
+  <!-- Movie library -->
+  <screen name="MovieLibrarySelection" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MainBackgroundClock" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/movieselectionaura.png" position="0,0" size="645,1080" zPosition="-11" alphatest="off" transparent="1" />
+    <panel name="MovieSLayout" />
+    <widget source="MovieTitle" render="Label" position="50,80" size="580,90" font="RegularB;36" halign="center" valign="center" foregroundColor="black" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieBackdrop" render="Pixmap" position="50,185" size="580,325" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MovieDetails" render="Label" position="50,510" size="580,70" font="RegularB;27" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieLibrarySelection.1" position="50,580" size="580,305" font="Regular;30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="status" render="Label" position="665,855" size="1200,45" font="Regular;28" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_info_medium.png" position="665,905" size="90,45" alphatest="blend" zPosition="4" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_menu_medium.png" position="765,905" size="90,45" alphatest="blend" zPosition="4" transparent="1" />
+    <panel name="FullKeys2" />
+  </screen>
+  <!-- Movie and file information -->
+  <screen name="MovieDetails" position="0,0" size="1920,1080" title="Movie Details" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MainBackgroundClock" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/movieselectionaura.png" position="0,0" size="645,1080" zPosition="-11" alphatest="off" transparent="1" />
+    <widget source="MovieTitle" render="Label" position="50,80" size="580,90" font="RegularB;36" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" transparent="1" zPosition="7" />
+    <widget source="MoviePoster" render="Pixmap" position="100,185" size="465,700" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="pageTitle" render="Label" position="665,35" size="1200,90" font="RegularB; 33" valign="bottom" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="details" position="665,135" size="1200,790" font="Regular;32" foregroundColor="white" backgroundColor="background20" transparent="1" scrollbarMode="showOnDemand" zPosition="7" valign="top" />
+    <panel name="FullKeys2" />
+  </screen>
   <screen name="mySmallChannelSelection" title="my Small Channel Selection" backgroundColor="transparent" flags="wfNoBorder" position="center,center" size="1920,1080">
     <panel name="EventViewScreen" />
     <ePixmap position="135,315" size="400,400" pixmap="GACommon/images/channelselection.png" alphatest="blend" transparent="1" zPosition="5" />
@@ -1223,6 +1247,18 @@
   <screen name="setup_harddisk" position="0,0" size="1920,1080" title="Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/hddsetup.png" alphatest="on" transparent="1" zPosition="5" />
+    <panel name="SetupCommon" />
+  </screen>
+  <screen name="setup_Picon" position="0,0" size="1920,1080" title="Picon Settings" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="ScreenElements2" />
+    <panel name="SetupCommon" />
+  </screen>
+  <screen name="setup_NetworkMounts" position="0,0" size="1920,1080" title="Network Mount Settings" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="ScreenElements2" />
+    <panel name="SetupCommon" />
+  </screen>
+  <screen name="setup_NetworkCredentials" position="0,0" size="1920,1080" title="Network Credentials" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="ScreenElements2" />
     <panel name="SetupCommon" />
   </screen>
   <screen name="TimeshiftSettings" position="0,0" size="1920,1080" title="Setup" flags="wfNoBorder" backgroundColor="transparent">

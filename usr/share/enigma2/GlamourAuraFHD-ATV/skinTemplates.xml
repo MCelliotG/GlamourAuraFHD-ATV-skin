@@ -470,4 +470,14 @@
       </panel>
     </mode>
   </template>
+  <template component="movieList" name="tiles" orientation="grid" resolution="1920,1080" fonts="RegularB;29,Regular;23">
+    <mode name="default" itemWidth="390" itemHeight="170">
+      <rectangle position="0,0" size="390,170" cornerRadius="10" borderWidth="1" borderColor="white" borderColorSelected="accentlight" backgroundColor="background20" />
+      <text index="Kind" position="15,5" size="360,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="accentlight" />
+      <text index="Title" position="15,30" size="360,75" font="0" verticalAlignment="center" horizontalAlignment="left" wrap="wrap" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="15,105" size="360,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" />
+      <text index="Date" position="15,130" size="235,30" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" />
+      <progress index="Progress" position="265,135" size="110,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
 </templates>
