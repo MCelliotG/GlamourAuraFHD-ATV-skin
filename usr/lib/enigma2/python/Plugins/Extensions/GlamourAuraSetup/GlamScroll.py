@@ -190,7 +190,11 @@ def load():
 		settings = data.get("settings") or {}
 	except (IOError, OSError, ValueError, AttributeError):
 		settings = {}
-	return {"general": dict(GENERAL, **(settings.get("general") or {})), "items": dict(settings.get("items") or {})}
+	items = dict(settings.get("items") or {})
+	height = settings.get("height") or 1080
+	if height != GlamSkinMaker.SIZE[1]:  # they were made in another resolution: pixels per second
+		items = dict((k, dict(v, speed=max(1, min(1000, int(v["speed"] * GlamSkinMaker.SIZE[1] / float(height) + .5)))) if "speed" in v else v) for k, v in items.items())
+	return {"general": dict(GENERAL, **(settings.get("general") or {})), "items": items}
 
 
 def save(settings, entries=None):
@@ -208,7 +212,7 @@ def save(settings, entries=None):
 		new = effective(entry, settings)
 		if new != entry["options"]:
 			options[entry["key"]] = {"skin": entry["options"], "user": new}
-	data = {"version": 1, "settings": {"general": settings.get("general") or dict(GENERAL), "items": settings.get("items") or {}}, "options": options}
+	data = {"version": 1, "settings": {"general": settings.get("general") or dict(GENERAL), "items": settings.get("items") or {}, "height": GlamSkinMaker.SIZE[1]}, "options": options}
 	tmp = SETTINGS_FILE + ".tmp"
 	with open(tmp, "w") as fd:
 		json.dump(data, fd, indent=1, sort_keys=True)

@@ -846,6 +846,18 @@ msgstr "Créé : %s"
 msgid "Master version: %s"
 msgstr "Version du skin principal : %s"
 
+msgid "WQHD needs OpenGL ES (GLES): OSD Settings, OSD renderer."
+msgstr "WQHD nécessite OpenGL ES (GLES) : réglages OSD, OSD renderer."
+
+msgid "python3-pillow is missing.\nInstall it with: opkg install python3-pillow"
+msgstr "python3-pillow manque.\nInstallez-le avec : opkg install python3-pillow"
+
+msgid "Not enough space: %d MB needed (%d MB of them stay free), %d MB free."
+msgstr "Espace insuffisant : %d Mo nécessaires (dont %d Mo restent libres), %d Mo libres."
+
+msgid "The WQHD files were not found, neither on the receiver (/tmp or the disk) nor on GitHub."
+msgstr "Les fichiers WQHD sont introuvables, ni sur le récepteur (/tmp ou le disque) ni sur GitHub."
+
 msgid "Restart the GUI now so that the changes are shown?"
 msgstr "Redémarrer l'interface maintenant pour afficher les modifications ?"
 
@@ -866,6 +878,9 @@ msgstr "Recréer"
 
 msgid "New variant"
 msgstr "Nouvelle variante"
+
+msgid "Make"
+msgstr "Créer"
 
 msgid "Edit"
 msgstr "Modifier"
@@ -900,8 +915,17 @@ msgstr "principal"
 msgid "(outdated)"
 msgstr "(périmé)"
 
+msgid "(not made yet)"
+msgstr "(pas encore créé)"
+
 msgid "Settings for every GlamourAura skin"
 msgstr "Réglages pour tous les skins GlamourAura"
+
+msgid "Resolution"
+msgstr "Résolution"
+
+msgid "Selection style"
+msgstr "Style de sélection"
 
 msgid "Text scrolling"
 msgstr "Défilement du texte"
@@ -933,6 +957,12 @@ msgstr "Appuyez sur OK ou VERT pour le modifier."
 msgid "The master is not edited: press BLUE for a new variant of it."
 msgstr "Le skin principal ne se modifie pas : appuyez sur BLEU pour en faire une nouvelle variante."
 
+msgid "Made only in another resolution up to now."
+msgstr "N'existe que dans une autre résolution."
+
+msgid "GREEN: make it here too."
+msgstr "VERT : le créer ici aussi."
+
 msgid "the master skin has a new version"
 msgstr "le skin principal a une nouvelle version"
 
@@ -951,11 +981,23 @@ msgstr "JAUNE : recréer. MENU : les %d obsolètes ensemble."
 msgid "YELLOW: rebuild it."
 msgstr "JAUNE : recréer."
 
-msgid "How the long texts of every GlamourAura skin scroll: speeds, delays, repeats, ellipsis; for all of them or place by place."
-msgstr "Comment défilent les longs textes de tous les skins GlamourAura : vitesses, délais, répétitions, points de suspension ; pour tous ou emplacement par emplacement."
+msgid "The size in which the skin is drawn: WQHD, FHD or HD. The active theme changes together with its colours and settings."
+msgstr "La résolution du skin : WQHD, FHD ou HD. Le thème actif change avec ses couleurs et ses réglages."
+
+msgid "Now: %s"
+msgstr "Actuellement : %s"
+
+msgid "Free space: %d MB"
+msgstr "Espace libre : %d Mo"
+
+msgid "How the selected row or tile of the lists looks in every GlamourAura skin: the pictures of the skin, or a gradient with your own colours."
+msgstr "L'apparence de la ligne ou de la tuile sélectionnée dans chaque skin GlamourAura : les images du skin ou un dégradé avec vos couleurs."
 
 msgid "Needs a newer GlamourAura skin."
 msgstr "Nécessite une version plus récente du skin GlamourAura."
+
+msgid "How the long texts of every GlamourAura skin scroll: speeds, delays, repeats, ellipsis; for all of them or place by place."
+msgstr "Comment défilent les longs textes de tous les skins GlamourAura : vitesses, délais, répétitions, points de suspension ; pour tous ou emplacement par emplacement."
 
 msgid "Now: as in the skin."
 msgstr "Actuellement : comme dans le skin."
@@ -1005,20 +1047,53 @@ msgstr "pngquant manque : les images 8 bits seront de moindre qualité."
 msgid "The master skin %s (with the neutral colour names) is needed to make variants."
 msgstr "Le skin principal %s (avec les noms de couleurs neutres) est nécessaire pour créer des variantes."
 
-msgid "python3-pillow is missing.\nInstall it with: opkg install python3-pillow"
-msgstr "python3-pillow manque.\nInstallez-le avec : opkg install python3-pillow"
+msgid "The installed GlamourAura skin does not have these settings yet: please update it."
+msgstr "Le skin GlamourAura installé n'a pas encore ces réglages : veuillez le mettre à jour."
 
 msgid "The installed GlamourAura skin does not have the text scrolling settings yet: please update it."
 msgstr "Le skin GlamourAura installé n'a pas encore les réglages de défilement : veuillez le mettre à jour."
-
-msgid "The installed GlamourAura skin does not have these settings yet: please update it."
-msgstr "Le skin GlamourAura installé n'a pas encore ces réglages : veuillez le mettre à jour."
 
 msgid "OAWeather is not installed.\nInstall it with: opkg install enigma2-plugin-extensions-oaweather"
 msgstr "OAWeather n'est pas installé.\nInstallez-le avec : opkg install enigma2-plugin-extensions-oaweather"
 
 msgid "OAWeather could not be opened: %s"
 msgstr "Impossible d'ouvrir OAWeather : %s"
+
+msgid "not possible now"
+msgstr "impossible pour l'instant"
+
+msgid "%d MB needed, %d MB free"
+msgstr "%d Mo nécessaires, %d Mo libres"
+
+msgid "ready"
+msgstr "prêt"
+
+msgid "Get the WQHD files again (new version)"
+msgstr "Reprendre les fichiers WQHD (nouvelle version)"
+
+msgid "Delete the files of %s"
+msgstr "Supprimer les fichiers %s"
+
+msgid "Delete the files of %s?"
+msgstr "Supprimer les fichiers %s ?"
+
+msgid "These variants go with them: %s"
+msgstr "Ces variantes partent avec eux : %s"
+
+msgid "%s has to be prepared."
+msgstr "%s doit être préparé."
+
+msgid "Space needed: %d MB, free: %d MB."
+msgstr "Espace nécessaire : %d Mo, libre : %d Mo."
+
+msgid "From the file %s"
+msgstr "Depuis le fichier %s"
+
+msgid "Download from GitHub: about %d MB."
+msgstr "Téléchargement depuis GitHub : environ %d Mo."
+
+msgid "Start now? (the receiver stays usable)"
+msgstr "Commencer maintenant ? (le récepteur reste utilisable)"
 
 msgid "Activate %s now?"
 msgstr "Activer %s maintenant ?"
@@ -1043,6 +1118,12 @@ msgstr "Recréation complète de %s : toutes les images"
 
 msgid "Make the preset %s as it is"
 msgstr "Créer le préréglage %s tel quel"
+
+msgid "%s is the active skin. Restart the GUI now to see the changes?"
+msgstr "%s est le skin actif. Redémarrer l'interface maintenant pour voir les changements ?"
+
+msgid "%s is ready. Activate it and restart the GUI now?"
+msgstr "%s est prêt. L'activer et redémarrer l'interface maintenant ?"
 
 msgid "OAWeather is not installed."
 msgstr "OAWeather n'est pas installé."
@@ -1116,14 +1197,128 @@ msgstr "OK : tous les textes défilants du skin avec leurs réglages ; les vôtr
 msgid "Sample: %s"
 msgstr "Exemple : %s"
 
-msgid "Now: %s"
-msgstr "Maintenant : %s"
-
 msgid "In the skin: %s"
 msgstr "Dans le skin : %s"
 
 msgid "Every text scrolls again as in the skin. Go on?"
 msgstr "Tous les textes défileront de nouveau comme dans le skin. Continuer ?"
+
+msgid "Aura (pictures of the skin)"
+msgstr "Aura (images du skin)"
+
+msgid "Gradient"
+msgstr "Dégradé"
+
+msgid "The colours of each skin"
+msgstr "Les couleurs de chaque skin"
+
+msgid "Ocean"
+msgstr "Océan"
+
+msgid "Sunset"
+msgstr "Coucher de soleil"
+
+msgid "Forest"
+msgstr "Forêt"
+
+msgid "Berry"
+msgstr "Baies"
+
+msgid "Ember"
+msgstr "Braise"
+
+msgid "My own colours"
+msgstr "Mes couleurs"
+
+msgid "light in the middle"
+msgstr "lumière au milieu"
+
+msgid "from left to right"
+msgstr "de gauche à droite"
+
+msgid "light at the top"
+msgstr "lumière en haut"
+
+msgid "light at the top and the bottom"
+msgstr "lumière en haut et en bas"
+
+msgid "square"
+msgstr "droits"
+
+msgid "round"
+msgstr "arrondis"
+
+msgid "very round"
+msgstr "très arrondis"
+
+msgid "For every GlamourAura skin, the master and all variants."
+msgstr "Pour tous les skins GlamourAura, le principal et toutes les variantes."
+
+msgid "Defaults"
+msgstr "Par défaut"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Aura: the glow of the skin, in the colours of each variant. Gradient: drawn with the settings below."
+msgstr "Aura : la lueur du skin, aux couleurs de chaque variante. Dégradé : dessiné avec les réglages ci-dessous."
+
+msgid "Colours"
+msgstr "Couleurs"
+
+msgid "Ready colours, or three of your own."
+msgstr "Couleurs prêtes, ou trois à vous."
+
+msgid "Colour %d"
+msgstr "Couleur %d"
+
+msgid "LEFT / RIGHT: the shades of the family. OK: the swatch book."
+msgstr "GAUCHE / DROITE : les nuances de la famille. OK : le nuancier."
+
+msgid "Light"
+msgstr "Lumière"
+
+msgid "Where the bar is bright."
+msgstr "L'endroit où la barre est lumineuse."
+
+msgid "Brightness"
+msgstr "Luminosité"
+
+msgid "Lower values keep the text easier to read."
+msgstr "Des valeurs plus basses gardent le texte plus lisible."
+
+msgid "Opacity"
+msgstr "Opacité"
+
+msgid "Lower values let the picture behind show through."
+msgstr "Des valeurs plus basses laissent voir l'image derrière."
+
+msgid "Thin lines at the edges"
+msgstr "Lignes fines aux bords"
+
+msgid "A bright line above and below; with round corners all round."
+msgstr "Une ligne lumineuse en haut et en bas ; tout autour avec des coins arrondis."
+
+msgid "Corners"
+msgstr "Coins"
+
+msgid "The tiles of the movie list keep their own frame."
+msgstr "Les tuiles de la liste des films gardent leur cadre."
+
+msgid "The selected row of a list"
+msgstr "La ligne sélectionnée d'une liste"
+
+msgid "Selected tile"
+msgstr "Tuile sélectionnée"
+
+msgid "Sample: a row, a high row and a tile, on %s"
+msgstr "Exemple : une ligne, une ligne haute et une tuile, sur %s"
+
+msgid "Preview failed: %s"
+msgstr "Échec de l'aperçu : %s"
+
+msgid "Another skin is being made now. Try again when it is ready."
+msgstr "Un autre skin est en cours de création. Réessayez quand il sera prêt."
 
 msgid "shown"
 msgstr "affiché"
@@ -1137,17 +1332,8 @@ msgstr "Halo des aiguilles de l'horloge"
 msgid "The light round the hands of the analogue clock. Their pictures are made again for every skin; it takes a little while."
 msgstr "La lumière autour des aiguilles de l'horloge analogique. Leurs images sont recréées pour chaque skin ; cela prend un peu de temps."
 
-msgid "For every GlamourAura skin, the master and all variants."
-msgstr "Pour tous les skins GlamourAura, le principal et toutes les variantes."
-
-msgid "Defaults"
-msgstr "Par défaut"
-
 msgid "(no preview picture yet)"
 msgstr "(pas encore d'image d'aperçu)"
-
-msgid "Another skin is being made now. Try again when it is ready."
-msgstr "Un autre skin est en cours de création. Réessayez quand il sera prêt."
 
 msgid "All off"
 msgstr "Tout désactiver"
@@ -1220,9 +1406,6 @@ msgstr "Teinte"
 
 msgid "Saturation"
 msgstr "Saturation"
-
-msgid "Brightness"
-msgstr "Luminosité"
 
 msgid "LEFT / RIGHT change the value.\nYellow: type a hex colour (rrggbb).\nBlue: the swatch book."
 msgstr "GAUCHE / DROITE : changer la valeur.\nJaune : saisir une couleur hex (rrggbb).\nBleu : le nuancier."
@@ -1331,9 +1514,6 @@ msgstr "Couleurs du dégradé"
 
 msgid "From 1 to 5 colours; the pictures go from the first to the last."
 msgstr "De 1 à 5 couleurs ; les images vont de la première à la dernière."
-
-msgid "Colour %d"
-msgstr "Couleur %d"
 
 msgid "LEFT / RIGHT: palette, OK: colour picker, Yellow: type a hex colour."
 msgstr "GAUCHE / DROITE : palette, OK : sélecteur de couleur, Jaune : saisir une couleur hex."
@@ -1479,9 +1659,6 @@ msgstr "%d gardent leur couleur (blue, red ... dans le nom)"
 msgid "Preview of a few pictures (%s s). On a kind of picture it shows only its pictures."
 msgstr "Aperçu de quelques images (%s s). Sur un type d'image, il ne montre que ses images."
 
-msgid "Preview failed: %s"
-msgstr "Échec de l'aperçu : %s"
-
 msgid "Recolouring the pictures"
 msgstr "Recoloration des images"
 
@@ -1490,6 +1667,18 @@ msgstr "Images 8 bits (pngquant)"
 
 msgid "Turning the hands of the clock"
 msgstr "Création des aiguilles"
+
+msgid "Painting the selections"
+msgstr "Peinture des sélections"
+
+msgid "Pictures in the new size"
+msgstr "Images dans la nouvelle résolution"
+
+msgid "Downloading from GitHub"
+msgstr "Téléchargement depuis GitHub"
+
+msgid "Unpacking"
+msgstr "Décompression"
 
 msgid "Finishing"
 msgstr "Finalisation"
@@ -1512,6 +1701,12 @@ msgstr "Terminé, avec des problèmes."
 msgid "Done."
 msgstr "Terminé."
 
+msgid "GlamourAura: %s is ready. Open GlamourAura Setup to activate it."
+msgstr "GlamourAura : %s est prêt. Ouvrez GlamourAura Setup pour l'activer."
+
+msgid "GlamourAura: the new selections are ready. Open GlamourAura Setup to see them."
+msgstr "GlamourAura : les nouvelles sélections sont prêtes. Ouvrez GlamourAura Setup pour les voir."
+
 msgid "GlamourAura: the hands of the clock are ready. Open GlamourAura Setup to see them."
 msgstr "GlamourAura : les aiguilles de l'horloge sont prêtes. Ouvrez GlamourAura Setup pour les appliquer."
 
@@ -1532,9 +1727,6 @@ msgstr "%s est le skin actif. Redémarrer l'interface maintenant pour voir les n
 
 msgid "%s is ready. Activate it now?"
 msgstr "%s est prêt. L'activer maintenant ?"
-
-msgid "%s is ready. Activate it and restart the GUI now?"
-msgstr "%s est prêt. L'activer et redémarrer l'interface maintenant ?"
 
 msgid "Hands of the analogue clock"
 msgstr "Aiguilles de l'horloge analogique"

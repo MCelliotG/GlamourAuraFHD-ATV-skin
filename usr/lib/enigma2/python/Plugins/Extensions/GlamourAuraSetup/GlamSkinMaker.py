@@ -14,18 +14,45 @@ import time
 from GlamPresets import ACCENTS, PRESETS, TEMPLATE_HEX
 
 ENIGMA = os.environ.get("GLAM_ENIGMA", "/usr/share/enigma2")  # GLAM_ENIGMA: tests on a PC
-MASTER = "GlamourAuraFHD-ATV"  # becomes "GlamourAura" when the master is renamed
-MASTER_KEY = "glamouraurafhd"  # the part of the master's file names (skin_glamouraurafhd_*.xml)
-MASTER_TITLE = "Glamour Aura FHD"
+# the same skin in three sizes; the key is the part of the file names (skin_glamouraurafhd_*.xml), the suffix that of the variants' folders
+RESOLUTIONS = {
+	"fhd": {"master": "GlamourAuraFHD-ATV", "common": "GACommon", "key": "glamouraurafhd", "title": "Glamour Aura FHD", "suffix": "", "size": (1920, 1080)},
+	"wqhd": {"master": "GlamourAuraWQHD", "common": "GACommonWQHD", "key": "glamouraurawqhd", "title": "Glamour Aura WQHD", "suffix": "WQHD", "size": (2560, 1440)},
+	"hd": {"master": "GlamourAuraHD", "common": "GACommonHD", "key": "glamouraurahd", "title": "Glamour Aura HD", "suffix": "HD", "size": (1280, 720)},
+}
 USER_PARTS = ("mySkin", "mySkin_off")  # the screens chosen in the skin's setup (AtileHD)
 
 
-def variantDir(name):
-	return "GlamourAura" + name
+def useResolution(name):
+	"""everything of the plugin works with the master and the variants of one resolution. The processes it starts get it with the environment"""
+	global RESOLUTION, MASTER, MASTER_KEY, MASTER_TITLE, COMMON, SUFFIX, SIZE
+	RESOLUTION = name if name in RESOLUTIONS else "fhd"
+	r = RESOLUTIONS[RESOLUTION]
+	MASTER, MASTER_KEY, MASTER_TITLE, COMMON, SUFFIX, SIZE = r["master"], r["key"], r["title"], r["common"], r["suffix"], r["size"]
+	os.environ["GLAM_RESOLUTION"] = RESOLUTION
 
 
-def masterColors(enigma=ENIGMA, master=MASTER):
+useResolution(os.environ.get("GLAM_RESOLUTION", "fhd"))
+
+
+def resolutionOf(folder, enigma=ENIGMA):
+	"""the resolution of a GlamourAura skin, None for any other skin"""
+	for name, r in RESOLUTIONS.items():
+		if folder == r["master"]:
+			return name
+	if not (folder or "").startswith("GlamourAura"):
+		return None
+	recipe = readRecipe(folder, enigma)
+	return recipe.get("resolution", "fhd") if isinstance(recipe, dict) else None
+
+
+def variantDir(name, resolution=None):
+	return "GlamourAura" + name + (SUFFIX if resolution is None else RESOLUTIONS[resolution]["suffix"])
+
+
+def masterColors(enigma=ENIGMA, master=None):
 	"""name -> value of every colour the master skin.xml defines"""
+	master = master or MASTER
 	with open(os.path.join(enigma, master, "skin.xml"), "rb") as fd:
 		text = fd.read().decode("utf-8", "replace")
 	return dict(re.findall(r'<color name="([^"]+)" value="([^"]+)"', text))
@@ -45,6 +72,12 @@ def colorFor(name, value, master):
 
 def masterVersion():
 	"""the version of the installed master package, to know when a variant is out of date"""
+	if RESOLUTION == "wqhd":  # it comes on its own (GlamRes)
+		try:
+			with open(os.path.join(ENIGMA, MASTER, "glamres.json")) as fd:
+				return str(json.load(fd).get("version", ""))
+		except (IOError, OSError, ValueError, AttributeError):
+			return ""
 	info = os.environ.get("GLAM_OPKG", "/usr/lib/opkg/info")
 	try:
 		for f in os.listdir(info):
@@ -67,8 +100,9 @@ def _colorValue(value):
 	return value
 
 
-def convertXml(text, name, colors, master=MASTER, fonts=None):
+def convertXml(text, name, colors, master=None, fonts=None):
 	"""master XML -> variant XML: paths, file names, title, colour values, the template hex and the chosen fonts"""
+	master = master or MASTER
 	folder = variantDir(name)
 	text = text.replace(master + "/", folder + "/").replace('"' + master + '"', '"' + folder + '"')
 	text = text.replace(MASTER_KEY, "glamouraura" + name.lower())
@@ -117,10 +151,11 @@ def _copyUserChoices(src, dst, name):
 						fd.write(convertXml(data, name, {}).encode("utf-8"))
 
 
-def makeVariant(name, preset, enigma=ENIGMA, master=MASTER, progress=None, workers=None, full=False):
+def makeVariant(name, preset, enigma=ENIGMA, master=None, progress=None, workers=None, full=False):
 	"""name: e.g. "Mango"; preset: a PRESETS entry (or a user's own one). Returns the stats.
 	The pictures of the old variant that would come out the same are kept, unless full."""
 	started = time.time()
+	master = master or MASTER
 	src = os.path.join(enigma, master)
 	if not os.path.isfile(os.path.join(src, "skin.xml")):
 		raise IOError("the master skin is not there: %s" % src)
@@ -149,7 +184,7 @@ def makeVariant(name, preset, enigma=ENIGMA, master=MASTER, progress=None, worke
 			dirs[:] = []
 			continue
 		for f in files:
-			if f.lower().endswith(".png") or f in USER_PARTS or f.startswith("skin_user") or f in ("colorizer.json", "colorizer_png.json"):
+			if f.lower().endswith(".png") or f in USER_PARTS or f.startswith("skin_user") or f in ("colorizer.json", "colorizer_png.json", "style.json", "glamres.json"):
 				continue
 			s = os.path.join(root, f)
 			d = os.path.join(work, rel, f.replace(MASTER_KEY, "glamouraura" + name.lower()))
@@ -179,9 +214,17 @@ def makeVariant(name, preset, enigma=ENIGMA, master=MASTER, progress=None, worke
 					shutil.copy2(s, d)
 					stats["copied"] += 1
 
+	import GlamSelect
+	if GlamSelect.supported(work):  # the selections, from their two sources in the colours of this variant, in the chosen style
+		base = os.path.join(work, "selections")
+		for f in os.listdir(os.path.join(src, "selections")):  # the size of each one comes from the master's
+			if f.lower().endswith(".png") and not os.path.isfile(os.path.join(base, f)):
+				shutil.copy2(os.path.join(src, "selections", f), os.path.join(base, f))
+		stats["selections"] = GlamSelect.make(work, GlamSelect.load(), lambda done, total: progress and progress("selection", done, total))
+
 	_copyUserChoices(src, work, name)
 
-	recipe = {"name": name, "master": master, "masterVersion": masterVersion(), "masterXml": masterXmlPrint(enigma, master), "masterPng": masterPngPrint(enigma, master), "made": time.strftime("%Y-%m-%d %H:%M"),
+	recipe = {"name": name, "resolution": RESOLUTION, "master": master, "masterVersion": masterVersion(), "masterXml": masterXmlPrint(enigma, master), "masterPng": masterPngPrint(enigma, master), "made": time.strftime("%Y-%m-%d %H:%M"),
 		"colors": colors, "gradient": preset.get("gradient"), "paint": preset.get("paint", "hue"),
 		"brightness": preset.get("brightness", 1.0), "direction": preset.get("direction", "horizontal"), "roles": preset.get("roles"), "own": preset.get("own", []),
 		"keep": preset.get("keep"), "fit": preset.get("fit"), "preset": preset.get("preset"),
@@ -261,7 +304,7 @@ NAME_OK = re.compile(r"^[A-Za-z][A-Za-z0-9]{0,23}$")
 
 def validName(name):
 	"""a variant's name: letters and digits, starting with a letter (it becomes a folder and part of file names)"""
-	return bool(NAME_OK.match(name or "")) and variantDir(name) != MASTER
+	return bool(NAME_OK.match(name or "")) and not name.upper().endswith("HD")  # GlamourAura...HD, ...WQHD: the other resolutions
 
 
 def readRecipe(folder, enigma=ENIGMA):
@@ -288,16 +331,16 @@ def upgradeDirection(direction):
 _XML_PRINT = {}
 
 
-def masterXmlPrint(enigma=ENIGMA, master=MASTER):
+def masterXmlPrint(enigma=ENIGMA, master=None):
 	"""a fingerprint of the master's XMLs: a variant made from other XMLs is out of date, even when the files were
 	replaced by hand without a new package version"""
 	import hashlib
-	src = os.path.join(enigma, master)
+	src = os.path.join(enigma, master or MASTER)
 	files = []
 	for root, dirs, names in os.walk(src):
-		dirs.sort()
+		dirs[:] = sorted(d for d in dirs if d not in USER_PARTS)  # the choice of the additional screens changes nothing in a variant
 		for f in sorted(names):
-			if f.endswith(".xml") and not f.startswith("skin_user"):
+			if f.endswith(".xml") and not f.startswith("skin_user") and not f.endswith("_selection.xml"):  # that one follows the style of the selections
 				path = os.path.join(root, f)
 				try:
 					st = os.stat(path)
@@ -319,26 +362,27 @@ def masterXmlPrint(enigma=ENIGMA, master=MASTER):
 	return _XML_PRINT[key]
 
 
-def masterPngPrint(enigma=ENIGMA, master=MASTER):
+def masterPngPrint(enigma=ENIGMA, master=None):
 	"""a fingerprint of the names and the sizes of the master's pictures: new or changed ones make a variant out of date"""
 	import hashlib
-	src = os.path.join(enigma, master)
+	src = os.path.join(enigma, master or MASTER)
 	files = []
 	for root, dirs, names in os.walk(src):
 		if os.path.relpath(root, src).replace(os.sep, "/").startswith("clock/hands"):
 			continue  # made from clock/hand_*.png; they follow the glow setting
+		made = os.path.relpath(root, src) == "selections" and os.path.isdir(os.path.join(root, "source"))  # they follow the style: only their names count
 		for f in names:
 			if f.lower().endswith(".png"):
 				path = os.path.join(root, f)
 				try:
-					files.append("%s %d" % (os.path.relpath(path, src), os.path.getsize(path)))
+					files.append("%s %d" % (os.path.relpath(path, src), 0 if made else os.path.getsize(path)))
 				except OSError:
 					pass
 	return hashlib.sha1("\n".join(sorted(files)).encode("utf-8")).hexdigest()[:16]
 
 
 def variants(enigma=ENIGMA):
-	"""every variant made by the colorizer: [{"name", "folder", "recipe", "outdated"}], by name"""
+	"""every variant made by the colorizer in this resolution: [{"name", "folder", "recipe", "outdated"}], by name"""
 	out = []
 	current = masterVersion()
 	xmlPrint = masterXmlPrint(enigma)
@@ -351,7 +395,7 @@ def variants(enigma=ENIGMA):
 		if not folder.startswith("GlamourAura") or folder == MASTER or folder.endswith((".new", ".old")):
 			continue
 		recipe = readRecipe(folder, enigma)
-		if recipe is None or not os.path.isfile(os.path.join(enigma, folder, "skin.xml")):
+		if recipe is None or recipe.get("resolution", "fhd") != RESOLUTION or not os.path.isfile(os.path.join(enigma, folder, "skin.xml")):
 			continue
 		why = None
 		if current and recipe.get("masterVersion", "") != current:
@@ -360,7 +404,25 @@ def variants(enigma=ENIGMA):
 			why = "xml"
 		elif recipe.get("masterPng", pngPrint) != pngPrint:
 			why = "png"
-		out.append({"name": recipe.get("name", folder[len("GlamourAura"):]), "folder": folder, "recipe": recipe, "outdated": bool(why), "why": why})
+		out.append({"name": recipe.get("name", folder[len("GlamourAura"):len(folder) - len(SUFFIX)]), "folder": folder, "recipe": recipe, "outdated": bool(why), "why": why})
+	return out
+
+
+def otherVariants(enigma=ENIGMA):
+	"""the variants that there are only in other resolutions, as they would be in this one"""
+	have = set(v["name"] for v in variants(enigma))
+	out = []
+	try:
+		folders = sorted(os.listdir(enigma))
+	except OSError:
+		return out
+	for folder in folders:
+		if not folder.startswith("GlamourAura") or folder.endswith((".new", ".old")):
+			continue
+		recipe = readRecipe(folder, enigma)
+		if recipe and recipe.get("name") and recipe.get("resolution", "fhd") != RESOLUTION and recipe["name"] not in have:
+			have.add(recipe["name"])
+			out.append({"name": recipe["name"], "folder": variantDir(recipe["name"]), "recipe": recipe, "outdated": False, "why": None, "missing": True})
 	return out
 
 
@@ -393,6 +455,11 @@ def cleanUnfinished(name, enigma=ENIGMA):
 
 def masterInstalled(enigma=ENIGMA):
 	return os.path.isfile(os.path.join(enigma, MASTER, "skin.xml"))
+
+
+def baseInstalled(enigma=ENIGMA):
+	"""the FHD skin: the fonts and the python files of every resolution are in its package"""
+	return os.path.isfile(os.path.join(enigma, RESOLUTIONS["fhd"]["master"], "skin.xml"))
 
 
 def masterHasNeutralNames(enigma=ENIGMA):

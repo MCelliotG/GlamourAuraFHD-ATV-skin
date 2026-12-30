@@ -421,8 +421,30 @@ def makeHands(folder, names=HANDS, glow=GLOW, target=None, progress=None):
 	return out
 
 
+def trimHands(paths):
+	"""cuts the empty part round the ready positions of a hand. Where the rest belongs is written in the file itself (the
+	chunk oFFs of PNG), for the renderer GlamClock. A picture of 245 x 245 needs 240 KB of graphics memory, the hand in it 25"""
+	import struct
+	import zlib
+	for path in paths:
+		with open(path, "rb") as fd:
+			if fd.read(41)[37:41] == b"oFFs":
+				continue  # done before
+		with Image.open(path) as image:
+			image.load()
+			box = image.convert("RGBA").getchannel("A").getbbox() or (0, 0, 1, 1)
+			options = {"transparency": image.info["transparency"]} if "transparency" in image.info else {}
+			image.crop(box).save(path + ".new", "PNG", **options)
+		with open(path + ".new", "rb") as fd:
+			data = fd.read()
+		chunk = b"oFFs" + struct.pack(">iiB", box[0], box[1], 0)
+		with open(path + ".new", "wb") as fd:  # right after IHDR
+			fd.write(data[:33] + struct.pack(">I", 9) + chunk + struct.pack(">I", zlib.crc32(chunk) & 0xffffffff) + data[33:])
+		os.rename(path + ".new", path)
+
+
 def _handKey(key, glow):
-	return "hand" + key + glow
+	return "hand2" + key + glow  # 2: trimmed
 
 
 def remakeHands(skin, glow, progress=None):
@@ -435,6 +457,7 @@ def remakeHands(skin, glow, progress=None):
 		made = makeHands(folder, HANDS, glow, tmp, progress)
 		if made and os.path.exists(PNGQUANT):
 			pngquantBatch(made, chunk=60)
+		trimHands(made)
 		_writeInfo(folder, "?")
 		state = readState(skin)
 		for path in made:
@@ -481,6 +504,9 @@ def pngquantBatch(paths, pngquant=PNGQUANT, chunk=50, progress=None):
 def _recolorOne(job):
 	"""worker: (src, dst, rel, preset) -> ("8bit"|"32bit"|"copied", dst)"""
 	src, dst, rel, preset = job
+	if preset.get("scale"):  # not a variant: the skin in another resolution
+		import GlamRes
+		return GlamRes.scalePicture(src, dst, rel, preset["scale"])
 	folder = os.path.dirname(dst)
 	if not os.path.isdir(folder):
 		try:
@@ -695,6 +721,8 @@ def recolorTree(src, dst, preset, progress=None, workers=None, previous=None):
 	pictures = []
 	state = {}
 	oldState = readState(previous) if previous else {}
+	import GlamSelect
+	skipSelections = GlamSelect.supported(src)
 	kept = 0
 
 	def same(rel):
@@ -711,6 +739,8 @@ def recolorTree(src, dst, preset, progress=None, workers=None, previous=None):
 				rel = os.path.relpath(s, src)
 				if rel.replace(os.sep, "/").startswith(HAND_FRAMES):
 					continue  # made below from the painted hands
+				if skipSelections and os.path.dirname(rel) == "selections":  # made after this from selections/source (GlamSelect)
+					continue
 				state[rel] = [fileHash(s), pictureKey(preset, rel), 0]
 				if same(rel):
 					_keepPicture(os.path.join(previous, rel), os.path.join(dst, rel))
@@ -788,6 +818,7 @@ def recolorTree(src, dst, preset, progress=None, workers=None, previous=None):
 		with Image.open(d) as image:
 			image.load()
 			image.convert("RGBA").quantize(256, method=Image.Quantize.FASTOCTREE).save(d, "PNG")
+	trimHands([os.path.join(dst, HAND_FRAMES + "%s_%02d.png" % (name, i)) for name in hands for i in range(60)])
 	stats["octree"] = len(failed)
 	for rel in list(state):
 		state[rel][2] = _fileSize(os.path.join(dst, rel))

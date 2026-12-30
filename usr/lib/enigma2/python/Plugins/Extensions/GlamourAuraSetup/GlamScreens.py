@@ -19,8 +19,9 @@ def folders():
 	return out + [v["folder"] for v in GlamSkinMaker.variants()]
 
 
-def available(folder=GlamSkinMaker.MASTER):
+def available(folder=None):
 	"""the files of the additional screens that a skin has"""
+	folder = folder or GlamSkinMaker.MASTER
 	try:
 		names = os.listdir(path(folder, ALL))
 	except OSError:

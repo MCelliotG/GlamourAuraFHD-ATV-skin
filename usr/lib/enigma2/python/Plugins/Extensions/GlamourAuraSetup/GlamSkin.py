@@ -10,7 +10,6 @@ from string import Template
 
 import GlamSkinMaker
 
-COMMON = "GACommon"
 FALLBACK = {  # the master's values, if a colour is missing in the folder's skin.xml
 	"background20": "#20000000", "white": "#00ffffff", "secondary": "#0018b9ce", "accent1": "#0000deff",
 	"accent": "#000090e6", "deepgrey": "#00202020", "amarillo": "#00ffc000", "grey": "#00bbbbbb", "black": "#00000000",
@@ -20,9 +19,11 @@ COLOR = re.compile(r'<color\s+name="([^"]+)"\s+value="(#[0-9a-fA-F]{6,8})"')
 # the pictures of the frame that take the colours of a variant (the live preview repaints these)
 FRAME_PICTURES = ("menu/menuhalo.png", "menu/accentglowtl.png", "menu/accentglowt810.png", "menu/accentglowb810.png",
 	"menu/title_aura.png", "menu/clock_back.png", "menu/clockglowtl.png", "menu/timesep.png")
-COLORIZER_SELECTION = "selections/wlansel.png"
-COLORIZER_WIDE = "selections/setupsel.png"  # 1320 x 45: the full-width list of the colorizer
-LIST_SELECTION = "selections/setupsel.png"
+COLORIZER_SELECTION = "selections/row_XS2.png"
+COLORIZER_WIDE = "selections/row_L1.png"  # 1320 x 45: the full-width list of the colorizer
+LIST_SELECTION = "selections/row_L1.png"
+OLD_NAMES = {COLORIZER_SELECTION: "selections/wlansel.png", COLORIZER_WIDE: "selections/setupsel.png"}  # in skins from before the new names
+HEIGHTS = dict((r["size"][1], name) for name, r in GlamSkinMaker.RESOLUTIONS.items())
 
 
 def skinFolder(primary):
@@ -30,9 +31,35 @@ def skinFolder(primary):
 	folder = (primary or "").split("/")[0]
 	enigma = GlamSkinMaker.ENIGMA
 	if folder.startswith("GlamourAura") and os.path.isfile(os.path.join(enigma, folder, "skin.xml")) \
-		and (folder == GlamSkinMaker.MASTER or os.path.isfile(os.path.join(enigma, folder, "colorizer.json"))):
+		and (folder in [r["master"] for r in GlamSkinMaker.RESOLUTIONS.values()] or os.path.isfile(os.path.join(enigma, folder, "colorizer.json"))):
 		return folder
 	return GlamSkinMaker.MASTER
+
+
+def pictures(primary, height=1080):
+	"""(folder, resolution): the skin with the pictures of the plugin's screens, in the size of the screen if there is one"""
+	folder = skinFolder(primary)
+	want, has = HEIGHTS.get(height, "fhd"), GlamSkinMaker.resolutionOf(folder) or "fhd"
+	if want != has:
+		master = GlamSkinMaker.RESOLUTIONS[want]["master"]
+		if os.path.isfile(os.path.join(GlamSkinMaker.ENIGMA, master, "skin.xml")):
+			return master, want
+	return folder, has
+
+
+def pictureFolder(primary, height=1080):
+	return pictures(primary, height)[0]
+
+
+def isWide(height, primary=""):
+	"""the screen is 1440 lines high and the pictures for it are here"""
+	return height > 1080 and pictures(primary, height)[1] == "wqhd"
+
+
+def selectionPicture(folder, name):
+	old = OLD_NAMES[name]
+	base = os.path.join(GlamSkinMaker.ENIGMA, folder)
+	return old if not os.path.isfile(os.path.join(base, name)) and os.path.isfile(os.path.join(base, old)) else name
 
 
 def skinColors(folder):
@@ -124,7 +151,7 @@ SCREENS = {
 	# the colorizer
 	"GlamColorizerScreen": """
 	<screen name="GlamColorizerScreen" position="0,0" size="1920,1080" resolution="1920,1080" flags="wfNoBorder" backgroundColor="#ff000000" title="GlamourAura colorizer">""" + FRAME + DESCRIPTION + """
-		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/brush.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
+		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/makeup.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
 		<widget name="config" position="540,105" size="1320,360" font="Regular;30" itemHeight="45" scrollbarMode="showOnDemand" enableWrapAround="1" selectionPixmap="${F}/${colorizerWide}" foregroundColor="${white}" foregroundColorSelected="${accent1}" backgroundColor="${background20}" backgroundColorSelected="${background20}" transparent="1" zPosition="9" />
 		<widget name="preview" position="540,472" size="1320,270" zPosition="6" />
 		<widget name="previewStatus" position="540,744" size="1320,34" font="Regular;24" valign="center" foregroundColor="${grey}" backgroundColor="${background20}" transparent="1" zPosition="6" />
@@ -201,7 +228,7 @@ SCREENS = {
 	</screen>""",
 	"GlamColorPicker": """
 	<screen name="GlamColorPicker" position="0,0" size="1920,1080" resolution="1920,1080" flags="wfNoBorder" backgroundColor="#ff000000" title="Colour">""" + FRAME + DESCRIPTION + """
-		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/brush.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
+		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/makeup.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
 		<widget name="config" position="540,105" size="650,150" font="Regular;30" itemHeight="50" scrollbarMode="showNever" selectionPixmap="${F}/${colorizerSelection}" foregroundColor="${white}" foregroundColorSelected="${accent1}" backgroundColor="${background20}" backgroundColorSelected="${background20}" transparent="1" zPosition="9" />
 		<eLabel position="1206,101" size="618,347" backgroundColor="${grey}" zPosition="5" />
 		<widget name="swatch" position="1210,105" size="610,339" backgroundColor="${black}" zPosition="6" />
@@ -257,6 +284,16 @@ SCREENS = {
 		<widget source="sampleV" render="GlamRun" position="1225,470" size="595,250" font="Regular;28" foregroundColor="${white}" backgroundColor="${background20}" transparent="1" zPosition="6" options="movetype=running,direction=top,speed=40,repeat=0,startdelay=1500,wrap" />
 		<widget name="description" position="540,782" size="1320,74" font="Regular;30" valign="top" foregroundColor="${secondary}" backgroundColor="${background20}" transparent="1" zPosition="6" />
 	</screen>""",
+	# the style of the selection bars
+	"GlamSelection": """
+	<screen name="GlamSelection" position="0,0" size="1920,1080" resolution="1920,1080" flags="wfNoBorder" backgroundColor="#ff000000" title="Selection style">""" + FRAME + DESCRIPTION + """
+		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/makeup.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
+		<widget name="config" position="540,105" size="1320,360" font="Regular;30" itemHeight="45" scrollbarMode="showOnDemand" enableWrapAround="1" selectionPixmap="${F}/${colorizerWide}" foregroundColor="${white}" foregroundColorSelected="${accent1}" backgroundColor="${background20}" backgroundColorSelected="${background20}" transparent="1" zPosition="9" />
+		<widget name="preview" position="540,472" size="1320,270" zPosition="6" />
+		<widget name="previewStatus" position="540,744" size="1320,34" font="Regular;24" valign="center" foregroundColor="${grey}" backgroundColor="${background20}" transparent="1" zPosition="6" />
+		<widget name="description" position="540,782" size="1320,74" font="Regular;30" valign="top" foregroundColor="${secondary}" backgroundColor="${background20}" transparent="1" zPosition="6" />
+		<widget name="hint" position="50,730" size="470,200" font="Regular;24" halign="center" valign="top" foregroundColor="${grey}" backgroundColor="${black}" transparent="1" zPosition="6" />
+	</screen>""",
 	"GlamParts": """
 	<screen name="GlamParts" position="0,0" size="1920,1080" resolution="1920,1080" flags="wfNoBorder" backgroundColor="#ff000000" title="Parts of the skin">""" + FRAME + DESCRIPTION + """
 		<ePixmap position="50,315" size="400,400" pixmap="${C}/images/setup.png" alphatest="on" scale="1" transparent="1" zPosition="5" />
@@ -281,12 +318,20 @@ SCREENS = {
 }
 
 
-def screenSkin(name, primary):
+def screenSkin(name, primary, height=1080):
 	"""the skin of one screen of the plugin, in the pictures and colours of the active variant"""
-	folder = skinFolder(primary)
+	folder, resolution = pictures(primary, height)
 	values = dict(skinColors(folder))
 	values.update({
-		"F": os.path.join(GlamSkinMaker.ENIGMA, folder), "C": os.path.join(GlamSkinMaker.ENIGMA, COMMON),
-		"listSelection": LIST_SELECTION, "colorizerSelection": COLORIZER_SELECTION, "colorizerWide": COLORIZER_WIDE,
+		"F": os.path.join(GlamSkinMaker.ENIGMA, folder), "C": os.path.join(GlamSkinMaker.ENIGMA, GlamSkinMaker.RESOLUTIONS[resolution]["common"]),
+		"listSelection": selectionPicture(folder, LIST_SELECTION), "colorizerSelection": selectionPicture(folder, COLORIZER_SELECTION),
+		"colorizerWide": selectionPicture(folder, COLORIZER_WIDE),
 	})
-	return Template(SCREENS[name]).substitute(values)
+	text = SCREENS[name]
+	if resolution == "wqhd":
+		from GlamSkinWQHD import SCREENS as wide
+		text = wide[name]
+	elif resolution == "hd":
+		from GlamScale import scaleXml
+		text = scaleXml(text, 2, 3)
+	return Template(text).substitute(values)

@@ -286,8 +286,14 @@ class GlamRun(Renderer):
             if self.scroll_label is not None:
                 self.scroll_label.setText('')
             return
-        if not self.mShown or self.instance is None or self.scroll_label is None:
+        if self.instance is None or self.scroll_label is None:
             return
+        if not self.mShown:
+            if not self._on_screen():
+                return
+            # The skin was reloaded while the screen is open (e.g. another movie list style): there is no onShow then.
+            self.mShown = 1
+            self.suspended = False
         value = self.source.text or ''
         if not isinstance(value, str):
             value = str(value)
@@ -297,6 +303,12 @@ class GlamRun(Renderer):
         self._stop()
         self.txtext = value
         self._layout()
+
+    def _on_screen(self):
+        try:
+            return bool(self.instance.isVisible())
+        except AttributeError:
+            return False
 
     def _move(self, label, x, y):
         label.move(ePoint(int(x) - self.soffset[0], int(y) - self.soffset[1]))

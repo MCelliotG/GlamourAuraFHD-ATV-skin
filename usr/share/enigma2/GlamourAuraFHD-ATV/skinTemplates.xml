@@ -471,13 +471,123 @@
     </mode>
   </template>
   <template component="movieList" name="tiles" orientation="grid" resolution="1920,1080" fonts="RegularB;29,Regular;23">
-    <mode name="default" itemWidth="390" itemHeight="170">
-      <rectangle position="0,0" size="390,170" cornerRadius="10" borderWidth="1" borderColor="white" borderColorSelected="accentlight" backgroundColor="background20" />
-      <text index="Kind" position="15,5" size="360,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="accentlight" />
-      <text index="Title" position="15,30" size="360,75" font="0" verticalAlignment="center" horizontalAlignment="left" wrap="wrap" foregroundColor="white" foregroundColorSelected="accentlight" />
-      <text index="Status" position="15,105" size="360,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" />
-      <text index="Date" position="15,130" size="235,30" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" />
-      <progress index="Progress" position="265,135" size="110,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    <mode name="default" itemWidth="364" itemHeight="165">
+      <rectangle position="0,0" size="364,165" cornerRadius="10" borderWidth="1" borderColor="white" borderColorSelected="accentlight" backgroundColor="background20" backgroundColorSelected="background20" />
+      <rectangle position="4,4" size="356,157" foregroundGradientSelected="selectionTile" />
+      <text index="Kind" position="15,5" size="334,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="accentlight" />
+      <text index="Title" position="15,30" size="334,75" font="0" verticalAlignment="center" horizontalAlignment="left" wrap="wrap" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="15,105" size="334,25" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" />
+      <text index="Date" position="15,128" size="215,30" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" />
+      <progress index="Progress" position="239,135" size="110,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
+  <!-- Poster grid, goes with MovieSelectionPosters -->
+  <template component="movieList" name="posters" orientation="grid" resolution="1920,1080" fonts="Regular;23,Regular;20">
+    <mode name="default" itemWidth="225" itemHeight="305">
+      <rectangle position="0,0" size="e,305" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,303" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="30,10" size="164,244" cornerRadius="10" borderWidth="2" borderColor="secondary" borderColorSelected="accentlight" backgroundColor="background20" backgroundColorSelected="background20" />
+      <text index="Kind" position="35,95" size="155,60" font="1" horizontalAlignment="center" verticalAlignment="center" wrap="wrap" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <pixmap index="Poster" position="32,12" size="160,240" alpha="blend" scale="centerScaled" cornerRadius="8" />
+      <progress index="Progress" position="32,241" size="160,10" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+      <text index="Title" position="8,260" size="209,34" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+    </mode>
+    <mode name="episodes" itemWidth="225" itemHeight="305">
+      <rectangle position="0,0" size="e,305" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,303" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="10,12" size="204,117" cornerRadius="10" borderWidth="2" borderColor="secondary" borderColorSelected="accentlight" backgroundColor="background20" backgroundColorSelected="background20" />
+      <pixmap index="Preview" position="12,14" size="200,113" alpha="blend" scale="centerScaled" cornerRadius="8" />
+      <text index="Title" position="12,135" size="200,90" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="wrap" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="12,228" size="200,30" font="1" horizontalAlignment="center" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+      <progress index="Progress" position="32,270" size="160,10" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
+  <!-- Single line, for the full-width screens -->
+  <template component="movieList" name="compact" resolution="1920,1080" fonts="Regular;32,Regular;27">
+    <mode name="default" itemHeight="50">
+      <text index="Title" position="22,0" size="e*0.44-22,50" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="e*0.45,0" size="e*0.16,50" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <text index="ServiceName" position="e*0.61,0" size="e*0.14,50" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Date" position="e*0.75,0" size="e*0.14,50" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <progress index="Progress" position="e*0.905,17" size="e*0.085,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
+  <!-- Classic list, for the screens with the panel on the left -->
+  <template component="movieList" name="classic" resolution="1920,1080" fonts="Regular;32,Regular;27">
+    <mode name="default" itemHeight="50">
+      <text index="Title" position="18,0" size="e*0.52-18,50" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="ServiceName" position="e*0.53,0" size="e*0.15,50" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <text index="Date" position="e*0.68,0" size="e*0.15,50" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <progress index="Progress" position="e*0.85,17" size="e*0.13,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
+  <!-- Three lines with the description -->
+  <template component="movieList" name="detailed" resolution="1920,1080" fonts="RegularB;32,Regular;27">
+    <mode name="default" itemHeight="120">
+      <rectangle position="0,0" size="e,120" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,118" size="e,2" foregroundGradientSelected="selectionLine" />
+      <text index="Title" position="22,5" size="e*0.7-22,42" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="ServiceName" position="e*0.7,5" size="e*0.3-22,42" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <text index="Description" position="22,47" size="e-44,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="22,81" size="e*0.3,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+      <progress index="Progress" position="e*0.35,91" size="e*0.2,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+      <text index="Date" position="e*0.6,81" size="e*0.4-22,34" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+    </mode>
+  </template>
+  <!-- Poster and description. OpenATV uses it for the movie library when no list style is selected -->
+  <template component="movieList" name="posterList" resolution="1920,1080" fonts="RegularB;32,Regular;27">
+    <mode name="default" itemHeight="120">
+      <rectangle position="0,0" size="e,120" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,118" size="e,2" foregroundGradientSelected="selectionLine" />
+      <pixmap index="Poster" position="22,6" size="72,108" alpha="blend" scale="centerScaled" />
+      <text index="Title" position="110,5" size="e*0.75-110,42" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Kind" position="e*0.75,5" size="e*0.25-22,42" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <text index="Description" position="110,47" size="e-132,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="110,81" size="e*0.25,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+      <progress index="Progress" position="e*0.38,91" size="e*0.2,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+      <text index="Date" position="e*0.6,81" size="e*0.4-22,34" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+    </mode>
+    <mode name="episodes" itemHeight="120">
+      <rectangle position="0,0" size="e,120" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,118" size="e,2" foregroundGradientSelected="selectionLine" />
+      <pixmap index="Preview" position="22,8" size="185,104" alpha="blend" scale="centerScaled" />
+      <text index="Title" position="225,5" size="e-247,42" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Description" position="225,47" size="e-247,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Status" position="225,81" size="e*0.25,34" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+      <progress index="Progress" position="e*0.45,91" size="e*0.2,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+      <text index="Date" position="e*0.67,81" size="e*0.33-22,34" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+    </mode>
+  </template>
+  <!-- Classic list with the description -->
+  <template component="movieList" name="classicExtended" resolution="1920,1080" fonts="Regular;32,Regular;27">
+    <mode name="default" itemHeight="90">
+      <rectangle position="0,0" size="e,90" foregroundGradientSelected="selectionRow" />
+      <rectangle position="0,0" size="e,2" foregroundGradientSelected="selectionLine" />
+      <rectangle position="0,88" size="e,2" foregroundGradientSelected="selectionLine" />
+      <text index="Title" position="18,4" size="e*0.52-18,44" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="ServiceName" position="e*0.53,4" size="e*0.15,44" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <text index="Date" position="e*0.68,4" size="e*0.15,44" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="secondary" />
+      <progress index="Progress" position="e*0.85,19" size="e*0.13,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
+      <text index="Description" position="18,48" size="e*0.75-18,36" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="accentlight" />
+      <text index="Status" position="e*0.76,48" size="e*0.24-18,36" font="1" horizontalAlignment="right" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+    </mode>
+  </template>
+  <!-- Large tiles: three in a row on the normal screens, four on the full-width ones -->
+  <template component="movieList" name="tilesLarge" orientation="grid" resolution="1920,1080" fonts="RegularB;34,Regular;25">
+    <mode name="default" itemWidth="390" itemHeight="240">
+      <rectangle position="0,0" size="390,240" cornerRadius="10" borderWidth="1" borderColor="white" borderColorSelected="accentlight" backgroundColor="background20" backgroundColorSelected="background20" />
+      <rectangle position="4,4" size="382,232" foregroundGradientSelected="selectionTile" />
+      <text index="Kind" position="15,6" size="360,28" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="accentlight" />
+      <text index="Title" position="15,36" size="360,86" font="0" verticalAlignment="center" horizontalAlignment="left" wrap="wrap" foregroundColor="white" foregroundColorSelected="accentlight" />
+      <text index="Description" position="15,126" size="360,32" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="white" foregroundColorSelected="white" />
+      <text index="Status" position="15,160" size="360,32" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="accentlight" foregroundColorSelected="accentlight" />
+      <text index="Date" position="15,196" size="235,32" font="1" verticalAlignment="center" wrap="ellipsis" foregroundColor="secondary" foregroundColorSelected="white" />
+      <progress index="Progress" position="265,204" size="110,15" borderWidth="1" borderColor="white" foregroundColor="accent" foregroundColorSelected="accentlight" />
     </mode>
   </template>
 </templates>

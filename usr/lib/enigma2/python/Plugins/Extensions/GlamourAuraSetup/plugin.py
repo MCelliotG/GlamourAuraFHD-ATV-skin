@@ -10,7 +10,7 @@ import shutil
 import sys
 from glob import glob
 
-from enigma import eConsoleAppContainer, ePoint, eSize, eTimer, gRGB
+from enigma import eConsoleAppContainer, ePoint, eSize, eTimer, getDesktop, gRGB
 
 from Components.ActionMap import ActionMap
 from Components.config import ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, ConfigNothing, ConfigSlider, NoSave, config, configfile
@@ -36,14 +36,16 @@ if PLUGIN_DIR not in sys.path:
 
 import GlamContrast  # noqa: E402
 import GlamFonts  # noqa: E402
+import GlamRes  # noqa: E402
 import GlamScroll  # noqa: E402
 import GlamScreens  # noqa: E402
+import GlamSelect  # noqa: E402
 import GlamSkin  # noqa: E402
 import GlamSkinMaker  # noqa: E402 (no Pillow in these four)
 from GlamColorMath import hexColor, hexHsv, hsvHex, isHex  # noqa: E402
 from GlamPresets import ACCENTS, PRESETS, ROLES, deriveColors  # noqa: E402
 
-VERSION = "1.9.2"
+VERSION = "2.1.0"
 QUIT_RESTART = 3
 PYTHON = "/usr/bin/python3"
 TMP = "/tmp/glamaura"
@@ -353,9 +355,13 @@ FRAME_FILES = {"frameHalo": "menu/menuhalo.png", "frameGlowTL": "menu/accentglow
 	"frameGlowT": "menu/accentglowt810.png", "frameGlowB": "menu/accentglowb810.png"}
 
 
+def screenHeight():
+	return getDesktop(0).size().height()
+
+
 def glamScreen(screen, name):
 	"""the skin of a screen of the plugin, made now from the active variant, and the widgets of its frame"""
-	screen.skin = GlamSkin.screenSkin(name, config.skin.primary_skin.value)
+	screen.skin = GlamSkin.screenSkin(name, config.skin.primary_skin.value, screenHeight())
 	screen.skinName = name
 	for widget in FRAME_WIDGETS:
 		screen[widget] = Pixmap()
@@ -363,6 +369,13 @@ def glamScreen(screen, name):
 
 def activeFolder():
 	return config.skin.primary_skin.value.split("/")[0]
+
+
+def followSkin():
+	"""the plugin works in the resolution of the active GlamourAura skin (FHD when another skin is active)"""
+	if not BUILD.running:
+		res = GlamSkinMaker.resolutionOf(activeFolder())
+		GlamSkinMaker.useResolution(res if res and os.path.isfile(GlamRes.path(GlamSkinMaker.RESOLUTIONS[res]["master"], "skin.xml")) else "fhd")
 
 
 def pillowInstalled():
@@ -374,6 +387,7 @@ def pngquantInstalled():
 
 
 PREVIEW_SIZE = (1320, 270)  # the preview widget of the colorizer
+PREVIEW_WIDE = (1760, 360)  # and at 2560 x 1440
 
 
 def paletteFamily(color):
@@ -455,7 +469,7 @@ def describeRecipe(recipe):
 
 
 # ---------------------------------------------------------------- the list of variants
-SETTINGS = ("scroll", "parts", "screens", "weather", "about")
+SETTINGS = ("resolution", "selection", "scroll", "parts", "screens", "weather", "about")
 
 
 def partsSupported():
@@ -480,19 +494,126 @@ def imageVersion():
 		return 0
 
 
+# ---------------------------------------------------------------- the resolution of the skin
+RESOLUTION_NAMES = (("wqhd", "WQHD", "2560 x 1440"), ("fhd", "FHD", "1920 x 1080"), ("hd", "HD", "1280 x 720"))
+
+
+def resolutionLabel(res):
+	return dict((r, name) for r, name, size in RESOLUTION_NAMES).get(res, "FHD")
+
+
+def glesActive():
+	"""2560 x 1440 needs the OpenGL ES drawing of openATV 8"""
+	try:
+		from Components.SystemInfo import BoxInfo
+		return bool(BoxInfo.getItem("HasEGLRenderer", False)) and config.usage.osdRenderer.value == "gles"
+	except Exception:
+		return False
+
+
+def megabytes(size):
+	return int((size + GlamRes.MB - 1) // GlamRes.MB)
+
+
+def resolutionJob(to, update=False):
+	"""what GlamRes.switch needs for the active skin in another resolution"""
+	active = activeFolder()
+	variant = None
+	recipe = GlamSkinMaker.readRecipe(active) if GlamSkinMaker.resolutionOf(active) else None
+	if recipe and recipe.get("name"):
+		variant = {"name": recipe["name"], "preset": GlamSkinMaker.presetFromRecipe(recipe)}
+	screens = GlamScreens.chosen(active if GlamSkinMaker.resolutionOf(active) else GlamSkinMaker.MASTER)
+	return {"to": to, "variant": variant, "glow": config.plugins.GlamourAuraSetup.handGlow.value, "selection": GlamSelect.load(), "screens": screens, "update": update}
+
+
+def resolutionPlan(job):
+	"""(steps, bytes needed, bytes free, why not) of a change of the resolution"""
+	was = GlamSkinMaker.RESOLUTION
+	GlamSkinMaker.useResolution(job["to"])
+	try:
+		steps = GlamRes.stages(job)
+		need = GlamRes.need(job, steps)
+		have = GlamRes.free()
+	finally:
+		GlamSkinMaker.useResolution(was)
+	why = ""
+	if job["to"] == "wqhd" and not glesActive():
+		why = _("WQHD needs OpenGL ES (GLES): OSD Settings, OSD renderer.")
+	elif steps and not pillowInstalled():
+		why = _("python3-pillow is missing.\nInstall it with: opkg install python3-pillow")
+	elif need and have < need + GlamRes.MARGIN:
+		why = _("Not enough space: %d MB needed (%d MB of them stay free), %d MB free.") % (megabytes(need + GlamRes.MARGIN), GlamRes.MARGIN // GlamRes.MB, have // GlamRes.MB)
+	return steps, need, have, why
+
+
+def resolutionTarget(job):
+	res = job["to"]
+	return GlamSkinMaker.variantDir(job["variant"]["name"], res) if job["variant"] else GlamSkinMaker.RESOLUTIONS[res]["master"]
+
+
+def resolutionError(text):
+	"""the errors of GlamRes in the user's language"""
+	parts = text.split(" ")
+	if "NOROOM" in parts:
+		i = parts.index("NOROOM")
+		return _("Not enough space: %d MB needed (%d MB of them stay free), %d MB free.") % (int(parts[i + 1]), GlamRes.MARGIN // GlamRes.MB, int(parts[i + 2]))
+	if "NOSOURCE" in parts:
+		return _("The WQHD files were not found, neither on the receiver (/tmp or the disk) nor on GitHub.")
+	return text
+
+
+class RendererWatch:
+	"""2560 x 1440 with the classic framebuffer can freeze the receiver at the next start: when that is chosen, the skin goes to FHD too"""
+
+	def __init__(self):
+		self.was = None
+
+	def start(self):
+		renderer = getattr(getattr(config, "usage", None), "osdRenderer", None)
+		if renderer is not None and self.changed not in renderer.notifiers:
+			renderer.addNotifier(self.changed, initial_call=False)
+
+	def changed(self, element):
+		if element.value != "framebuffer":
+			if self.was and GlamSkinMaker.resolutionOf(activeFolder()) != "wqhd":
+				self.set(self.was)
+			self.was = None
+			return
+		active = activeFolder()
+		if GlamSkinMaker.resolutionOf(active) != "wqhd":
+			return
+		fhd = GlamSkinMaker.RESOLUTIONS["fhd"]["master"]
+		recipe = GlamSkinMaker.readRecipe(active)
+		if recipe and os.path.isfile(GlamRes.path(GlamSkinMaker.variantDir(recipe.get("name", ""), "fhd"), "skin.xml")):
+			fhd = GlamSkinMaker.variantDir(recipe["name"], "fhd")
+		self.was = active
+		self.set(fhd)
+
+	def set(self, folder):
+		print("[GlamourAuraSetup] OSD renderer changed: skin %s" % folder)
+		config.skin.primary_skin.value = folder + "/skin.xml"
+		config.skin.primary_skin.save()
+
+
+rendererWatch = RendererWatch()
+
+
 def fastReload():
 	"""openATV 8 can load a skin again without restarting the GUI (Settings > Skin: fast skin reload)"""
 	fast = getattr(getattr(config, "usage", None), "fastSkinReload", None)
 	return fast is not None and fast.value
 
 
-def reloadSkin(session, primary=None, done=None):
+def reloadSkin(session, primary=None, done=None, restart=False):
 	"""shows a new skin or changed skin settings: at once with the fast skin reload of openATV 8, else after a GUI restart.
 	done(reloaded) is called when the skin was loaded again (True) or the user said no to a restart (False)."""
 	if primary:
 		config.skin.primary_skin.value = primary + "/skin.xml"
 		config.skin.primary_skin.save()
 	configfile.save()
+	if restart:  # already asked; another size of the screen needs it
+		session.open(TryQuitMainloop, QUIT_RESTART)
+		return
 	if fastReload():
 		try:
 			from skin import reloadSkins
@@ -540,6 +661,7 @@ def askClose(screen, changed, close):
 class GlamourAuraSetup(Screen):
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		followSkin()
 		glamScreen(self, "GlamourAuraSetup")
 		self.setTitle(_("GlamourAura Setup") + " " + VERSION)
 		self["list"] = MenuList([])
@@ -601,9 +723,10 @@ class GlamourAuraSetup(Screen):
 		v = self.current()
 		variant = self.variant()
 		active = self.onSkin() and (v["folder"] if v else GlamSkinMaker.MASTER) == activeFolder()
-		self["key_red"].setText(_("Delete") if variant and not active else "")
-		self["key_green"].setText("" if not self.onSkin() or (active and not v) else _("Edit") if active else _("Activate"))
-		self["key_yellow"].setText(_("Progress") if BUILD.running else _("Rebuild") if variant else "")
+		missing = bool(variant and variant.get("missing"))
+		self["key_red"].setText(_("Delete") if variant and not active and not missing else "")
+		self["key_green"].setText(_("Make") if missing else "" if not self.onSkin() or (active and not v) else _("Edit") if active else _("Activate"))
+		self["key_yellow"].setText(_("Progress") if BUILD.running else "" if missing else _("Rebuild") if variant else "")
 		if variant:
 			ok = _("edit")
 		elif self.onSkin():
@@ -631,7 +754,11 @@ class GlamourAuraSetup(Screen):
 			if v["outdated"]:
 				text += "  " + _("(outdated)")
 			self.entries.append((text, v))
+		for v in GlamSkinMaker.otherVariants():  # made in another resolution only
+			self.entries.append((v["folder"] + "  " + _("(not made yet)"), v))
 		self.entries.append(("―――――  " + _("Settings for every GlamourAura skin") + "  ―――――", "line"))
+		self.entries.append(("    " + _("Resolution") + ":  " + resolutionLabel(GlamSkinMaker.RESOLUTION), "resolution"))
+		self.entries.append(("    " + _("Selection style"), "selection"))
 		self.entries.append(("    " + _("Text scrolling"), "scroll"))
 		self.entries.append(("    " + _("Parts of the skin"), "parts"))
 		self.entries.append(("    " + _("Additional screens"), "screens"))
@@ -674,7 +801,7 @@ class GlamourAuraSetup(Screen):
 		elif active:
 			self["hint"].setText(_("This is the active theme.") + "\n" + _("The master is not edited: press BLUE for a new variant of it."))
 		else:
-			self["hint"].setText("")
+			self["hint"].setText(_("Made only in another resolution up to now.") + "\n" + _("GREEN: make it here too.") if v and v.get("missing") else "")
 		self.showStatus()
 		self.showKeys()
 
@@ -692,7 +819,17 @@ class GlamourAuraSetup(Screen):
 	def settingSelected(self, what):
 		self["hint"].setText("")
 		self.showPicture(None)
-		if what == "scroll":
+		if what == "resolution":
+			text = _("The size in which the skin is drawn: WQHD, FHD or HD. The active theme changes together with its colours and settings.")
+			text += "\n\n" + _("Now: %s") % " ".join([name + "  " + size for res, name, size in RESOLUTION_NAMES if res == GlamSkinMaker.RESOLUTION])
+			text += "\n" + _("Free space: %d MB") % (GlamRes.free() // GlamRes.MB)
+		elif what == "selection":
+			text = _("How the selected row or tile of the lists looks in every GlamourAura skin: the pictures of the skin, or a gradient with your own colours.")
+			if not GlamSelect.folders():
+				text += "\n\n" + _("Needs a newer GlamourAura skin.")
+			else:
+				text += "\n\n" + _("Now: %s") % selectionSummary(GlamSelect.load())
+		elif what == "scroll":
 			text = _("How the long texts of every GlamourAura skin scroll: speeds, delays, repeats, ellipsis; for all of them or place by place.")
 			if not GlamScroll.supported():
 				text += "\n\n" + _("Needs a newer GlamourAura skin.")
@@ -767,7 +904,16 @@ class GlamourAuraSetup(Screen):
 		self.openSetting("about")
 
 	def openSetting(self, what):
-		if what == "scroll":
+		if what == "resolution":
+			self.chooseResolution()
+		elif what == "selection":
+			if not GlamSelect.folders():
+				self.session.open(MessageBox, _("The installed GlamourAura skin does not have these settings yet: please update it."), MessageBox.TYPE_INFO)
+			elif not pillowInstalled():
+				self.session.open(MessageBox, _("python3-pillow is missing.\nInstall it with: opkg install python3-pillow"), MessageBox.TYPE_ERROR)
+			else:
+				self.session.openWithCallback(lambda *a: self.refresh("selection"), GlamSelectionScreen)
+		elif what == "scroll":
 			if not GlamScroll.supported():
 				self.session.open(MessageBox, _("The installed GlamourAura skin does not have the text scrolling settings yet: please update it."), MessageBox.TYPE_INFO)
 				return
@@ -795,6 +941,70 @@ class GlamourAuraSetup(Screen):
 		elif what == "about":
 			self.session.open(GlamAbout)
 
+	def chooseResolution(self):
+		if BUILD.running:
+			self.startBuild(None)
+			return
+		active = GlamSkinMaker.resolutionOf(activeFolder())
+		choices = []
+		for res, name, size in RESOLUTION_NAMES:
+			text = "%s  %s" % (name, size)
+			if res == active:
+				text += "  " + _("(active)")
+			else:
+				steps, need, have, why = resolutionPlan(resolutionJob(res))
+				text += "   -   " + (_("not possible now") if why else _("%d MB needed, %d MB free") % (megabytes(need), have // GlamRes.MB) if need else _("ready"))
+			choices.append((text, res))
+		if os.path.isdir(GlamRes.path(GlamSkinMaker.RESOLUTIONS["wqhd"]["master"])):
+			choices.append((_("Get the WQHD files again (new version)"), "update"))
+		for res in ("wqhd", "hd"):
+			if res != active and os.path.isdir(GlamRes.path(GlamSkinMaker.RESOLUTIONS[res]["master"])):
+				choices.append((_("Delete the files of %s") % resolutionLabel(res), "delete:" + res))
+		at = [i for i, c in enumerate(choices) if c[1] == active]
+		self.session.openWithCallback(self.resolutionAnswer, ChoiceBox, title=_("Resolution"), list=choices, selection=at[0] if at else 1)
+
+	def resolutionAnswer(self, answer):
+		if not answer:
+			return
+		what = answer[1]
+		if what.startswith("delete:"):
+			res = what.split(":", 1)[1]
+			folders = GlamRes.variantsOf(res)
+			text = _("Delete the files of %s?") % resolutionLabel(res)
+			if folders:
+				text += "\n" + _("These variants go with them: %s") % ", ".join(folders)
+			self.session.openWithCallback(lambda yes: yes and self.deleteResolution(res), MessageBox, text, MessageBox.TYPE_YESNO, default=False)
+			return
+		update = what == "update"
+		if not update and what == GlamSkinMaker.resolutionOf(activeFolder()):
+			return
+		job = resolutionJob("wqhd" if update else what, update)
+		steps, need, have, why = resolutionPlan(job)
+		if why:
+			self.session.open(MessageBox, why, MessageBox.TYPE_INFO)
+			return
+		if not steps:
+			GlamSkinMaker.useResolution(job["to"])
+			GlamScreens.applyAll(job["screens"])
+			followSkin()
+			askResolution(self.session, job)
+			return
+		text = _("%s has to be prepared.") % resolutionTarget(job)
+		if need:
+			text += "\n" + _("Space needed: %d MB, free: %d MB.") % (megabytes(need), have // GlamRes.MB)
+		if job["to"] == "wqhd" and "master" in steps:
+			local = GlamRes.localPackage()
+			text += "\n" + (_("From the file %s") % local if local else _("Download from GitHub: about %d MB.") % megabytes(GlamRes.SIZES["download"]))
+		text += "\n\n" + _("Start now? (the receiver stays usable)")
+		self.session.openWithCallback(lambda yes: yes and self.session.openWithCallback(self.buildClosed, GlamBuildScreen, None, {"resolution": job}), MessageBox, text, MessageBox.TYPE_YESNO)
+
+	def deleteResolution(self, res):
+		try:
+			GlamRes.delete(res)
+		except (IOError, OSError) as e:
+			self.session.open(MessageBox, str(e), MessageBox.TYPE_ERROR)
+		self.refresh("resolution")
+
 	def keyNew(self):
 		if self.canBuild():
 			self.session.openWithCallback(self.editClosed, GlamColorizerScreen, None)
@@ -811,6 +1021,10 @@ class GlamourAuraSetup(Screen):
 		if not self.onSkin():
 			return
 		v = self.variant()
+		if v and v.get("missing"):
+			if self.canBuild():
+				self.startBuild([v])
+			return
 		folder = v["folder"] if v else GlamSkinMaker.MASTER
 		if folder == activeFolder():
 			self.keyEdit()  # on the active theme green edits it
@@ -820,7 +1034,7 @@ class GlamourAuraSetup(Screen):
 
 	def keyDelete(self):
 		v = self.variant()
-		if not v or v["folder"] == activeFolder() or (BUILD.running and v["folder"] in BUILD.folders()):
+		if not v or v.get("missing") or v["folder"] == activeFolder() or (BUILD.running and v["folder"] in BUILD.folders()):
 			return
 
 		def answered(answer):
@@ -835,7 +1049,7 @@ class GlamourAuraSetup(Screen):
 	def keyRebuild(self):
 		if BUILD.running:
 			self.startBuild(None)
-		elif self.variant() and self.canBuild():
+		elif self.variant() and not self.variant().get("missing") and self.canBuild():
 			self.startBuild([self.variant()])
 
 	def startBuild(self, todo, full=False):
@@ -851,14 +1065,16 @@ class GlamourAuraSetup(Screen):
 		choices = []
 		if outdated:
 			choices.append((_("Rebuild the outdated variants (%d)") % len(outdated), "outdated"))
-		if self.variant():
+		current = self.variant() and not self.variant().get("missing")
+		if current:
 			choices.append((_("Rebuild %s") % self.variant()["folder"], "current"))
 		if GlamSkinMaker.variants():
 			choices.append((_("Rebuild all variants"), "all"))
-		if self.variant():
+		if current:
 			choices.append((_("Full rebuild of %s: every picture again") % self.variant()["folder"], "full"))
+		others = [v["name"] for v in GlamSkinMaker.otherVariants()]
 		for name in PRESET_ORDER:
-			if not os.path.exists(os.path.join(GlamSkinMaker.ENIGMA, GlamSkinMaker.variantDir(name))):
+			if name not in others and not os.path.exists(os.path.join(GlamSkinMaker.ENIGMA, GlamSkinMaker.variantDir(name))):
 				choices.append((_("Make the preset %s as it is") % name, "preset:" + name))
 		if not choices:
 			return
@@ -886,12 +1102,29 @@ class GlamourAuraSetup(Screen):
 		self.refresh(folder)
 
 
+def askResolution(session, job):
+	"""the files are there: activate the theme in its new resolution"""
+	folder = resolutionTarget(job)
+	if folder == activeFolder():
+		text = _("%s is the active skin. Restart the GUI now to see the changes?") % folder
+	else:
+		text = _("%s is ready. Activate it and restart the GUI now?") % folder
+
+	def answered(answer):
+		if answer and job["to"] == "wqhd" and not glesActive():  # changed in the meantime
+			session.open(MessageBox, _("WQHD needs OpenGL ES (GLES): OSD Settings, OSD renderer."), MessageBox.TYPE_INFO)
+		elif answer:
+			reloadSkin(session, folder, restart=True)
+	session.openWithCallback(answered, MessageBox, text, MessageBox.TYPE_YESNO)
+
+
 def activate(session, folder, screen=None):
 	"""makes a GlamourAura skin the active one; with the fast skin reload the setup closes and the new skin is there"""
 	def done(reloaded):
 		if reloaded and screen is not None:
 			screen.close()
-	reloadSkin(session, folder, done)
+	size = GlamSkinMaker.RESOLUTIONS.get(GlamSkinMaker.resolutionOf(folder) or "fhd")["size"]
+	reloadSkin(session, folder, done, restart=size[1] != screenHeight())  # the fast reload is for skins of the same size
 
 
 def weatherSummary():
@@ -1047,7 +1280,213 @@ class GlamScrollSettings(ConfigListScreen, Screen):
 		askClose(self, self.isChanged(), self.close)
 
 
-# ---------------------------------------------------------------- parts of the skin
+# ---------------------------------------------------------------- the style of the selections
+SELECT_STYLES = (("aura", _("Aura (pictures of the skin)")), ("gradient", _("Gradient")))
+SELECT_PRESETS = {"skin": _("The colours of each skin"), "ocean": _("Ocean"), "sunset": _("Sunset"), "forest": _("Forest"), "berry": _("Berry"), "ember": _("Ember"), "silver": _("Silver"), "own": _("My own colours")}
+SELECT_DIRECTIONS = (("middle", _("light in the middle")), ("across", _("from left to right")), ("top", _("light at the top")), ("edges", _("light at the top and the bottom")))
+SELECT_CORNERS = (("0", _("square")), ("10", _("round")), ("25", _("very round")))
+
+
+def selectionSummary(settings):
+	"""the style of the selections in a few words"""
+	if settings["style"] == "aura":
+		return dict(SELECT_STYLES)["aura"]
+	return "%s, %s, %s" % (dict(SELECT_STYLES)["gradient"], SELECT_PRESETS.get(settings["preset"], SELECT_PRESETS["own"]), dict(SELECT_DIRECTIONS)[settings["direction"]])
+
+
+class GlamSelectionScreen(ConfigListScreen, Screen):
+	"""the style of the selection bars, with a sample that follows the settings"""
+	def __init__(self, session):
+		Screen.__init__(self, session)
+		glamScreen(self, "GlamSelection")
+		self.setTitle(_("Selection style"))
+		self.started = s = GlamSelect.load()
+		self.folder = activeFolder() if activeFolder() in GlamSelect.folders() else GlamSkinMaker.MASTER
+		self.cfgStyle = NoSave(ConfigSelection(default=s["style"], choices=list(SELECT_STYLES)))
+		names = [name for name, colors in GlamSelect.PRESETS] + ["own"]
+		self.cfgPreset = NoSave(ConfigSelection(default=s["preset"] if s["preset"] in names else "own", choices=[(n, SELECT_PRESETS[n]) for n in names]))
+		colors = s["colors"] or GlamSelect.skinColors(os.path.join(GlamSkinMaker.ENIGMA, self.folder))
+		self.cfgColors = [NoSave(ConfigSelection(default=c, choices=colorChoices(c))) for c in colors]
+		self.cfgDirection = NoSave(ConfigSelection(default=s["direction"], choices=list(SELECT_DIRECTIONS)))
+		self.cfgStrength = NoSave(ConfigSelectionNumber(20, 100, 5, default=s["strength"] // 5 * 5))
+		self.cfgOpacity = NoSave(ConfigSelectionNumber(30, 100, 5, default=s["opacity"] // 5 * 5))
+		self.cfgLines = NoSave(ConfigYesNo(default=s["lines"]))
+		corners = str(min((int(k) for k, t in SELECT_CORNERS), key=lambda k: abs(k - s["corners"])))
+		self.cfgCorners = NoSave(ConfigSelection(default=corners, choices=list(SELECT_CORNERS)))
+		self.busy = False
+		ConfigListScreen.__init__(self, [], session=session, on_change=self.changed)
+		self["preview"] = Pixmap()
+		self["previewStatus"] = Label()
+		self["description"] = Label()
+		self["hint"] = Label(_("For every GlamourAura skin, the master and all variants."))
+		self["key_red"] = StaticText(_("Cancel"))
+		self["key_green"] = StaticText(_("Save"))
+		self["key_yellow"] = StaticText(_("Defaults"))
+		self["key_blue"] = StaticText("")
+		self["setupActions"] = ActionMap(["OkCancelActions", "ColorActions"], {
+			"ok": self.keyOk,
+			"cancel": self.keyCancel,
+			"red": self.keyCancel,
+			"green": self.keySave,
+			"yellow": self.keyDefaults,
+		}, -2)
+		self.previewTimer = eTimer()
+		self.previewTimer.callback.append(self.runPreview)
+		self.container = None
+		self.pending = False
+		self.output = []
+		self["config"].onSelectionChanged.append(self.describe)
+		self.onLayoutFinish.append(self.first)
+		self.onClose.append(self.cleanup)
+
+	def first(self):
+		self.createSetup()
+		self.schedule(50)
+
+	def cleanup(self):
+		self.previewTimer.stop()
+		if self.container is not None:
+			self.container.appClosed.remove(self.previewClosed)
+			self.container.kill()
+			self.container = None
+
+	def createSetup(self):
+		rows = [(_("Style"), self.cfgStyle, _("Aura: the glow of the skin, in the colours of each variant. Gradient: drawn with the settings below."))]
+		if self.cfgStyle.value == "gradient":
+			rows.append((_("Colours"), self.cfgPreset, _("Ready colours, or three of your own.")))
+			if self.cfgPreset.value == "own":
+				for i, cfg in enumerate(self.cfgColors):
+					rows.append(("    " + _("Colour %d") % (i + 1), cfg, _("LEFT / RIGHT: the shades of the family. OK: the swatch book.")))
+			rows += [
+				(_("Light"), self.cfgDirection, _("Where the bar is bright.")),
+				(_("Brightness") + " %", self.cfgStrength, _("Lower values keep the text easier to read.")),
+				(_("Opacity") + " %", self.cfgOpacity, _("Lower values let the picture behind show through.")),
+				(_("Thin lines at the edges"), self.cfgLines, _("A bright line above and below; with round corners all round.")),
+				(_("Corners"), self.cfgCorners, _("The tiles of the movie list keep their own frame.")),
+			]
+		self["config"].list = rows
+		self.describe()
+
+	def describe(self):
+		cur = self["config"].getCurrent()
+		self["description"].setText(cur[2] if cur and len(cur) > 2 else "")
+
+	def settings(self):
+		colors = dict(GlamSelect.PRESETS).get(self.cfgPreset.value)
+		if self.cfgPreset.value == "own":
+			colors = [c.value for c in self.cfgColors]
+		return GlamSelect.clean({"style": self.cfgStyle.value, "preset": self.cfgPreset.value, "colors": colors, "direction": self.cfgDirection.value,
+			"strength": self.cfgStrength.value, "opacity": self.cfgOpacity.value, "lines": self.cfgLines.value, "corners": int(self.cfgCorners.value)})
+
+	def isChanged(self):
+		return not GlamSelect.same(self.settings(), self.started)
+
+	def changed(self):
+		if self.busy:
+			return
+		cur = self["config"].getCurrent()
+		if cur and cur[1] is self.cfgPreset and self.cfgPreset.value != "own":
+			self.startColors(dict(GlamSelect.PRESETS)[self.cfgPreset.value] or GlamSelect.skinColors(os.path.join(GlamSkinMaker.ENIGMA, self.folder)))
+		if cur and cur[1] in (self.cfgStyle, self.cfgPreset):
+			self.createSetup()
+		self.schedule()
+
+	def startColors(self, colors):
+		"""own colours start from the ones that were shown last"""
+		self.busy = True
+		for cfg, color in zip(self.cfgColors, colors):
+			cfg.setChoices(colorChoices(color), default=color)
+			cfg.value = color
+		self.busy = False
+
+	def keyOk(self):
+		cur = self["config"].getCurrent()
+		for i, cfg in enumerate(self.cfgColors):
+			if cur and cur[1] is cfg:
+				self.session.openWithCallback(lambda color, cfg=cfg: self.picked(cfg, color), GlamSwatchBook, cfg.value, _("Colour %d") % (i + 1))
+				return
+		self.keySelect()
+
+	def picked(self, cfg, color):
+		if color:
+			cfg.setChoices(colorChoices(color), default=color)
+			cfg.value = color
+			self.createSetup()
+			self.schedule()
+
+	def schedule(self, delay=400):
+		self.previewTimer.start(delay, True)
+
+	def runPreview(self):
+		if self.container is not None:
+			self.pending = True
+			return
+		self.pending = False
+		if not os.path.isdir(TMP):
+			os.makedirs(TMP)
+		width, height = PREVIEW_WIDE if GlamSkin.isWide(screenHeight(), config.skin.primary_skin.value) else PREVIEW_SIZE
+		job = TMP + "/selection.json"
+		with open(job, "w") as fd:
+			json.dump({"settings": self.settings(), "folder": self.folder, "width": width, "height": height, "texts": [_("The selected row of a list"), _("Selected tile")]}, fd)
+		self.output = []
+		self.container = eConsoleAppContainer()
+		self.container.dataAvail.append(self.previewData)
+		self.container.appClosed.append(self.previewClosed)
+		if self.container.execute("%s %s/GlamSelect.py --preview %s %s/selection.png" % (PYTHON, PLUGIN_DIR, job, TMP)):
+			self.previewClosed(-1)
+
+	def previewData(self, data):
+		self.output.append(data.decode("utf-8", "replace") if isinstance(data, bytes) else data)
+
+	def previewClosed(self, retval):
+		self.container = None
+		if retval == 0 and self["preview"].instance:
+			self["preview"].instance.setPixmapFromFile(TMP + "/selection.png")
+			self["preview"].show()
+		self["previewStatus"].setText(_("Sample: a row, a high row and a tile, on %s") % self.folder if retval == 0 else _("Preview failed: %s") % ("".join(self.output).strip().split("\n")[-1] or retval))
+		if self.pending:
+			self.runPreview()
+
+	def keyDefaults(self):
+		self.busy = True
+		self.cfgStyle.value = "aura"
+		self.cfgPreset.value = "skin"
+		self.cfgDirection.value = GlamSelect.DEFAULT["direction"]
+		self.cfgStrength.value = GlamSelect.DEFAULT["strength"]
+		self.cfgOpacity.value = GlamSelect.DEFAULT["opacity"]
+		self.cfgLines.value = GlamSelect.DEFAULT["lines"]
+		self.cfgCorners.value = "0"
+		self.busy = False
+		self.createSetup()
+		self.schedule()
+
+	def keySave(self):
+		settings = self.settings()
+		skins = GlamSelect.todo(settings)
+		if not skins:
+			if settings != self.started:
+				self.write(settings)
+			self.close()
+			return
+		if BUILD.running:
+			self.session.open(MessageBox, _("Another skin is being made now. Try again when it is ready."), MessageBox.TYPE_INFO)
+			return
+		if self.write(settings):
+			self.session.openWithCallback(lambda *a: self.close(), GlamBuildScreen, None, {"selection": settings, "skins": skins})
+
+	def write(self, settings):
+		try:
+			GlamSelect.save(settings)
+			return True
+		except (IOError, OSError) as e:
+			self.session.open(MessageBox, str(e), MessageBox.TYPE_ERROR)
+			return False
+
+	def keyCancel(self):
+		askClose(self, self.isChanged(), self.close)
+
+
+# ---------------------------------------------------------------- parts of the skin that can be hidden
 class GlamPartsScreen(ConfigListScreen, Screen):
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -2107,14 +2546,15 @@ class GlamColorizerScreen(ConfigListScreen, Screen):
 		focus, title = self.focus()
 		self.previewFocus = focus
 		preset = self.makePreset()
-		data = {"preset": preset, "focus": focus, "title": title, "width": PREVIEW_SIZE[0], "height": PREVIEW_SIZE[1], "labels": CATEGORY_LABELS}
+		width, height = PREVIEW_WIDE if GlamSkin.isWide(screenHeight(), config.skin.primary_skin.value) else PREVIEW_SIZE
+		data = {"preset": preset, "focus": focus, "title": title, "width": width, "height": height, "labels": CATEGORY_LABELS}
 		key = json.dumps(preset, sort_keys=True)
 		self.liveRunning = None
 		if key != self.liveKey:  # the colours changed: the screen itself is repainted too
 			self.liveCount += 1
 			folder = "%s/live/%d" % (TMP, self.liveCount)
 			shutil.rmtree(folder, ignore_errors=True)
-			data["live"] = {"dir": folder, "files": list(FRAME_FILES.values()) + [GlamSkin.COLORIZER_WIDE]}
+			data["live"] = {"dir": folder, "from": GlamSkin.pictureFolder(GlamSkinMaker.MASTER, screenHeight()), "files": list(FRAME_FILES.values()) + [GlamSkin.COLORIZER_WIDE]}
 			self.liveRunning = (key, folder, preset["colors"])
 		with open(job, "w") as fd:
 			json.dump(data, fd)
@@ -2220,7 +2660,8 @@ def toast(session, text, timeout=6):
 
 class Builder:
 	"""makes the variants with a process of its own; it goes on when its screen is hidden"""
-	STEPS = {"recolor": _("Recolouring the pictures"), "pngquant": _("8-bit pictures (pngquant)"), "hands": _("Turning the hands of the clock"), "done": _("Finishing")}
+	PART = {"scale": (0, .6), "download": (0, .7), "unpack": (.7, .3), "recolor": (0, .7), "pngquant": (.7, .2), "hands": (.9, .1), "selection": (.9, .1)}  # of one step
+	STEPS = {"recolor": _("Recolouring the pictures"), "pngquant": _("8-bit pictures (pngquant)"), "hands": _("Turning the hands of the clock"), "selection": _("Painting the selections"), "scale": _("Pictures in the new size"), "download": _("Downloading from GitHub"), "unpack": _("Unpacking"), "done": _("Finishing")}
 
 	def __init__(self):
 		self.running = False
@@ -2232,7 +2673,7 @@ class Builder:
 
 	def reset(self, jobs, hands=None):
 		self.jobs = jobs or []
-		self.hands = hands  # {"glow": ..., "skins": [...]}: only the hands of the clock
+		self.hands = hands  # {"glow": ..., "skins": [...]}: only the hands of the clock; {"selection": {...}, "skins": [...]}: only the selections
 		self.quiet = False  # after an upgrade of the skin: no message at the end
 		self.buffer = ""
 		self.current = None
@@ -2299,15 +2740,19 @@ class Builder:
 			self.variant = "%s  (%s / %s)" % (parts[3], parts[1], parts[2])
 			self.handsPart = (int(parts[1]) - 1, max(1, int(parts[2])))
 		elif kind == "HANDSERR" and len(parts) >= 2:
-			self.errors.append("%s: %s" % (parts[1], " ".join(parts[2:])))
+			self.errors.append("%s: %s" % (parts[1], resolutionError(" ".join(parts[2:]))))
+		elif kind == "R" and len(parts) == 6:  # another resolution: R <step> <steps> <what> <done> <total>
+			i, n, done, total = int(parts[1]), max(1, int(parts[2])), int(parts[4]), max(1, int(parts[5]))
+			self.percent = max(self.percent, int(100.0 * (i + self.PART.get(parts[3], (0, 1))[0] + self.PART.get(parts[3], (0, 1))[1] * done / float(total)) / n))
+			self.step = self.STEPS.get(parts[3], parts[3]) + ("  %d%%" % (100 * done // total) if parts[3] in ("download", "unpack") else "  %d / %d" % (done, total))
 		elif kind == "P" and parts[1] == "hands" and len(parts) == 4:
 			done, total = int(parts[2]), max(1, int(parts[3]))
 			self.percent = int(100.0 * (self.handsPart[0] + done / float(total)) / self.handsPart[1])
-			self.step = self.STEPS["hands"]
+			self.step = self.STEPS["selection" if self.hands and self.hands.get("selection") else "hands"]
 		elif kind == "P" and len(parts) == 4:
 			step, done, total = parts[1], int(parts[2]), int(parts[3])
 			# recolouring is most of the work, pngquant the rest
-			self.percent = done * 80 // max(1, total) if step == "recolor" else 80 + done * 20 // max(1, total) if step == "pngquant" else 100
+			self.percent = done * 80 // max(1, total) if step == "recolor" else 80 + done * 15 // max(1, total) if step == "pngquant" else 95 + done * 5 // max(1, total) if step == "selection" else 95
 			self.step = self.STEPS.get(step, step) + ("  %d / %d" % (done, total) if total else "")
 		elif kind == "DONE" and len(parts) >= 2:
 			self.done.append(GlamSkinMaker.variantDir(parts[1]))
@@ -2321,9 +2766,9 @@ class Builder:
 			if parts[2] != "0":
 				self.errors.append(_("%s: %s problems in the XMLs (see the log)") % (GlamSkinMaker.variantDir(parts[1]), parts[2]))
 		elif kind == "ERR" and len(parts) >= 2:
-			self.errors.append("%s: %s" % (GlamSkinMaker.variantDir(parts[1]), " ".join(parts[2:])))
+			self.errors.append("%s: %s" % (GlamSkinMaker.variantDir(parts[1]), resolutionError(" ".join(parts[2:]))))
 		elif kind == "END":
-			self.handsReady = bool(self.hands)
+			self.handsReady = bool(self.hands) and not (self.hands.get("resolution") and self.errors and parts[1] == "0")
 		elif line:
 			print("[GlamourAuraSetup] %s" % line)
 
@@ -2342,6 +2787,10 @@ class Builder:
 		self.tick()
 
 	def resultText(self):
+		if self.handsReady and self.hands.get("resolution"):
+			return _("GlamourAura: %s is ready. Open GlamourAura Setup to activate it.") % resolutionTarget(self.hands["resolution"])
+		if self.handsReady and self.hands.get("selection"):
+			return _("GlamourAura: the new selections are ready. Open GlamourAura Setup to see them.")
 		if self.handsReady:
 			return _("GlamourAura: the hands of the clock are ready. Open GlamourAura Setup to see them.")
 		if not self.done:
@@ -2359,6 +2808,12 @@ class Builder:
 			self.container.appClosed.remove(self.closed)
 			self.container.kill()  # the whole process group: the workers and pngquant too
 			self.container = None
+		if self.hands and self.hands.get("resolution"):
+			job = self.hands["resolution"]
+			GlamRes.clean(job["to"])
+			if job["variant"]:
+				shutil.rmtree(GlamRes.path(resolutionTarget(job) + ".new"), ignore_errors=True)
+			self.errors.append(_("%s: stopped") % resolutionLabel(job["to"]))
 		if self.current:
 			GlamSkinMaker.cleanUnfinished(self.current)
 			self.errors.append(_("%s: stopped") % GlamSkinMaker.variantDir(self.current))
@@ -2367,6 +2822,9 @@ class Builder:
 	def ask(self, session):
 		"""after the work: the restart for the active skin, or the activation of a new one"""
 		self.unseen = False
+		if self.hands and self.hands.get("resolution"):
+			askResolution(session, self.hands["resolution"])
+			return
 		if self.hands:
 			reloadSkin(session)
 			return
@@ -2394,7 +2852,7 @@ class GlamBuildScreen(Screen):
 		if self.fresh:
 			BUILD.start(session, jobs, hands)
 		jobs = BUILD.jobs
-		self.setTitle(_("Hands of the analogue clock") if BUILD.hands else _("Making GlamourAura variants") if len(jobs) != 1 else _("Making %s") % GlamSkinMaker.variantDir(jobs[0]["name"]))
+		self.setTitle(_("Resolution") + ": " + resolutionLabel(BUILD.hands["resolution"]["to"]) if BUILD.hands and BUILD.hands.get("resolution") else _("Selection style") if BUILD.hands and BUILD.hands.get("selection") else _("Hands of the analogue clock") if BUILD.hands else _("Making GlamourAura variants") if len(jobs) != 1 else _("Making %s") % GlamSkinMaker.variantDir(jobs[0]["name"]))
 		self.toasts = canToast(session)
 		self["variant"] = Label()
 		self["progress"] = ProgressBar()
@@ -2497,11 +2955,28 @@ class UpgradeCheck:
 		self.timer.start(30000, True)  # after the GUI has settled
 
 	def check(self):
+		followSkin()
+		if not BUILD.running and GlamSkinMaker.RESOLUTION == "hd" and GlamRes.outdated("hd") and pillowInstalled():
+			job = dict(resolutionJob("hd"), variant=None)  # the FHD skin was upgraded: HD from it again, quietly; the variants below
+			if not resolutionPlan(job)[3]:
+				BUILD.start(self.session, None, {"resolution": job})
+				BUILD.quiet = True
+				BUILD.execute()
+				self.timer.start(300000, True)
+				return
 		glow = config.plugins.GlamourAuraSetup.handGlow.value
 		if not BUILD.running and GlamSkinMaker.masterInstalled() and pillowInstalled():
 			skins = GlamScreens.otherGlow(glow)
 			if skins:  # an upgrade of the skin brought its own hands (or their making was stopped): the setting again, quietly
 				BUILD.start(self.session, None, {"glow": glow, "skins": skins})
+				BUILD.quiet = True
+				BUILD.execute()
+				self.timer.start(120000, True)
+				return
+			settings = GlamSelect.load()
+			skins = GlamSelect.todo(settings)
+			if skins:  # the same for the selections
+				BUILD.start(self.session, None, {"selection": settings, "skins": skins})
 				BUILD.quiet = True
 				BUILD.execute()
 				self.timer.start(120000, True)
@@ -2537,19 +3012,21 @@ def main(session, **kwargs):
 
 
 def menu(menuid, **kwargs):
-	if menuid == "system" and GlamSkinMaker.masterInstalled():
+	if menuid == "system" and GlamSkinMaker.baseInstalled():
 		return [(_("GlamourAura Setup"), main, "glamouraura_setup", 46)]
 	return []
 
 
 def sessionstart(reason, session=None, **kwargs):
 	if reason == 0 and session is not None:
+		followSkin()
+		rendererWatch.start()
 		GlamScroll.refresh()  # the skin may have been updated: the scrolling options again from it
 		upgradeCheck.start(session)
 
 
 def Plugins(**kwargs):
-	if not GlamSkinMaker.masterInstalled():  # without the master GlamourAuraFHD-ATV the plugin is not shown anywhere
+	if not GlamSkinMaker.baseInstalled():  # without the master GlamourAuraFHD-ATV the plugin is not shown anywhere
 		return []
 	return [
 		PluginDescriptor(name=_("GlamourAura Setup"), description=_("Colour variants of the GlamourAura skin"), where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", fnc=main),

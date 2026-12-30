@@ -22,8 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # The skin can give its own list in colorizer_preview.txt: "path x y w h" per line (same canvas).
 WIDTH, HEIGHT = 1320, 270
 LAYOUT = (
-	("selections/aurasel1305.png", (10, 8, 760, 40)),
-	("selections/channelselbig.png", (10, 54, 760, 32)),
+	("selections/row_L4.png", (10, 8, 760, 40)),
+	("selections/row_M8.png", (10, 54, 760, 32)),
 	("menu/title_aura.png", (10, 92, 760, 52)),
 	("prev.png", (10, 152, 112, 112)),
 	("menu/accentglowbl.png", (130, 152, 120, 112)),
@@ -384,7 +384,7 @@ def main(jobfile, out):
 		if REGULAR and not os.path.isfile(REGULAR):
 			REGULAR = None
 		if job.get("live"):
-			renderLive(job["preset"], master, job["live"])
+			renderLive(job["preset"], os.path.join(GlamSkinMaker.ENIGMA, job["live"].get("from") or GlamSkinMaker.MASTER), job["live"])
 		focus = job.get("focus") or ""
 		if focus.startswith("font:"):
 			role = focus.split(":", 1)[1]

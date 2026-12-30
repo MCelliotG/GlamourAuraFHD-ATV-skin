@@ -44,11 +44,369 @@
     <widget name="details" position="665,135" size="1200,790" font="Regular;32" foregroundColor="white" backgroundColor="background20" transparent="1" scrollbarMode="showOnDemand" zPosition="7" valign="top" />
     <panel name="FullKeys2" />
   </screen>
+  <!-- Movie screen styles (OpenATV 8.x). Same names as in the default skin of OpenATV, except MovieSelectionPosters. The list style is a separate setting, see skinTemplates.xml -->
+  <screen name="MovieSSide" flags="wfNoBorder">
+    <panel name="MainBackgroundClock" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/movieselectionaura.png" position="0,0" size="645,1080" zPosition="-11" alphatest="off" transparent="1" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSSide.3" position="50,80" size="580,90" font="RegularB; 36" halign="center" valign="center" foregroundColor="black" backgroundColor="grey2" transparent="1" zPosition="7" />
+    <widget source="Title" render="Label" position="665,35" size="875,95" font="Regular; 34" halign="left" valign="bottom" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="waitingtext" position="665,135" size="1200,720" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <widget name="chosenletter" position="1545,35" size="105,95" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="665,857" size="1200,45" font="RegularB; 27" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_info_medium.png" position="665,905" size="90,45" alphatest="blend" zPosition="4" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_menu_medium.png" position="765,905" size="90,45" alphatest="blend" zPosition="4" transparent="1" />
+    <panel name="FullKeys2" />
+  </screen>
+  <screen name="MovieSFullIcons" flags="wfNoBorder">
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_info_medium.png" position="0,0" size="90,45" alphatest="blend" zPosition="7" transparent="1" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_menu_medium.png" position="100,0" size="90,45" alphatest="blend" zPosition="7" transparent="1" />
+    <widget name="movie_sort" pixmaps="GACommon/icons/movie/az.png,GACommon/icons/movie/newtop.png,GACommon/icons/movie/shuffle.png,GACommon/icons/movie/za.png,GACommon/icons/movie/oldtop.png,GACommon/icons/movie/faz.png,GACommon/icons/movie/fza.png" position="200,0" size="90,45" alphatest="blend" zPosition="7" transparent="1" backgroundColor="background20" />
+    <widget name="movie_off" pixmaps="GACommon/icons/movie/ask.png,GACommon/icons/movie/movielist.png,GACommon/icons/movie/quit.png,GACommon/icons/movie/pause.png,GACommon/icons/movie/playlist.png,GACommon/icons/movie/playlistquit.png,GACommon/icons/movie/loop.png" position="300,0" size="90,45" alphatest="blend" zPosition="7" transparent="1" backgroundColor="background20" />
+  </screen>
+  <!-- Wide movie selection -->
+  <screen name="MovieSWide" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="waitingtext" position="60,152" size="1840,700" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,858" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,id=MovieSWide.1" position="60,862" size="1800,46" font="Regular; 29" valign="center" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="60,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="470,912" size="420,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionWide" label="Wide movie selection" base="MovieSelection" libraryScreen="MovieLibraryWide" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSWide" />
+    <widget name="list" position="60,152" size="1840,700" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="60,152" size="1840,700" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget source="Service" render="Label" position="1110,912" size="120,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="1235,912" size="150,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1390,912" size="470,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryWide" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSWide" />
+    <widget name="list" position="60,152" size="1840,700" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="60,152" size="1840,700" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="960,912" size="900,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Advance Movie List -->
+  <screen name="MovieSAdvanced" flags="wfNoBorder">
+    <panel name="MovieSSide" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="178,185" size="325,325" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MovieBackdrop" render="Pixmap" position="50,185" size="580,326" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget source="MoviePoster" render="Pixmap" position="60,300" size="134,201" scale="1" alphatest="blend" transparent="1" zPosition="8" />
+    <widget source="MovieDetails" render="Label" position="50,530" size="580,42" font="RegularB; 27" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSAdvanced.1" position="50,580" size="580,305" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieSelectionAdvanced" label="Advance Movie List" base="MovieSelection" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSAdvanced" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <panel name="MovieSIcons" />
+    <widget source="Service" render="Label" position="50,910" size="100,40" font="RegularB; 30" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="155,910" size="325,40" font="Regular; 32" halign="center" valign="center" foregroundColor="amarillo" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">StartTime</convert>
+      <convert type="ClockToText">LongDate</convert>
+    </widget>
+    <widget source="Service" render="Label" position="485,910" size="145,40" font="RegularB; 30" halign="right" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Classic: details on the left (EMC) -->
+  <screen name="MovieSClassicLeft" flags="wfNoBorder">
+    <panel name="MovieSSide" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="50,248" size="210,210" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MoviePoster" render="Pixmap" position="50,195" size="210,315" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget source="MovieDetails" render="Label" position="50,530" size="580,42" font="RegularB; 27" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSClassicLeft.1" position="50,580" size="580,305" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieSelectionClassicLeft" label="Classic: details on the left (EMC)" base="MovieSelection" libraryScreen="MovieLibraryClassicLeft" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicLeft" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <panel name="MovieSIcons" />
+    <widget source="Service" render="Label" position="280,195" size="350,75" font="RegularB; 32" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">RecordServiceName</convert>
+    </widget>
+    <widget source="Service" render="Label" position="280,275" size="350,60" font="Regular; 30" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">StartTime</convert>
+      <convert type="ClockToText">LongDate</convert>
+    </widget>
+    <widget source="Service" render="Label" position="280,340" size="350,60" font="Regular; 30" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="280,405" size="350,60" font="Regular; 30" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryClassicLeft" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicLeft" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="1155,905" size="710,50" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Classic: details below the list (EMC) -->
+  <screen name="MovieSClassicBottom" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="waitingtext" position="60,155" size="1840,500" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,663" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="60,720" size="187,187" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MoviePoster" render="Pixmap" position="60,675" size="187,280" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSClassicBottom.3" position="275,675" size="1025,52" font="RegularB; 39" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDetails" render="Label" position="1310,675" size="550,52" font="Regular; 30" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSClassicBottom.2" position="275,735" size="1585,173" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="275,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="685,912" size="420,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionClassicBottom" label="Classic: details below the list (EMC)" base="MovieSelection" libraryScreen="MovieLibraryClassicBottom" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicBottom" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget source="Service" render="Label" position="1110,912" size="120,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="1235,912" size="150,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1390,912" size="470,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryClassicBottom" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicBottom" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="960,912" size="900,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Classic: left preview (EMC) -->
+  <screen name="MovieSClassicLeftPreview" flags="wfNoBorder">
+    <panel name="MovieSSide" />
+    <!-- MiniTV -->
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowtr.png" position="332,193" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowbl.png" position="48,253" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="session.VideoPicture" render="Pig" position="50,195" size="580,326" backgroundColor="transparent" zPosition="21" />
+    <widget source="MovieDetails" render="Label" position="50,530" size="580,42" font="RegularB; 27" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSClassicLeftPreview.1" position="50,580" size="580,305" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieSelectionClassicLeftPreview" label="Classic: left preview (EMC)" base="MovieSelection" libraryScreen="MovieLibraryClassicLeftPreview" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicLeftPreview" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <panel name="MovieSIcons" />
+    <widget source="Service" render="Label" position="50,910" size="100,40" font="RegularB; 30" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="155,910" size="325,40" font="Regular; 32" halign="center" valign="center" foregroundColor="amarillo" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">StartTime</convert>
+      <convert type="ClockToText">LongDate</convert>
+    </widget>
+    <widget source="Service" render="Label" position="485,910" size="145,40" font="RegularB; 30" halign="right" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1155,905" size="710,50" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryClassicLeftPreview" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicLeftPreview" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="665,135" size="1200,720" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="1155,905" size="710,50" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Classic: bottom preview (EMC) -->
+  <screen name="MovieSClassicBottomPreview" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="waitingtext" position="60,155" size="1840,500" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,663" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <!-- MiniTV -->
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowtr.png" position="256,675" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowbl.png" position="60,685" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="session.VideoPicture" render="Pig" position="62,677" size="492,276" backgroundColor="transparent" zPosition="21" />
+    <widget source="MoviePoster" render="Pixmap" position="1673,675" size="187,280" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSClassicBottomPreview.3" position="580,672" size="1075,52" font="RegularB; 39" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDetails" render="Label" position="580,724" size="1075,40" font="Regular; 30" halign="left" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSClassicBottomPreview.2" position="580,770" size="1075,138" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="580,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="980,912" size="215,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionClassicBottomPreview" label="Classic: bottom preview (EMC)" base="MovieSelection" libraryScreen="MovieLibraryClassicBottomPreview" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicBottomPreview" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget name="freeDiskSpace" position="1200,912" size="455,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryClassicBottomPreview" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSClassicBottomPreview" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,500" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="1200,912" size="455,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Overview with cover and information (AMS) -->
+  <screen name="MovieSOverview" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="148,230" size="300,300" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MoviePoster" render="Pixmap" position="148,157" size="300,450" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget name="waitingtext" position="555,155" size="1325,450" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,622" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSOverview.3" position="60,635" size="1240,52" font="RegularB; 39" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDetails" render="Label" position="1310,635" size="550,52" font="Regular; 30" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSOverview.2" position="60,695" size="1800,213" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="60,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="470,912" size="420,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionOverview" label="Overview with cover and information (AMS)" base="MovieSelection" libraryScreen="MovieLibraryOverview" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSOverview" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget source="Service" render="Label" position="1110,912" size="120,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="1235,912" size="150,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1390,912" size="470,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryOverview" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSOverview" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="960,912" size="900,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Overview with mini TV (AMS) -->
+  <screen name="MovieSOverviewPreview" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <!-- MiniTV -->
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowtr.png" position="240,155" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowbl.png" position="60,157" size="300,270" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="session.VideoPicture" render="Pig" position="62,157" size="476,268" backgroundColor="transparent" zPosition="21" />
+    <widget name="waitingtext" position="555,155" size="1325,450" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,622" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="60,690" size="187,187" scale="1" alphatest="blend" transparent="1" zPosition="5" />
+    <widget source="MoviePoster" render="Pixmap" position="60,640" size="187,280" scale="1" alphatest="blend" transparent="1" zPosition="6" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSOverviewPreview.3" position="275,635" size="1025,52" font="RegularB; 39" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDetails" render="Label" position="1310,635" size="550,52" font="Regular; 30" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSOverviewPreview.2" position="275,695" size="1585,213" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="275,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="685,912" size="420,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionOverviewPreview" label="Overview with mini TV (AMS)" base="MovieSelection" libraryScreen="MovieLibraryOverviewPreview" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSOverviewPreview" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget source="Service" render="Label" position="62,435" size="476,50" font="RegularB; 32" halign="left" valign="center" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">RecordServiceName</convert>
+    </widget>
+    <widget source="Service" render="Label" position="62,487" size="476,45" font="Regular; 30" halign="left" valign="center" foregroundColor="amarillo" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">StartTime</convert>
+      <convert type="ClockToText">LongDate</convert>
+    </widget>
+    <widget source="Service" render="Label" position="62,537" size="230,45" font="Regular; 30" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="300,537" size="238,45" font="Regular; 30" halign="right" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1390,912" size="470,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryOverviewPreview" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSOverviewPreview" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="555,155" size="1325,450" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="960,912" size="900,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Poster grid -->
+  <screen name="MovieSPosters" flags="wfNoBorder">
+    <panel name="ScreenElements7" />
+    <ePixmap pixmap="GACommon/images/movie.png" position="25,10" size="130,130" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget source="Title" render="Label" position="165,50" size="1490,90" font="RegularB; 45" halign="center" valign="bottom" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget name="chosenletter" position="165,40" size="105,95" font="RegularB; 45" halign="left" valign="bottom" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget name="waitingtext" position="60,155" size="1840,610" font="Regular; 37" halign="center" valign="center" zPosition="12" transparent="0" backgroundColor="background20" foregroundColor="secondary" />
+    <eLabel position="60,772" size="1800,2" backgroundColor="secondary" zPosition="6" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MovieSPosters.3" position="60,780" size="900,52" font="RegularB; 39" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDetails" render="Label" position="970,780" size="890,52" font="Regular; 30" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MovieSPosters.1" position="60,834" size="1800,76" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="MovieSFullIcons" position="60,912" size="400,45" />
+    <widget conditional="MovieSelectionStatus" source="MovieSelectionStatus" render="Label" position="470,912" size="420,45" font="RegularB; 25" halign="left" valign="center" foregroundColor="accentlight" backgroundColor="background20" transparent="1" zPosition="7" />
+    <panel name="FullKeysBT" />
+  </screen>
+  <screen name="MovieSelectionPosters" label="Poster grid" base="MovieSelection" libraryScreen="MovieLibraryPosters" position="0,0" size="1920,1080" title="Movie Selection" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSPosters" />
+    <widget name="list" position="60,155" size="1840,610" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('', 'compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,610" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('', 'compact', 'classic'))" />
+    <widget source="Service" render="Label" position="1110,912" size="120,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="ServiceTime">Duration</convert>
+      <convert type="ClockToText">AsLength</convert>
+    </widget>
+    <widget source="Service" render="Label" position="1235,912" size="150,45" font="RegularB; 29" halign="left" valign="center" foregroundColor="accent" backgroundColor="background20" transparent="1" zPosition="7" noWrap="1">
+      <convert type="MovieInfo">FileSize</convert>
+    </widget>
+    <widget name="freeDiskSpace" position="1390,912" size="470,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <screen name="MovieLibraryPosters" position="0,0" size="1920,1080" title="Movie Library" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="MovieSPosters" />
+    <widget name="list" position="60,155" size="1840,610" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="background20" itemAlignment="centerTop" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XL2.png" zPosition="5" condition="config.movielist.widgetStyle.value in ('compact', 'classic')" />
+    <widget name="list" position="60,155" size="1840,610" pathIconSize="50" dataIconSize="50" progressIconSize="50" progressBarSize="80" fontName="Regular" pbarShift="10" pbarHeight="20" pbarLargeWidth="70" pbarColour="background20" pbarColourSeen="accent" pbarColourRec="red" partIconeShift="2" spaceIconeText="10" iconsWidth="30" trashShift="2" dirShift="2" spaceRight="5" dateWidth="250" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" transparent="1" foregroundColorSelected="accentlight" backgroundColorSelected="selectionBack" itemAlignment="centerTop" zPosition="5" condition="not (config.movielist.widgetStyle.value in ('compact', 'classic'))" />
+    <widget source="status" render="Label" position="960,912" size="900,45" font="Regular; 29" halign="right" valign="center" foregroundColor="secondary" backgroundColor="background20" transparent="1" zPosition="7" />
+  </screen>
+  <!-- Classic movie information bar (EMC) -->
+  <screen name="MoviePlayerClassic" label="Classic movie information bar (EMC)" base="MoviePlayer" position="0,0" size="1920,1080" title="InfoBar" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="ClockLabel1" />
+    <panel name="MovieBG" />
+    <widget source="MoviePoster" render="Pixmap" position="60,575" size="197,295" scale="1" alphatest="blend" transparent="1" zPosition="9" />
+    <widget source="MovieDetails" render="Label" position="290,735" size="1590,42" font="RegularB; 27" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MoviePlayerClassic.3" position="290,775" size="1590,95" font="Regular; 55" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <panel name="MovieD+P" />
+    <panel name="MovieServiceInfos" />
+    <panel name="MoviePVRState" />
+  </screen>
+  <!-- Movie information bar -->
+  <screen name="MoviePlayerAdvanced" label="Movie information bar" base="MoviePlayer" position="0,0" size="1920,1080" title="InfoBar" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="ClockLabel1" />
+    <panel name="MovieBG" />
+    <widget source="MoviePoster" render="Pixmap" position="60,575" size="197,295" scale="1" alphatest="blend" transparent="1" zPosition="9" />
+    <ePixmap pixmap="GACommon/menu/menufadetop.png" position="0,470" size="1920,75" zPosition="-11" alphatest="off" transparent="1" />
+    <eLabel position="0,545" size="1920,160" backgroundColor="background20" zPosition="-11" />
+    <ePixmap pixmap="GACommon/menu/menufadebottom.png" position="0,705" size="1920,75" zPosition="-11" alphatest="off" transparent="1" />
+    <widget source="MovieDetails" render="Label" position="290,535" size="1590,42" font="RegularB; 27" halign="left" valign="center" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieDescription" render="GlamRun" options="movetype=running,direction=top,speed=40,repeat=1,startdelay=5000,wrap,id=MoviePlayerAdvanced.1" position="290,580" size="1590,120" font="Regular; 30" valign="top" foregroundColor="white" backgroundColor="background20" transparent="1" zPosition="7" />
+    <widget source="MovieTitle" render="GlamRun" options="movetype=running,direction=left,speed=80,repeat=1,startdelay=3000,nowrap,ellipsis=1,id=MoviePlayerAdvanced.3" position="290,775" size="1590,95" font="Regular; 55" halign="left" valign="center" foregroundColor="white" backgroundColor="secondary" transparent="1" zPosition="7" />
+    <panel name="MovieD+P" />
+    <panel name="MovieServiceInfos" />
+    <panel name="MoviePVRState" />
+  </screen>
   <screen name="mySmallChannelSelection" title="my Small Channel Selection" backgroundColor="transparent" flags="wfNoBorder" position="center,center" size="1920,1080">
     <panel name="EventViewScreen" />
     <ePixmap position="135,315" size="400,400" pixmap="GACommon/images/channelselection.png" alphatest="blend" transparent="1" zPosition="5" />
     <widget source="Title" render="Label" position="655,40" size="990,95" font="Regular; 34" backgroundColor="background20" transparent="1" halign="left" valign="top" zPosition="4" foregroundColor="accent1" />
-    <widget name="list" position="655,135" size="1205,800" scrollbarMode="showOnDemand" colorServiceDescription="secondary" colorServiceDescriptionSelected="accentlight" colorEventProgressbarBorder="white" colorEventProgressbar="secondary" colorEventProgressbarBorderSelected="accentlight" colorEventProgressbarSelected="secondary" foregroundColorServiceNotAvail="darkgrey" serviceItemHeight="50" serviceNumberFont="Numbers;31" serviceNameFont="RegularB;36" serviceInfoFont="Regular;33" progressBarWidth="75" progressbarHeight="18" itemsDistances="15" fieldMargins="20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/channelsel.png" itemHeight="50" zPosition="3" />
+    <widget name="list" position="655,135" size="1205,800" scrollbarMode="showOnDemand" colorServiceDescription="secondary" colorServiceDescriptionSelected="accentlight" colorEventProgressbarBorder="white" colorEventProgressbar="secondary" colorEventProgressbarBorderSelected="accentlight" colorEventProgressbarSelected="secondary" foregroundColorServiceNotAvail="darkgrey" serviceItemHeight="50" serviceNumberFont="Numbers;31" serviceNameFont="RegularB;36" serviceInfoFont="Regular;33" progressBarWidth="75" progressbarHeight="18" itemsDistances="15" fieldMargins="20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" itemHeight="50" zPosition="3" />
     <panel name="FullKeys2" />
   </screen>
   <screen name="EventViewSimple" position="0,0" size="1920,1080" title="EventviewSimple" flags="wfNoBorder" backgroundColor="transparent">
@@ -68,7 +426,7 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/networkadapter.png" alphatest="on" transparent="1" zPosition="5" />
     <!-- Network adapters -->
-    <widget source="adapterList" render="Listbox" position="540,105" size="1305,320" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="adapterList" render="Listbox" position="540,105" size="1305,320" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <!-- connected, no-link, idle -->
       <template name="Default" colors="accent,red,grey" fonts="Numbers;30,enigma2icons;42,Numbers;34,Numbers;26,Regular;30,Numbers;32,enigma2icons;36" itemHeight="80">
         <!-- Header -->
@@ -98,7 +456,7 @@
     <widget source="savedLabel" render="Label" position="540,480" size="1305,50" font="Regular:32" foregroundColor="white" backgroundColor="background20" padding="15,0" verticalAlignment="center" widgetBorderColor="accent" widgetBorderWidth="1">
       <convert type="ConditionalShowHide" />
     </widget>
-    <widget source="savedList" render="Listbox" position="540,535" size="1305,320" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" zPosition="5">
+    <widget source="savedList" render="Listbox" position="540,535" size="1305,320" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" zPosition="5">
       <template name="Default" colors="accent,red,grey" fonts="Regular;30,Numbers;30,enigma2icons;36" itemHeight="80">
         <!-- Header -->
         <rowtemplate>
@@ -126,7 +484,7 @@
   <screen name="NetworkMountsOverview" position="0,0" size="1920,1080" title="Network Mounts Overview" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/netmounts.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="mountList" render="Listbox" position="540,105" size="1305,640" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="mountList" render="Listbox" position="540,105" size="1305,640" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <template name="Default" colors="accent,red,grey" fonts="RegularB;34,Regular;30" itemHeight="80">
         <mode name="default">
           <text index="ShareName" position="0,0" size="300,80" font="0" foregroundColor="white" padding="5,0" verticalAlignment="center" />
@@ -142,7 +500,7 @@
   <screen name="NetworkShares" position="0,0" size="1920,1080" title="Network Shares Browser" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/netmounts_manager.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="list" render="Listbox" position="540,105" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="540,105" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <template name="Default" colors="accent,red,grey" fonts="enigma2icons;48,RegularB;34,enigma2icons;42,Regular;28" itemHeight="80">
         <rowtemplate>
           <text index="Glyph" position="0,0" size="70,80" font="0" foregroundColor="white" horizontalAlignment="center" padding="5,0" verticalAlignment="center" />
@@ -166,7 +524,7 @@
   <screen name="NetworkWiFiScan" position="0,0" size="1920,1080" title="Wi-Fi Scan" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/wifi.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="list" render="Listbox" position="540,105" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="540,105" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <template name="Default" colors="accent,red,grey" fonts="Regular;30,Numbers;30,enigma2icons;42" itemHeight="80">
         <mode name="default">
           <panel position="0,0" size="e,e">
@@ -210,7 +568,7 @@
   <screen name="NetworkMacSetup" position="0,0" size="1920,1080" title="MAC-address settings" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/nim2.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget name="HelpWindow" position="540,740" size="1320,120" zPosition="11" transparent="1" alphatest="blend" />
     <panel name="FullKeys1" />
   </screen>
@@ -251,7 +609,7 @@
   <screen name="NetworkInadynSetup" position="0,0" size="1920,1080" title="Inadyn Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/inadyn.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget name="HelpWindow" position="540,740" size="1320,120" zPosition="11" transparent="1" alphatest="blend" />
     <panel name="FullKeys1" />
   </screen>
@@ -263,14 +621,14 @@
   <screen name="NetworkuShareSetup" position="0,0" size="1920,1080" title="Network uShare Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/ushare.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget name="HelpWindow" position="540,740" size="1320,120" zPosition="11" transparent="1" alphatest="blend" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="uShareSelection" position="0,0" size="1920,1080" title="uShare Selection" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/ushare.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="checkList" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="checkList" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="NetworkNfs" position="0,0" size="1920,1080" title="Network Nfs" flags="wfNoBorder" backgroundColor="transparent">
@@ -309,7 +667,7 @@
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowt810.png" position="540,725" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1040,810" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <widget name="description" position="540,725" size="1320,130" backgroundColor="background20" transparent="1" font="Regular; 32" zPosition="5" foregroundColor="secondary" />
-    <widget name="config" font="Regular; 32" position="540,105" size="1320,495" scrollbarMode="showOnDemand" foregroundColorSelected="accent1" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/setupsel.png" alphatest="off" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="config" font="Regular; 32" position="540,105" size="1320,495" scrollbarMode="showOnDemand" foregroundColorSelected="accent1" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L1.png" alphatest="off" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
     <widget name="footnote" position="540,55" size="700,50" backgroundColor="background20" transparent="1" font="Regular; 32" zPosition="5" foregroundColor="white" />
     <widget name="HelpWindow" position="540,595" size="1320,130" zPosition="11" transparent="1" />
     <panel name="FullKeys1" />
@@ -392,7 +750,7 @@
   <screen name="NetworkMountsMenu" position="0,0" size="1920,1080" title="Mounts Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/netmounts.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="menulist" font="Regular; 45" position="540,90" size="1305,560" itemHeight="80" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" zPosition="5" />
+    <widget name="menulist" font="Regular; 45" position="540,90" size="1305,560" itemHeight="80" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" zPosition="5" />
     <widget source="introduction" render="Label" position="540,645" size="1305,200" font="RegularB; 33" halign="center" backgroundColor="background20" transparent="1" zPosition="6" foregroundColor="secondary" valign="center" />
     <panel name="FullKeys1" />
   </screen>
@@ -409,14 +767,14 @@
   <screen name="Bouquet1" position="0,0" size="1920,1080" title="IPTV Bouquet" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/bouquet.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,90" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="list" position="540,90" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 03. INFO SCREENS -->
   <screen name="Infopanel" position="0,0" size="1920,1080" title="Infopanel" backgroundColor="transparent" flags="wfNoBorder">
     <panel name="ScreenElements1" />
     <ePixmap pixmap="GACommon/images/infopanel.png" position="255,315" size="400,400" transparent="1" alphatest="on" zPosition="5" />
-    <widget name="Mlist" font="Regular; 45" position="800,90" size="900,750" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="80" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/menuself900.png" alphatest="off" zPosition="3" />
+    <widget name="Mlist" font="Regular; 45" position="800,90" size="900,750" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="80" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_S3.png" alphatest="off" zPosition="3" />
     <widget name="label1" position="810,865" size="890,80" font="RegularB; 33" backgroundColor="background20" transparent="1" valign="center" zPosition="5" halign="left" foregroundColor="accent" />
   </screen>
   <screen name="Info" position="0,0" size="1920,1080" title="Info" backgroundColor="transparent" flags="wfNoBorder">
@@ -461,14 +819,14 @@
   <screen name="SoftwareManagerSetup" position="0,0" size="1920,1080" title="SoftwareManager Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/softupdate.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="540,60" size="1305,600" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="config" position="540,60" size="1305,600" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget source="introduction" render="Label" position="540,660" size="1305,200" font="Regular; 32" backgroundColor="background20" foregroundColor="secondary" zPosition="13" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="SoftwareManagerInfo" position="0,0" size="1920,1080" title="SoftwareManager information" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/softupdate.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="list" render="Listbox" position="540,90" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="5">
+    <widget source="list" render="Listbox" position="540,90" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="5">
       <convert type="TemplatedMultiContent">
  {"template": [
  MultiContentEntryText(pos = (5, 0), size = (743, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), # index 0 is the name
@@ -490,7 +848,7 @@
     <ePixmap position="640,275" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_right2.png" transparent="1" alphatest="blend" />
     <ePixmap position="590,220" size="54,54" zPosition="11" pixmap="GlamourAuraFHD-ATV/buttons/key_up2.png" transparent="1" alphatest="blend" />
     <ePixmap position="587,325" size="54,54" zPosition="11" pixmap="GlamourAuraFHD-ATV/buttons/key_down2.png" transparent="1" alphatest="blend" />
-    <widget name="config" position="700,180" size="1095,500" itemHeight="50" font="RegularB; 38" enableWrapAround="1" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/channelsel.png" alphatest="off" zPosition="7" />
+    <widget name="config" position="700,180" size="1095,500" itemHeight="50" font="RegularB; 38" enableWrapAround="1" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" alphatest="off" zPosition="7" />
     <widget source="options" render="Label" position="540,700" size="1305,150" halign="center" valign="center" font="Regular; 34" backgroundColor="background20" foregroundColor="amarillo" transparent="1" zPosition="6" />
     <widget source="description" render="Label" position="540,60" size="1305,105" halign="center" valign="center" font="RegularB; 36" backgroundColor="background20" foregroundColor="secondary" transparent="1" zPosition="8" />
     <panel name="FullKeys1" />
@@ -499,13 +857,13 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/softupdate.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="text" render="Label" position="540,90" size="1305,80" font="Regular; 32" backgroundColor="background20" transparent="1" valign="center" zPosition="5" halign="left" foregroundColor="accentlight" scrollbarMode="showOnDemand" />
-    <widget name="list" font="Regular; 32" position="540,190" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="list" font="Regular; 32" position="540,190" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
   </screen>
   <!-- Package Feed Selection -->
   <screen name="PackageFeedSelection" position="0,0" size="1920,1080" title="Package Feed Selection" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/upgrade_source.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="feeds" position="540,105" size="1305,700" font="Regular;32" itemHeight="50" scrollbarMode="showOnDemand" enableWrapAround="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" backgroundColor="background20" transparent="1" zPosition="5" />
+    <widget name="feeds" position="540,105" size="1305,700" font="Regular;32" itemHeight="50" scrollbarMode="showOnDemand" enableWrapAround="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" backgroundColor="background20" transparent="1" zPosition="5" />
     <panel name="FullKeysMIH" />
   </screen>
   <!-- 04. HDD SCREENS -->
@@ -523,7 +881,7 @@
   <screen name="HddMount" position="0,0" size="1920,1080" title="Mount Manager" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/mount_manager.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="list" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel1305.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="5">
       <convert type="TemplatedMultiContent">
   {"template": [
   MultiContentEntryPixmapAlphaBlend(pos = (2, 2), size = (80, 80), png = 2), # index 2 is the interface pixmap
@@ -539,22 +897,22 @@
   <screen name="DevicePanelConf" position="0,0" size="1920,1080" title="Mount Manager" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/input_devices.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,75" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" backgroundColor="background20" itemHeight="50" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="config" font="Regular; 32" position="540,75" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" backgroundColor="background20" itemHeight="50" enableWrapAround="1" transparent="1" zPosition="9" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 05. HOTKEY SCREENS -->
   <screen name="ButtonSetup" position="0,0" size="1920,1080" title="Button Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/hotkey.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" font="Regular; 32" position="540,60" size="650,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="5" />
-    <widget name="choosen" font="Regular; 32" position="1190,60" size="670,750" itemHeight="50" scrollbarMode="showOnDemand" foregroundColor="accent1" foregroundColorSelected="amarillo" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="6" />
+    <widget name="list" font="Regular; 32" position="540,60" size="650,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="5" />
+    <widget name="choosen" font="Regular; 32" position="1190,60" size="670,750" itemHeight="50" scrollbarMode="showOnDemand" foregroundColor="accent1" foregroundColorSelected="amarillo" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="6" />
     <widget name="description" font="Regular; 32" backgroundColor="background20" position="540,820" size="1305,120" transparent="1" zPosition="11" foregroundColor="secondary" />
   </screen>
   <screen name="ButtonSetupSelect" position="0,0" size="1920,1080" title="Button Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/hotkey.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" font="Regular; 32" position="540,60" size="650,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="5" />
-    <widget name="choosen" font="Regular; 32" position="1190,60" size="670,650" itemHeight="50" scrollbarMode="showOnDemand" foregroundColor="accent1" foregroundColorSelected="amarillo" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="6" />
+    <widget name="list" font="Regular; 32" position="540,60" size="650,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="5" />
+    <widget name="choosen" font="Regular; 32" position="1190,60" size="670,650" itemHeight="50" scrollbarMode="showOnDemand" foregroundColor="accent1" foregroundColorSelected="amarillo" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="6" />
     <widget name="description" font="Regular; 32" backgroundColor="background20" position="540,720" size="1305,120" transparent="1" zPosition="11" foregroundColor="secondary" />
     <panel name="FullKeys1" />
   </screen>
@@ -563,7 +921,7 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/volumeadjust.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="ServiceList.desc" position="540,60" size="1105,50" font="RegularB; 34" backgroundColor="background20" transparent="1" zPosition="4" foregroundColor="accent" />
-    <widget name="ServiceList" font="Regular; 32" position="540,120" size="1305,600" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="ServiceList" font="Regular; 32" position="540,120" size="1305,600" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget source="press_menu" render="Label" font="Regular; 29" backgroundColor="background20" position="540,720" size="1305,140" transparent="1" zPosition="6" foregroundColor="secondary" />
     <ePixmap position="1700,50" size="120,60" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_menu_big.png" transparent="1" alphatest="blend" />
     <panel name="FullKeys1" />
@@ -571,13 +929,13 @@
   <screen name="Change_volume" position="0,0" size="1920,1080" title="Change Volume" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/volumeadjust.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="Volume_Config" position="0,0" size="1920,1080" title="Volume Config" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/autovolume.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,60" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,60" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget source="infotext" render="Label" font="Regular; 29" backgroundColor="background20" position="540,720" size="1305,140" transparent="1" zPosition="6" foregroundColor="secondary" />
     <panel name="FullKeys1" />
   </screen>
@@ -590,10 +948,10 @@
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowt810.png" position="540,780" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1040,815" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <!-- Old Lists -->
-    <widget conditional="list" name="list" font="Regular; 32" position="540,60" size="620,720" itemHeight="80" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel620.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget conditional="list" name="list" font="Regular; 32" position="540,60" size="620,720" itemHeight="80" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XS3.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
     <widget name="sublist" font="Regular; 32" position="1165,60" size="700,720" itemHeight="80" scrollbarMode="showOnDemand" selectionPixmap="GACommon/selections/auraselwhite700.png" alphatest="off" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="secondary" backgroundColorSelected="clearsecondary" enableWrapAround="1" transparent="1" zPosition="9" />
     <!-- New Lists -->
-    <widget source="mainlist" render="Listbox" position="540,60" size="620,720" itemHeight="80" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel620.png" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9">
+    <widget source="mainlist" render="Listbox" position="540,60" size="620,720" itemHeight="80" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XS3.png" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9">
       <templates>
         <template name="Default" fonts="RegularB;30,Regular;26" itemWidth="620" itemHeight="80">
           <mode name="default">
@@ -620,7 +978,7 @@
   <screen name="QuickMenuDevices" position="0,0" size="1920,1080" title="Quick Menu Devices" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/drives_info.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="devicelist" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/lanselfhd.png" alphatest="off" zPosition="5">
+    <widget source="devicelist" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L6.png" alphatest="off" zPosition="5">
       <convert type="TemplatedMultiContent">
   {"template": [
   MultiContentEntryText(pos = (100, 2), size = (1200, 45), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_TOP, text = 0),
@@ -638,7 +996,7 @@
   <screen name="ShowSoftcamPackages" position="0,0" size="1920,1080" title="Show Softcam Packages" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/camsetup.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="list" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel1305.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="540,90" size="1305,720" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="5">
       <convert type="TemplatedMultiContent">
   {"template": [
     MultiContentEntryPixmapAlphaBlend(pos = (20, 15), size = (72, 72), png = 4), # index 4 is the status pixmap
@@ -658,7 +1016,7 @@
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/softupdate.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="packagetext" position="1190,190" size="350,50" zPosition="5" font="RegularB; 32" halign="right" backgroundColor="background20" transparent="1" foregroundColor="accent1" />
     <widget name="packagenr" position="1550,190" size="150,50" zPosition="6" font="Regular; 32" halign="left" backgroundColor="background20" transparent="1" foregroundColor="accent" />
-    <widget source="list" render="Listbox" position="540,305" size="1305,640" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="540,305" size="1305,640" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <convert type="TemplatedMultiContent">
   {"template": [
     MultiContentEntryText(pos = (5, 2), size = (1200, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_TOP, text = 0, color=0x90e6, color_sel=0xdeff), # index 0 is the name
@@ -686,7 +1044,7 @@
   <screen name="XtraPluginsSelection" title="Xtra Plugin" position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/extension_manager.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="checkList" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="checkList" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="Opkg" position="center,center" size="1920,1080" title="Software update" flags="wfNoBorder" backgroundColor="transparent">
@@ -777,7 +1135,7 @@
   <screen name="HistoryZapSelector" position="0,0" size="1920,1080" title="History Zap Selector" backgroundColor="transparent" flags="wfNoBorder">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/numzap.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="menu" render="Listbox" position="540,115" size="1305,800" backgroundColor="background20" scrollbarMode="showOnDemand" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" zPosition="5">
+    <widget source="menu" render="Listbox" position="540,115" size="1305,800" backgroundColor="background20" scrollbarMode="showOnDemand" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" zPosition="5">
       <convert type="TemplatedMultiContent">
   {"template": [
    MultiContentEntryText(pos = (150, 0), size = (35, 80), font = 0, flags = RT_HALIGN_CENTER | RT_VALIGN_CENTER, text = 1, color = 0xffffff, color_sel = 0xf47d19), #index 1 is the selected program icon
@@ -796,7 +1154,7 @@
   <screen name="ZapHistoryBrowser" title="ZapHistoryBrowser" backgroundColor="transparent" flags="wfNoBorder" position="center,center" size="1920,1080">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/numzap.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,90" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" enableWrapAround="1" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,90" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" enableWrapAround="1" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 10. FLASH SCREENS -->
@@ -810,19 +1168,19 @@
   <screen name="FlashOnline" position="0,0" size="1920,1080" title="Select Image" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/flashimage.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" font="Regular; 32" position="540,90" size="1305,750" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="5" />
+    <widget name="list" font="Regular; 32" position="540,90" size="1305,750" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="doFlashImage" position="0,0" size="1920,1080" title="About" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/dflash.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="imageList" position="530,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/wlansel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="imageList" position="530,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="DeviceBrowser" position="0,0" size="1920,1080" title="Device Browser" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/drives_info.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="imageList" position="530,75" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/wlansel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="imageList" position="530,75" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget source="message" render="Label" position="530,783" size="1305,50" font="Regular;32" backgroundColor="background" foregroundColor="secondary" halign="center" transparent="1" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
@@ -831,18 +1189,18 @@
   <screen name="CCcamInfoMain" position="0,0" size="1920,1080" title="CCcam Main Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="menu" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="menu" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <screen name="CCcamInfoConfigSwitcher" position="0,0" size="1920,1080" title="CCcamInfo Config Switcher" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="CCcamInfoEcmInfoSelection" position="0,0" size="1920,1080" title="CCcamInfo EcmInfo Selection" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <screen name="CCcamInfoInfoScreen" position="0,0" size="1920,1080" title="CCcamInfo Info Screen" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
@@ -852,7 +1210,7 @@
   <screen name="CCcamShareViewMenu" position="0,0" size="1920,1080" title="CCcam Share View Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget name="uphops" position="540,775" size="640,50" font="Regular;32" backgroundColor="background20" transparent="1" zPosition="5" foregroundColor="amarillo" />
     <widget name="cards" position="1200,775" size="640,50" halign="left" font="Regular;32" backgroundColor="background20" transparent="1" zPosition="5" />
     <widget name="providers" position="540,830" size="640,50" font="Regular; 32" backgroundColor="background20" transparent="1" zPosition="6" foregroundColor="accentlight" />
@@ -862,42 +1220,42 @@
   <screen name="CCcamInfoSubMenu" position="0,0" size="1920,1080" title="CCcamInfo Sub Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,550" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,550" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget name="info" position="540,640" size="1305,300" font="Regular; 32" transparent="1" backgroundColor="background" zPosition="7" foregroundColor="accent1" />
   </screen>
   <screen name="CCcamInfoServerMenu" position="0,0" size="1920,1080" title="CCcamInfo Server Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,550" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,550" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget name="info" position="540,640" size="1305,300" font="Regular; 32" transparent="1" backgroundColor="background" zPosition="7" foregroundColor="accent1" />
   </screen>
   <screen name="CCcamInfoConfigMenu" position="0,0" size="1920,1080" title="CCcamInfo Config Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="config" position="540,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <screen name="CCcamInfoRemoteBoxMenu" position="0,0" size="1920,1080" title="CCcamInfo Remote Box Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="CCcamInfoShareInfo" position="0,0" size="1920,1080" title="CCcamInfo Share Info" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,50" size="1305,810" font="Regular; 28" backgroundColor="background20" foregroundColor="white" itemHeight="90" selectionPixmap="GlamourAuraFHD-ATV/selections/timersel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,50" size="1305,810" font="Regular; 28" backgroundColor="background20" foregroundColor="white" itemHeight="90" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="CCcamInfoMenuConfig" position="0,0" size="1920,1080" title="CCcamInfo Menu Config" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,60" size="1305,800" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,60" size="1305,800" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="EcmInfoConfigMenu" position="0,0" size="1920,1080" title="EcmInfo Config Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="config" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_exit_big.png" alphatest="blend" position="540,875" size="120,60" zPosition="3" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/buttons/key_ok_big.png" alphatest="blend" position="700,875" size="90,60" zPosition="3" transparent="1" />
   </screen>
@@ -906,30 +1264,30 @@
   <screen name="OscamInfoMenu" position="0,0" size="1920,1080" title="OscamInfo Main Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="mainmenu" position="530,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="mainmenu" position="530,75" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <screen name="oscECMInfo" position="0,0" size="1920,1080" title="Oscam ECM Info" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="output" position="530,75" size="1355,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="output" position="530,75" size="1355,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <screen name="OscamInfoConfigScreen" position="0,0" size="1920,1080" title="Oscam Info Setup" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="530,75" size="1305,350" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
-    <widget name="status" position="530,425" size="1305,350" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="config" position="530,75" size="1305,350" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="status" position="530,425" size="1305,350" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="oscInfo" position="0,0" size="1920,1080" title="Oscam Client Info" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="output" position="530,75" size="1355,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="output" position="530,75" size="1355,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="oscReaderStats" position="0,0" size="1920,1080" title="OscamReader Stats" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="output" render="Listbox" position="530,40" size="1305,900" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/timersel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1">
+    <widget source="output" render="Listbox" position="530,40" size="1305,900" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1">
       <convert type="TemplatedMultiContent">
  {"template": [
   MultiContentEntryText(pos = (5, 0), size = (160, 90), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_WRAP, text = 0), # index 0 is caid
@@ -950,7 +1308,7 @@
   <screen name="oscEntitlements" position="0,0" size="1920,1080" title="OscamReader Entitlements" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/oscam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="output" render="Listbox" position="530,130" size="1305,810" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/timersel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1">
+    <widget source="output" render="Listbox" position="530,130" size="1305,810" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1">
       <convert type="TemplatedMultiContent">
  {"template": [
   MultiContentEntryText(pos = (5, 0), size = (90, 90), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), # index 0 is caid
@@ -980,7 +1338,7 @@
   <screen name="CCcamInfoRemoteBoxMenu" position="0,0" size="1920,1080" title="CCcamInfo Remote Box Menu" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cccam.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,75" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" enableWrapAround="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 13. JOB/CRON SCREENS -->
@@ -992,7 +1350,7 @@
     <widget name="lab2" position="570,110" size="500,50" font="RegularB; 32" backgroundColor="background20" transparent="1" zPosition="5" halign="right" />
     <widget name="labstop" position="1080,110" size="600,50" font="Regular; 32" valign="center" halign="center" backgroundColor="red" zPosition="4" foregroundColor="white" />
     <widget name="labrun" position="1080,110" size="600,50" font="Regular; 32" valign="center" halign="center" backgroundColor="green" zPosition="7" />
-    <widget source="list" render="Listbox" position="540,180" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="5">
+    <widget source="list" render="Listbox" position="540,180" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="5">
       <convert type="TemplatedMultiContent">
  {"template": [
  MultiContentEntryText(pos = (5, 0), size = (1300, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), # index 0 is the name
@@ -1013,7 +1371,7 @@
     <widget name="lab2" position="820,805" size="350,45" font="RegularB; 30" backgroundColor="background20" transparent="1" zPosition="5" halign="right" />
     <widget name="labstop" position="1180,805" size="350,45" font="Regular; 32" valign="center" halign="center" backgroundColor="red" zPosition="4" foregroundColor="white" />
     <widget name="labrun" position="1180,805" size="350,45" font="Regular; 32" valign="center" halign="center" backgroundColor="green" zPosition="7" />
-    <widget source="list" render="Listbox" font="Regular;30" itemHeight="50" position="540,90" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="5">
+    <widget source="list" render="Listbox" font="Regular;30" itemHeight="50" position="540,90" size="1305,600" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" foregroundColorSelected="accentlight" foregroundColorMarkedSelected="amarillo" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="5">
       <convert type="TemplatedMultiContent">
  {"template": [
  MultiContentEntryText(pos = (5, 0), size = (1300, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), # index 0 is the name
@@ -1029,7 +1387,7 @@
   <screen name="SetupCronConf" position="0,0" size="1920,1080" title="Cron Manager" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/crontimer.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget name="HelpWindow" position="540,740" size="1320,120" zPosition="11" transparent="1" alphatest="blend" />
     <panel name="FullKeys1" />
   </screen>
@@ -1037,7 +1395,7 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/script.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="labstatus" position="540,90" size="1305,80" font="RegularB; 36" valign="center" noWrap="1" foregroundColor="accent1" backgroundColor="background20" transparent="1" zPosition="3" />
-    <widget source="list" render="Listbox" position="540,180" size="1305,650" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="5">
+    <widget source="list" render="Listbox" position="540,180" size="1305,650" scrollbarMode="showOnDemand" backgroundColor="background20" foregroundColor="white" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="5">
       <convert type="TemplatedMultiContent">
  {"template": [
  MultiContentEntryText(pos = (5, 0), size = (1300, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), # index 0 is the name
@@ -1053,21 +1411,21 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/script.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="lab1" position="540,90" size="1305,50" font="RegularB; 34" halign="center" valign="center" transparent="1" foregroundColor="accent1" backgroundColor="background20" noWrap="1" zPosition="3" />
-    <widget name="list" position="540,145" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,145" size="1305,700" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 14. LOG SCREENS -->
   <screen name="LogManager" position="0,0" size="1920,1080" title="Log Manager" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/crashlog.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,50" size="1305,650" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,50" size="1305,650" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <widget name="LogsSize" position="540,705" size="1305,150" font="Regular; 32" foregroundColor="white" halign="center" backgroundColor="background20" valign="top" transparent="1" zPosition="4" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="LogManagerViewLog" position="0,0" size="1920,1080" title="Log Manager - View Log" backgroundColor="transparent" flags="wfNoBorder" alphatest="on">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/crashlog.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,90" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="list" position="540,90" size="1305,850" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
   </screen>
   <!-- 15. WIZARD SCREENS -->
   <screen name="MessageBoxWizard" title="Message Wizard..." position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
@@ -1089,7 +1447,7 @@
   <screen name="CleanupWizardConfiguration" position="0,0" size="1920,1080" title="CleanupWizard settings" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/cleanup.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,92" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,92" size="1305,650" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget source="status" render="Label" position="540,745" size="1305,100" halign="left" font="Regular; 33" transparent="1" zPosition="5" valign="center" foregroundColor="accent" backgroundColor="background20" />
     <panel name="FullKeys1" />
   </screen>
@@ -1097,7 +1455,7 @@
     <panel name="ScreenElements2" />
     <widget name="wizard" position="50,315" size="400,400" pixmap="GACommon/images/cleanup.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="text" position="800,75" size="1050,350" font="Regular; 34" backgroundColor="background20" transparent="1" zPosition="7" foregroundColor="secondary" valign="center" halign="center" />
-    <widget source="list" render="Listbox" position="800,430" size="1050,400" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13">
+    <widget source="list" render="Listbox" position="800,430" size="1050,400" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13">
       <convert type="TemplatedMultiContent">
    {"template": [ MultiContentEntryText(pos = (20, 0), size = (1000, 50), flags = RT_HALIGN_LEFT, text = 0) ],
   "fonts": [gFont("Regular", 33)],
@@ -1105,7 +1463,7 @@
      }
  </convert>
     </widget>
-    <widget name="config" font="Regular; 32" position="800,430" size="1050,400" itemHeight="50" zPosition="14" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" />
+    <widget name="config" font="Regular; 32" position="800,430" size="1050,400" itemHeight="50" zPosition="14" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" />
     <panel name="LanguageKey" />
     <panel name="RemoteWizard" />
     <widget name="HelpWindow" position="540,830" size="1305,130" zPosition="11" transparent="1" alphatest="blend" />
@@ -1114,13 +1472,13 @@
   <screen name="AnimationSetupConfig" title="AnimationSetupConfig" position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/animation.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="config" font="Regular; 32" position="540,90" size="1305,750" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="AnimationSetupScreen" title="Animation Setup" backgroundColor="transparent" flags="wfNoBorder" position="0,0" size="1920,1080">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/animation.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" font="Regular; 32" position="540,90" size="1305,600" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" zPosition="5" />
+    <widget name="list" font="Regular; 32" position="540,90" size="1305,600" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" zPosition="5" />
     <widget source="introduction" render="Label" position="540,700" size="1305,150" font="Regular; 32" backgroundColor="background20" foregroundColor="secondary" zPosition="13" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
@@ -1274,7 +1632,7 @@
   <screen name="PowerTimerEditList" position="0,0" size="1920,1080" title="Timer Editor" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/powertimer.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="timerlist" position="540,75" size="1305,720" itemHeight="90" font="Regular; 32" rowSplit="50" setEventNameFont="Regular; 32" setServiceNameFont="Regular;28" setFont="Regular;28" satPosLeft="250" iconWidth="50" iconHeight="50" iconMargin="10" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/timersel.png" alphatest="off" zPosition="5" />
+    <widget name="timerlist" position="540,75" size="1305,720" itemHeight="90" font="Regular; 32" rowSplit="50" setEventNameFont="Regular; 32" setServiceNameFont="Regular;28" setFont="Regular;28" satPosLeft="250" iconWidth="50" iconHeight="50" iconMargin="10" scrollbarMode="showOnDemand" backgroundColor="background20" enableWrapAround="1" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L4.png" alphatest="off" zPosition="5" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="installedPlugins" position="0,0" size="1920,1080" zPosition="1" title="Message" backgroundColor="transparent" flags="wfNoBorder">
@@ -1293,7 +1651,7 @@
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowt810.png" position="540,735" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1040,820" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <widget name="description" position="540,735" size="1320,130" backgroundColor="background20" transparent="1" font="Regular; 32" zPosition="5" foregroundColor="secondary" />
-    <widget name="config" font="Regular; 32" position="540,60" size="1320,675" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/setupsel.png" alphatest="off" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="config" font="Regular; 32" position="540,60" size="1320,675" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L1.png" alphatest="off" backgroundColor="background20" itemHeight="45" enableWrapAround="1" transparent="1" zPosition="9" />
     <panel name="FullKeys1" />
   </screen>
   <screen name="PiPSetup" position="0,0" size="1920,1080" title="PiP Setup" flags="wfNoBorder" backgroundColor="transparent">
@@ -1308,7 +1666,7 @@
     <eLabel name="line" position="540,170" size="1305,2" backgroundColor="accent1" zPosition="4" />
     <ePixmap position="535,275" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_left2.png" transparent="1" alphatest="blend" />
     <ePixmap position="640,275" size="54,54" zPosition="10" pixmap="GlamourAuraFHD-ATV/buttons/key_right2.png" transparent="1" alphatest="blend" />
-    <widget name="config" position="700,180" size="1095,500" itemHeight="50" font="RegularB; 38" enableWrapAround="1" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/channelsel.png" alphatest="off" zPosition="7" />
+    <widget name="config" position="700,180" size="1095,500" itemHeight="50" font="RegularB; 38" enableWrapAround="1" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_M2.png" alphatest="off" zPosition="7" />
     <eLabel name="line2" position="540,690" size="1305,2" backgroundColor="accent" zPosition="4" />
     <ePixmap position="590,220" size="54,54" zPosition="11" pixmap="GlamourAuraFHD-ATV/buttons/key_up2.png" transparent="1" alphatest="blend" />
     <ePixmap position="587,325" size="54,54" zPosition="11" pixmap="GlamourAuraFHD-ATV/buttons/key_down2.png" transparent="1" alphatest="blend" />
@@ -1341,7 +1699,7 @@
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/multiboot.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="header" position="535,60" size="1305,50" font="RegularB;40" backgroundColor="background20" foregroundColor="accent" halign="center" valign="center" zPosition="5" transparent="1" />
-    <widget name="list" font="Regular; 32" position="535,120" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" backgroundColor="background20" itemHeight="50" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="list" font="Regular; 32" position="535,120" size="1305,750" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" backgroundColor="background20" itemHeight="50" enableWrapAround="1" transparent="1" zPosition="9" />
     <panel name="FullKeys1" />
   </screen>
   <!-- Kexec/Chkroot MultiBoot Initialization -->
@@ -1373,7 +1731,7 @@
   <screen name="CIHelperSetup" title="CIHelper Setup" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/ciassign.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="540,90" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
+    <widget name="config" position="540,90" size="1305,750" font="Regular; 32" backgroundColor="background20" foregroundColor="white" itemHeight="50" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="13" scrollbarMode="showOnDemand" transparent="1" />
     <panel name="FullKeys1" />
   </screen>
   <!-- 19. SWAP SCREENS -->
@@ -1553,7 +1911,7 @@
     <widget name="package_count" position="1695,215" size="150,50" zPosition="6" font="Regular; 32" halign="left" backgroundColor="background20" transparent="1" foregroundColor="accent" />
     <widget name="feedmessage" position="1220,40" size="630,170" font="Regular; 32" halign="center" backgroundColor="background20" valign="center" transparent="1" zPosition="22" foregroundColor="amarillo" />
     <widget name="activity" position="535,280" size="1305,25" pixmap="GlamourAuraFHD-ATV/pointers/activityslider_white.png" scale="1" alphatest="blend" transparent="1" zPosition="4" />
-    <widget source="list" render="Listbox" position="535,305" size="1305,560" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/updatesel.png" alphatest="off" zPosition="5">
+    <widget source="list" render="Listbox" position="535,305" size="1305,560" enableWrapAround="1" scrollbarMode="showOnDemand" backgroundColor="background20" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L3.png" alphatest="off" zPosition="5">
       <convert type="TemplatedMultiContent">
       {"template": [
                     MultiContentEntryText(pos = (5, 2), size = (1200, 50), font=0, flags = RT_HALIGN_LEFT | RT_VALIGN_TOP, text = 0, color=0x90e6, color_sel=0xdeff), # index 0 is the name
@@ -1587,7 +1945,7 @@
   <!-- 2-03. Plugin Browser List -->
   <screen name="PluginBrowserList" position="0,0" size="1920,1080" title="Plugin Browser List" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="PluginsCommon" />
-    <widget source="pluginList" render="Listbox" position="815,145" size="990,825" conditional="pluginList" listOrientation="vertical" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/menusel990.png" alphatest="off" transparent="1" zPosition="3">
+    <widget source="pluginList" render="Listbox" position="815,145" size="990,825" conditional="pluginList" listOrientation="vertical" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_S3.png" alphatest="off" transparent="1" zPosition="3">
       <convert type="TemplatedMultiContent">
  {
  "template":
@@ -1646,7 +2004,7 @@
   </screen>
   <screen name="PluginAction" position="0,0" size="1920,1080" title="Plugins" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="PluginsCommon" />
-    <widget source="plugins" render="Listbox" position="815,145" size="990,800" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/menusel990.png" alphatest="off" transparent="1" zPosition="3">
+    <widget source="plugins" render="Listbox" position="815,145" size="990,800" backgroundColor="background20" foregroundColor="white" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_S3.png" alphatest="off" transparent="1" zPosition="3">
       <convert type="TemplatedMultiContent">
  {
  "template":
@@ -1687,7 +2045,7 @@
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1030,815" size="810,45" zPosition="3" alphatest="blend" transparent="1" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/languages.png" alphatest="on" transparent="1" zPosition="5" />
     <widget name="icons" position="0,0" size="60,20" pixmaps="switches/menu_download.png,switches/menu_off.png,switches/menu_on.png" alphatest="blend" transparent="1" />
-    <widget source="locales" render="Listbox" position="535,60" size="1305,700" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="6">
+    <widget source="locales" render="Listbox" position="535,60" size="1305,700" scrollbarMode="showOnDemand" transparent="1" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="6">
       <convert type="TemplatedMultiContent">
        {
         "template":
@@ -1711,7 +2069,7 @@
   <screen name="MultiBootManager" position="0,0" size="1920,1080" title="MultiBoot Manager" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/multiboot.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="slotlist" position="540,70" size="1305,600" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" zPosition="7" />
+    <widget name="slotlist" position="540,70" size="1305,600" transparent="1" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" zPosition="7" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowt810.png" position="540,675" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <ePixmap pixmap="GlamourAuraFHD-ATV/menu/accentglowb810.png" position="1035,810" size="810,45" zPosition="5" alphatest="blend" transparent="1" />
     <widget source="description" render="Label" position="540,675" size="1305,180" halign="left" valign="top" font="Regular; 32" backgroundColor="background20" foregroundColor="accent1" transparent="1" zPosition="8" />
@@ -1730,9 +2088,9 @@
     <eLabel position="1134,75" size="2,780" backgroundColor="accentdeep" zPosition="12" foregroundColor="accentdeep" />
     <widget name="text" position="420,75" size="705,55" font="Regular; 33" backgroundColor="background20" transparent="1" zPosition="4" foregroundColor="secondary" halign="center" />
     <widget name="target" position="420,135" size="705,55" font="Regular; 33" backgroundColor="background20" transparent="1" zPosition="4" foregroundColor="accent1" halign="center" />
-    <widget name="filelist" font="Regular;32" position="420,200" size="705,650" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/boxsel.png" alphatest="off" transparent="1" zPosition="5" />
+    <widget name="filelist" font="Regular;32" position="420,200" size="705,650" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XS2.png" alphatest="off" transparent="1" zPosition="5" />
     <widget name="textbook" position="1150,75" size="705,55" font="Regular; 33" backgroundColor="background20" transparent="1" zPosition="4" foregroundColor="secondary" halign="center" />
-    <widget name="booklist" font="Regular;32" position="1150,200" size="705,650" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/boxsel.png" alphatest="off" transparent="1" zPosition="5" />
+    <widget name="booklist" font="Regular;32" position="1150,200" size="705,650" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XS2.png" alphatest="off" transparent="1" zPosition="5" />
     <panel name="FullKeysMIH" />
   </screen>
   <screen name="LocationBoxNew" position="0,0" size="1920,1080" title="Location Box" flags="wfNoBorder" backgroundColor="transparent">
@@ -1743,10 +2101,10 @@
     <widget name="target" position="540,120" size="705,50" font="RegularB; 32" backgroundColor="background20" transparent="1" zPosition="4" foregroundColor="amarillo" halign="left" />
     <widget name="fileheading" position="541,170" size="1305,55" font="Caps; 40" backgroundColor="background20" foregroundColor="accent2" valign="center" halign="left" transparent="1" zPosition="5" />
     <eLabel position="540,225" size="1305,2" backgroundColor="accent1" zPosition="12" foregroundColor="accent1" />
-    <widget name="filelist" font="Regular;32" position="540,230" size="1305,350" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="5" />
+    <widget name="filelist" font="Regular;32" position="540,230" size="1305,350" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="5" />
     <widget name="bookmarkheading" position="540,590" size="1305,55" font="Caps; 40" backgroundColor="background20" foregroundColor="accent" transparent="1" zPosition="7" />
     <eLabel position="540,645" size="1305,2" backgroundColor="accentdeep" zPosition="12" foregroundColor="accentdeep" />
-    <widget name="bookmarklist" font="Regular;32" position="540,645" size="1305,200" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="7" />
+    <widget name="bookmarklist" font="Regular;32" position="540,645" size="1305,200" itemHeight="50" scrollbarMode="showOnDemand" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="7" />
     <widget name="quickselect" position="540,230" size="1305,650" backgroundColor="background20" foregroundColor="amarillo" font="Regular;100" halign="center" transparent="1" valign="center" zPosition="8" />
     <panel name="FullKeysMIH" />
   </screen>
@@ -1920,7 +2278,7 @@
   <screen name="CrashReporter" position="0,0" size="1920,1080" resolution="1920,1080" title="OpenATV Crash Reporter" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/crashlog.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="logs" position="540,80" size="1305,650" font="RegularB;32" itemHeight="50" enableWrapAround="1" scrollbarMode="showOnDemand" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="6" />
+    <widget name="logs" position="540,80" size="1305,650" font="RegularB;32" itemHeight="50" enableWrapAround="1" scrollbarMode="showOnDemand" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="6" />
     <widget name="description" position="540,735" size="1305,115" font="Regular;30" foregroundColor="secondary" backgroundColor="background20" transparent="1" halign="left" valign="top" noWrap="0" zPosition="6" />
     <panel name="FullKeysMIH" />
   </screen>
@@ -1936,7 +2294,7 @@
   <screen name="CrashReporterReports" position="0,0" size="1920,1080" resolution="1920,1080" title="My Crash Reports" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/crashlog.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="reports" position="540,80" size="1305,650" font="RegularB;32" itemHeight="50" enableWrapAround="1" scrollbarMode="showOnDemand" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/aurasel.png" alphatest="off" transparent="1" zPosition="6" />
+    <widget name="reports" position="540,80" size="1305,650" font="RegularB;32" itemHeight="50" enableWrapAround="1" scrollbarMode="showOnDemand" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L2.png" alphatest="off" transparent="1" zPosition="6" />
     <widget name="description" position="540,735" size="1305,115" font="Regular;30" foregroundColor="secondary" backgroundColor="background20" transparent="1" halign="left" valign="top" noWrap="0" zPosition="6" />
     <panel name="FullKeysMIH" />
   </screen>
@@ -1966,7 +2324,7 @@
   <screen name="QuadPiPChannelSelection" position="0,0" size="1920,1080" resolution="1920,1080" title="Quad PiP Channel Selection" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/pipsetup.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget source="ChannelList" render="Listbox" position="540,90" size="1305,720" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/nimsel.png" alphatest="off" transparent="1" zPosition="6">
+    <widget source="ChannelList" render="Listbox" position="540,90" size="1305,720" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L7.png" alphatest="off" transparent="1" zPosition="6">
       <convert type="TemplatedMultiContent">
       {"template": [
         MultiContentEntryText(pos=(15,5), size=(1260,40), font=0, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER, text=0),
@@ -1985,9 +2343,9 @@
   <screen name="CreateQuadPipChannelEntry" position="0,0" size="1920,1080" resolution="1920,1080" title="Quad PiP Channel Selection" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/pipsetup.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="list" position="540,70" size="1305,530" serviceItemHeight="45" serviceNumberFont="Numbers;28" serviceNameFont="RegularB;30" serviceInfoFont="Regular;26" foregroundColor="white" foregroundColorServiceNotAvail="darkgrey" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/nimsel.png" alphatest="off" transparent="1" scrollbarMode="showOnDemand" zPosition="6" />
+    <widget name="list" position="540,70" size="1305,530" serviceItemHeight="45" serviceNumberFont="Numbers;28" serviceNameFont="RegularB;30" serviceInfoFont="Regular;26" foregroundColor="white" foregroundColorServiceNotAvail="darkgrey" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L7.png" alphatest="off" transparent="1" scrollbarMode="showOnDemand" zPosition="6" />
     <widget name="textChannels" position="540,610" size="1305,45" font="RegularB;32" foregroundColor="accent1" backgroundColor="background20" transparent="1" halign="left" valign="center" noWrap="1" zPosition="6" />
-    <widget name="selectedList" position="540,660" size="660,180" font="Regular;29" itemHeight="45" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/boxsel.png" alphatest="off" transparent="1" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="6" />
+    <widget name="selectedList" position="540,660" size="660,180" font="Regular;29" itemHeight="45" foregroundColor="white" foregroundColorSelected="white" backgroundColor="background20" backgroundColorSelected="accent" selectionPixmap="GlamourAuraFHD-ATV/selections/row_XS2.png" alphatest="off" transparent="1" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="6" />
     <widget name="description" position="1200,660" size="620,200" font="Regular;27" foregroundColor="secondary" backgroundColor="background20" transparent="1" halign="left" valign="top" noWrap="0" zPosition="6" />
     <panel name="FullKeysMIH" />
   </screen>
@@ -2000,7 +2358,7 @@
   <screen name="ChromiumEd" position="0,0" size="1920,1080" title="Chromium Setup" flags="wfNoBorder" backgroundColor="transparent">
     <panel name="ScreenElements2" />
     <ePixmap position="50,315" size="400,400" pixmap="GACommon/images/chromium.png" alphatest="on" transparent="1" zPosition="5" />
-    <widget name="config" position="540,105" size="1320,810" itemHeight="45" font="Regular;32" scrollbarMode="showOnDemand" foregroundColorSelected="accent1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/setupsel.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
+    <widget name="config" position="540,105" size="1320,810" itemHeight="45" font="Regular;32" scrollbarMode="showOnDemand" foregroundColorSelected="accent1" backgroundColorSelected="background20" selectionPixmap="GlamourAuraFHD-ATV/selections/row_L1.png" alphatest="off" backgroundColor="background20" enableWrapAround="1" transparent="1" zPosition="9" />
     <panel name="SetupKeys" />
   </screen>
 </skin>

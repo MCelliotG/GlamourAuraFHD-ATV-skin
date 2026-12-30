@@ -1,0 +1,10 @@
+<skin>
+  <!-- Original Skin: GlamourAuraFHD-ATV by MCelliotG -->
+  <!-- The selection of the lists that draw it themselves (templates). Written by GlamourAura Setup > Selection style -->
+  <colors>
+    <color name="selectionRow" value="background20,veraman,background20,horizontal" />
+    <color name="selectionTile" value="accent3,veraman,background20,vertical" />
+    <color name="selectionLine" value="background20,secondary,background20,horizontal" />
+    <color name="selectionBack" value="#45005050" />
+  </colors>
+</skin>

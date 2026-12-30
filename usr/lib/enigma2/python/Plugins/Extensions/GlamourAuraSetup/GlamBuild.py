@@ -36,7 +36,29 @@ def main(jobfile):
 	todo = job.get("variants", [])
 	ok = failed = 0
 	hands = job.get("hands")
-	if hands:  # only the hands of the clock, with another glow: {"glow": "subtle", "skins": ["GlamourAuraFHD-ATV", ...]}
+	if hands and hands.get("resolution"):  # the skin in another resolution (GlamRes.switch); lines: R <step> <steps> <what> <done> <total>
+		import GlamRes
+		try:
+			GlamRes.switch(hands["resolution"], say)
+			ok += 1
+		except Exception as e:
+			say("HANDSERR", hands["resolution"]["to"].upper(), str(e).replace("\n", " "))
+			failed += 1
+	elif hands and hands.get("selection"):  # only the selection bars, in another style: {"selection": {...}, "skins": [...]}
+		import GlamSelect
+		for i, folder in enumerate(hands["skins"]):
+			say("HANDS", i + 1, len(hands["skins"]), folder)
+
+			def painted(done, total):
+				if done % 5 == 0 or done == total:
+					say("P", "hands", done, total)
+			try:
+				GlamSelect.make(os.path.join(GlamSkinMaker.ENIGMA, folder), GlamSelect.clean(hands["selection"]), painted)
+				ok += 1
+			except Exception as e:
+				say("HANDSERR", folder, str(e).replace("\n", " "))
+				failed += 1
+	elif hands:  # only the hands of the clock, with another glow: {"glow": "subtle", "skins": ["GlamourAuraFHD-ATV", ...]}
 		import GlamColorizer
 		for i, folder in enumerate(hands["skins"]):
 			say("HANDS", i + 1, len(hands["skins"]), folder)
@@ -64,6 +86,8 @@ def main(jobfile):
 		try:
 			if not GlamSkinMaker.validName(name):
 				raise ValueError("invalid name %r" % name)
+			import GlamRes
+			GlamRes.checkRoom(GlamRes.variantNeed(GlamSkinMaker.RESOLUTION), margin=GlamRes.MARGIN // 4)
 			stats = GlamSkinMaker.makeVariant(name, item["preset"], progress=progress, full=bool(item.get("full")))
 			problems = GlamSkinMaker.check(name)
 			say("CHECK", name, len(problems))
